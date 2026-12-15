@@ -38,7 +38,7 @@ export const POST: APIRoute = async ({ request, cookies, clientAddress }) => {
   // JSON posts are not covered by Astro's form checkOrigin, so compare Origin here.
   const origin = request.headers.get('origin');
   if (isJsonBody && origin) {
-    const host = request.headers.get('x-forwarded-host') || new URL(request.url).host;
+    const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || new URL(request.url).host;
     let ok = false; try { ok = new URL(origin).host === host; } catch { /* malformed */ }
     if (!ok) return json({ ok: false, errors: { _: 'Cross-origin request refused.' } }, 403);
   }

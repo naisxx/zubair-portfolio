@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';import fs from 'fs';
 const axe=fs.readFileSync('C:/Users/onais/AppData/Local/Temp/claude/s/541919405982/scratchpad/lh/node_modules/axe-core/axe.min.js','utf8');
-const B='http://127.0.0.1:4400';
+const B='http://127.0.0.1:4500';
 const br=await chromium.launch();
 for(const cs of ['light','dark'])for(const vw of [1440,390])for(const p of ['/','/services/codebase-cleanup/','/case-studies/leisure-booking/','/free-read/','/free-read/thanks/']){
  const c=await br.newContext({viewport:{width:vw,height:900},colorScheme:cs});const pg=await c.newPage();

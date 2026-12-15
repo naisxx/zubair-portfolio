@@ -15,8 +15,8 @@ export type Errors = Partial<Record<(typeof fieldNames)[number], string>>;
 
 export const emptyValues = (): Values => Object.fromEntries(fieldNames.map((k) => [k, ''])) as Values;
 
-// Control characters: every C0 code except tab/newline/carriage return in multi-line fields, plus DEL.
-const isControl = (c: number, keepWhitespace: boolean) => (c < 32 && !(keepWhitespace && (c === 9 || c === 10 || c === 13))) || c === 127;
+// Control characters: every C0 code except tab/newline in multi-line (carriage returns are always stripped) fields, plus DEL.
+const isControl = (c: number, keepWhitespace: boolean) => (c < 32 && !(keepWhitespace && (c === 9 || c === 10))) || c === 127;
 
 /** Strip control characters. Single-line fields also lose newlines and tabs (replaced by a space). */
 export function clean(k: string, val: string): string {
