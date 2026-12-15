@@ -1,0 +1,46 @@
+---
+// Full-screen phone menu, from design/phone-menu.md. Direct child of .site, right after the header.
+import { nav, freeReadHref } from '../settings';
+import ThemeIcons from './ThemeIcons.astro';
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+---
+<div class="in-menu" id="in-menu" role="dialog" aria-modal="true" aria-label="Site menu" inert>
+  <div class="in-menu__bar">
+    <a class="in-wordmark" href="/">Inherit<span class="in-wordmark__caret" aria-hidden="true"></span></a>
+    <button class="in-menu__close" type="button" data-menu-close><span>close</span><span class="in-menu-btn__glyph" aria-hidden="true">×</span></button>
+  </div>
+  <div class="in-menu__body">
+    <nav aria-label="Main">
+      <ol class="in-menu__nav">
+        {nav.map((n, i) => (
+          <li data-menu-item style={`--i:${i}`}><a href={n.href} aria-current={n.href === current ? 'page' : undefined}><span class="in-menu__gut" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{n.label}</span><span class="in-menu__arrow" aria-hidden="true">→</span></a></li>
+        ))}
+      </ol>
+    </nav>
+    <div data-menu-item style="--i:5">
+      <p class="in-menu__label" id="in-menu-prefs">// preferences</p>
+      <div role="group" aria-labelledby="in-menu-prefs">
+        <div class="in-menu__row">
+          <span id="in-menu-cur">Prices in</span>
+          <span class="seg" role="group" aria-labelledby="in-menu-cur"><button type="button" data-cur="EUR" aria-pressed="true">EUR</button><button type="button" data-cur="AUD" aria-pressed="false">AUD</button></span>
+        </div>
+        <div class="in-menu__row">
+          <button class="in-menu__theme" type="button" data-theme-toggle><span data-theme-label>Switch to dark theme</span><ThemeIcons /></button>
+        </div>
+        <div class="in-menu__row">
+          <span id="in-menu-mot">Motion</span>
+          <button class="in-switch" type="button" role="switch" aria-checked="true" aria-labelledby="in-menu-mot" data-motion-toggle><span class="in-switch__track"></span><span class="in-switch__txt" data-motion-label="short">on</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="in-menu__foot" data-menu-item style="--i:6">
+      <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+      <a class="in-link in-menu__call" href="#">Book a voice call</a>
+      <div class="in-menu__micro">
+        <p>Working with teams in Europe and Australia</p>
+        <p>© 2027 <span class="ph">[Legal entity name]</span></p>
+      </div>
+    </div>
+  </div>
+</div>

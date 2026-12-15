@@ -1,0 +1,10 @@
+---
+// Giant section word with the file-path label and (decorative) line-number gutter.
+interface Props { path: string; meta: string; word: string }
+const { path, meta, word } = Astro.props;
+---
+<div class="in-sechead" data-reveal="word">
+  <div class="in-sechead__gutter" aria-hidden="true">01<br>02<br>03<br>04<br>05<br>06</div>
+  <p class="in-sechead__path">~/<b>{path}</b> · {meta}</p>
+  <h2 class="in-sechead__word">{word}</h2>
+</div>

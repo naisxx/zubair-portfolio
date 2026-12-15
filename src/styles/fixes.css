@@ -1,0 +1,54 @@
+/* Production additions on top of the approved design CSS (site.css / bundle.css stay as delivered). */
+
+/* No-JS: never hide content behind reveals */
+html:not(.js) [data-reveal], html:not(.js) [data-reveal="word"], html:not(.js) [data-reveal="word"] .in-sechead__word { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+html:not(.js) [data-reveal="log"] .in-log__row { opacity: 1 !important; animation: none; }
+
+/* Motion off: everything in its final state */
+html.in-motion-off .in-marquee__track { animation: none; }
+html.in-motion-off [data-reveal="log"] .in-log__row { clip-path: none; }
+html.in-motion-off ::view-transition-group(*), html.in-motion-off ::view-transition-old(*), html.in-motion-off ::view-transition-new(*) { animation-duration: 0s !important; }
+
+/* Seamless marquee: two identical sets, each wider than the viewport, shifted by exactly one set */
+.in-marquee__track { gap: 0; }
+.in-marquee__set { display: flex; gap: 48px; padding-right: 48px; flex: none; }
+.in-marquee__set span { white-space: nowrap; }
+
+/* Page-to-page View Transitions (native, no router) */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+.in-header { view-transition-name: site-header; }
+::view-transition-group(case-leisure) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+
+/* Theme icon / label swap (CSS only, so the server HTML is valid before JS runs) */
+html:not([data-theme="dark"]) .when-dark, html[data-theme="dark"] .when-light { display: none; }
+
+/* Currency: both strings are in the HTML; CSS picks one (works before JS paints) */
+html:not([data-currency="AUD"]) [data-c="AUD"], html[data-currency="AUD"] [data-c="EUR"] { display: none; }
+
+/* Skip link + visually hidden */
+.skip { position: absolute; left: 16px; top: -64px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: var(--radius-pill); text-decoration: none; font: 500 14px/1 var(--font-sans); }
+.skip:focus { top: 12px; color: var(--paper); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Placeholder marking stays visible */
+.ph { color: var(--ink); }
+
+/* Dark end band: dark ink on teal for AA (design flaw fixed). Button arrow is paper on dark ink. */
+.in-band .in-btn--primary { background: var(--accent); color: #06261F; }
+.in-band .in-btn--primary:hover { background: var(--accent-hover); color: #06261F; }
+.in-band .in-btn--primary .in-btn__arrow { background: #06261F; color: var(--accent); }
+
+/* Phone menu: styles in menu.css (from design/phone-menu.md). Specificity fixes for the JS/no-JS trigger swap. */
+html.js .site .in-menu-fallback { display: none; }
+.foot__grid { scroll-margin-top: 72px; }
+
+/* Footer controls inside dark band spacing: header-height anchor offset */
+[id] { scroll-margin-top: 80px; }
+
+/* Header on phone: keep it on one row */
+@media (max-width: 767px) { .site .in-header__end { gap: 8px; } .site .in-header .in-btn__label { padding: 8px 4px 8px 12px; } }
+
+/* Motion off / reduced: keyframe delays must not leave content in its "from" state */
+html.in-motion-off *, html.in-motion-off *::before, html.in-motion-off *::after { animation-delay: 0s !important; transition-delay: 0s !important; }
+

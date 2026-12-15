@@ -1,0 +1,121 @@
+/* ===== Phone menu. Load AFTER site.css. Prefix .in-menu-* ; tokens only. ===== */
+
+/* 1. Header trigger (replaces the old circular "≡" rule at max-width:767px) */
+.in-menu-fallback { display: none; }
+@media (max-width: 767px) {
+  .site .in-header__end { gap: 8px; }
+  .site .in-header__end > .in-btn { display: none; }          /* CTA now lives in the menu */
+  .site .in-header__menu,
+  .in-menu__close {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 44px; padding: 0 16px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border-control); background: none; color: var(--ink);
+    font: 500 13px/1 var(--font-mono); letter-spacing: 0.04em; text-decoration: none; cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  }
+  .site .in-header__menu:hover, .in-menu__close:hover { border-color: var(--ink); background: var(--paper-raised); }
+  .site .in-header__menu:focus-visible, .in-menu__close:focus-visible,
+  .in-menu__nav a:focus-visible, .in-menu__theme:focus-visible, .in-menu .seg button:focus-visible,
+  .in-menu .in-switch:focus-visible, .in-menu .in-btn:focus-visible, .in-menu .in-link:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+  }
+  .in-menu__nav a:focus-visible { outline-offset: -2px; }       /* rows sit flush to the scroller edge */
+  .in-menu-btn__glyph { font-weight: 400; color: var(--accent); }
+
+  /* progressive enhancement: with JS the button shows, the anchor hides; without JS the reverse */
+  html:not(.js) .in-menu-fallback { display: inline-flex; }
+  html:not(.js) .in-menu-btn { display: none; }
+  html:not(.js) .in-header .iconbtn { display: none; }          /* theme toggle needs JS */
+  html:not(.js) .site .in-header__end > .in-btn { display: inline-flex; } /* keep the CTA when there is no menu */
+}
+
+/* 2. Overlay shell */
+.in-menu {
+  position: fixed; inset: 0; z-index: 60;                        /* header is 50 */
+  display: none; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+  clip-path: inset(0 0 100% 0 round 0 0 var(--radius-lg) var(--radius-lg));
+  visibility: hidden;
+  transition: clip-path 400ms var(--ease-out), visibility 0s linear 400ms;
+}
+@media (max-width: 767px) { .js .in-menu { display: flex; } }
+.in-menu.is-open {
+  clip-path: inset(0 0 0 0 round 0);
+  visibility: visible;
+  transition: clip-path 480ms var(--ease-out), visibility 0s;
+}
+html.in-menu-lock, html.in-menu-lock body { overflow: hidden; }
+html.in-menu-lock { overscroll-behavior: none; }
+
+.in-menu__bar {                                                  /* same box as the real header so the swap is invisible */
+  flex: 0 0 56px; height: 56px; box-sizing: border-box; padding: 0 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+}
+.in-menu__body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; padding: 0 20px;
+}
+
+/* 3. Nav rows: gutter number | label | arrow */
+.in-menu__nav { margin: 8px 0 0; padding: 0; list-style: none; }
+.in-menu__nav li { border-bottom: 1px solid var(--rule); }
+.in-menu__nav a {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center;
+  min-height: 64px; color: var(--ink); text-decoration: none;
+  font: 600 32px/1.15 var(--font-sans); letter-spacing: -0.015em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.in-menu__nav a:hover, .in-menu__nav a:active { color: var(--accent); }
+.in-menu__gut { font: 400 11px/1 var(--font-mono); letter-spacing: 0; color: var(--rule); user-select: none; }
+.in-menu__arrow { font: 500 16px/1 var(--font-mono); color: var(--accent); transition: transform var(--dur-base) var(--ease-spring); }
+.in-menu__nav a:hover .in-menu__arrow { transform: translateX(4px); }
+.in-menu__nav a[aria-current="page"] {
+  margin: 0 -12px; padding: 0 12px; border-radius: var(--radius-md);
+  background: var(--paper-raised); box-shadow: inset 0 0 0 1px var(--rule);
+}
+.in-menu__nav li:has(a[aria-current="page"]) { border-bottom-color: transparent; }
+
+/* 4. Preferences */
+.in-menu__label { margin: 32px 0 4px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--ink-muted); }
+.in-menu__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; border-bottom: 1px solid var(--rule); font: 400 16px/1.4 var(--font-sans);
+}
+.in-menu__theme {
+  width: 100%; min-height: 56px; padding: 0; background: none; border: 0; color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  font: 400 16px/1.4 var(--font-sans); text-align: left; cursor: pointer;
+}
+.in-menu__theme svg { flex: none; }
+.in-menu .seg button { min-height: 44px; min-width: 60px; padding: 0 14px; font-size: 13px; }
+.site .in-menu .in-switch { display: inline-flex; min-height: 44px; padding: 0; font-size: 13px; }
+.site .in-menu .in-switch__txt { display: inline; }
+
+/* 5. CTA + microcopy: pinned to the bottom on tall phones, scrolls with the rest on short ones */
+.in-menu__foot { margin-top: auto; padding: 32px 0 max(24px, env(safe-area-inset-bottom)); }
+.in-menu .in-btn--primary { display: flex; width: 100%; box-sizing: border-box; }
+.in-menu .in-btn__label { flex: 1; padding: 18px 8px 18px 24px; font-size: 16px; }
+.in-menu .in-btn__arrow { width: 48px; margin: 4px; }
+.in-menu__call { margin-top: 8px; display: inline-flex; align-items: center; min-height: 44px; }
+.in-menu__micro {
+  margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--rule);
+  font: 400 13px/1.5 var(--font-mono); color: var(--ink-muted);
+}
+.in-menu__micro p + p { margin-top: 4px; }
+
+/* 6. Item stagger. Whole sequence settles by ~500ms. */
+.in-menu [data-menu-item] { opacity: 0; transform: translateY(14px); transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.in-menu.is-open [data-menu-item] {
+  opacity: 1; transform: none;
+  transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+  transition-delay: calc(60ms + var(--i, 0) * 20ms);
+}
+
+/* 7. Motion off (header switch) and prefers-reduced-motion: everything snaps, nothing hidden */
+.in-motion-off .in-menu, .in-motion-off .in-menu * { transition-duration: 0s !important; transition-delay: 0s !important; }
+.in-motion-off .in-menu [data-menu-item] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .in-menu, .in-menu * { transition-duration: 0s !important; transition-delay: 0s !important; }
+  .in-menu [data-menu-item] { opacity: 1; transform: none; }
+}

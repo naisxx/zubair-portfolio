@@ -1,0 +1,36 @@
+---
+import { studio, freeReadHref } from '../settings';
+import CurrencySwitch from './CurrencySwitch.astro';
+---
+<div data-theme="dark" class="foot">
+  <div class="wrap foot__band">
+    <section class="in-band" data-reveal aria-labelledby="band-title">
+      <div>
+        <p class="in-band__prompt" aria-hidden="true">$ git clone your-repo --read-only</p>
+        <h2 class="in-band__title" id="band-title">Send us your repo.</h2>
+      </div>
+      <div>
+        <p class="in-band__body">Get a 2-page written read in 5 working days. Read-only access under NDA. No call needed unless you want one.</p>
+        <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+        <div class="in-band__stamps"><span class="in-stamp" style="--tilt: -4deg">Read-only</span><span class="in-stamp" style="--tilt: 3deg">Under NDA</span></div>
+      </div>
+    </section>
+  </div>
+  <footer class="wrap">
+    <div class="foot__grid" id="footer-nav">
+      <div>
+        <a class="in-wordmark" href="/">Inherit<span class="in-wordmark__caret" aria-hidden="true"></span></a>
+        <p class="foot__pitch">We take over the codebases other teams left behind. Founder-led. A senior architect and three full-time engineers.</p>
+        <p class="foot__pitch mono" style="font-size: 13px">Working with teams in Europe and Australia</p>
+      </div>
+      <div><h4>// services</h4><ul>
+        <li><a href="#">AI integration for legacy software</a></li><li><a href="/services/codebase-cleanup/">Codebase cleanup</a></li><li><a href="#">Codebase takeover</a></li><li><a href="#">Agent-readiness assessment</a></li><li><a href="#">Upkeep plan</a></li></ul></div>
+      <div><h4>// proof</h4><ul>
+        <li><a href="/case-studies/leisure-booking/">Case studies</a></li><li><a href="/#open-source">Open source</a></li><li><a href="#">Writing</a></li><li><a href="/#about">About</a></li><li><a href="#">GitHub organisation</a></li><li><a href="#">Clutch profile</a></li></ul></div>
+      <div><h4>// contact</h4><ul>
+        <li><a href="#">{studio.email}</a></li><li><a href="#">Founder on LinkedIn</a></li><li><a href="#">Book a voice call</a></li><li><a href="#">Privacy</a> · <a href="#">Terms</a></li><li><a href="#">Legal notice</a> · <a href="#">Security</a></li>
+        <li><button class="foot__theme" type="button" data-theme-toggle><span class="when-light">Switch to dark mode</span><span class="when-dark">Switch to light mode</span></button></li></ul></div>
+    </div>
+    <div class="foot__bar"><span>© {studio.year} {studio.legalEntity}</span><span class="foot__cur">Prices in <CurrencySwitch small /></span></div>
+  </footer>
+</div>
