@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Faq from '../../components/Faq.astro';
 import { emptyValues, validate, helpText, summary, roles, countries, needs, sizes, hosts, type Values, type Errors } from '../../lib/free-read';
 export const prerender = false; // reads the short-lived error cookie set by /api/free-read for the no-JS path
+Astro.response.headers.set('Cache-Control', 'private, no-store');
 
 let v: Values = emptyValues();
 let errs: Errors = {};
@@ -51,10 +52,10 @@ const faqs = [
         <div class="doc--back" aria-hidden="true"></div>
         <div class="doc" role="img" aria-label="Example of the 2-page read: what it does well, the three biggest risks, what a fix would cost and take, and whether we can help">
           <div class="doc__head"><span>codebase-read.pdf · page 1 of 2</span><span>[company]</span></div>
-          <h4>What it does well</h4><div class="doc__bar" style="width: 92%"></div><div class="doc__bar" style="width: 74%"></div>
-          <h4>The three biggest risks</h4><div class="doc__bar" style="width: 88%"></div><div class="doc__bar" style="width: 80%"></div><div class="doc__bar" style="width: 64%"></div>
-          <h4>What a fix would cost and take</h4><div class="doc__bar" style="width: 70%"></div>
-          <h4>Can we help?</h4><div class="doc__bar" style="width: 52%"></div>
+          <p class="doc__h">What it does well</p><div class="doc__bar" style="width: 92%"></div><div class="doc__bar" style="width: 74%"></div>
+          <p class="doc__h">The three biggest risks</p><div class="doc__bar" style="width: 88%"></div><div class="doc__bar" style="width: 80%"></div><div class="doc__bar" style="width: 64%"></div>
+          <p class="doc__h">What a fix would cost and take</p><div class="doc__bar" style="width: 70%"></div>
+          <p class="doc__h">Can we help?</p><div class="doc__bar" style="width: 52%"></div>
           <p class="doc__sig">— [Founder name]</p>
         </div>
         <span class="in-stamp" style="--tilt: -8deg; left: -36px; bottom: -18px">Read-only<small>access only</small></span>

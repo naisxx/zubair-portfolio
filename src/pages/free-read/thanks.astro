@@ -2,8 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { caseHref } from '../../settings';
 export const prerender = false; // reads the first-name cookie set by /api/free-read
+Astro.response.headers.set('Cache-Control', 'private, no-store');
 const name = Astro.cookies.get('fr_name')?.value;
-const first = name ? decodeURIComponent(name) : 'there';
+const first = name || 'there'; // Astro already decodes cookie values
 ---
 <BaseLayout
   title="Request received · Inherit"
