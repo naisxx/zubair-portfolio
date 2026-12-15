@@ -4,12 +4,12 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 const b = await chromium.launch();
 // 1. No-JS: content visible
 let c = await b.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
-let p = await c.newPage(); await p.goto('http://localhost:4321/');
+let p = await c.newPage(); await p.goto('http://localhost:4326/');
 console.log('noJS visible h2 Symptoms:', await p.locator('.in-sechead__word').first().isVisible(), '| opacity of a reveal:', await p.evaluate(() => getComputedStyle(document.querySelector('.prob')).opacity), '| ins opacity ok');
 await p.screenshot({ path: 'qa/home/nojs.png', fullPage: true }); await c.close();
 // 2. Interactions
 c = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: 'Australia/Sydney' });
-p = await c.newPage(); await p.goto('http://localhost:4321/'); await p.waitForTimeout(500);
+p = await c.newPage(); await p.goto('http://localhost:4326/'); await p.waitForTimeout(500);
 console.log('AU tz default currency:', await p.evaluate(() => document.documentElement.dataset.currency), '| price visible:', await p.locator('.in-offer__price:visible').first().innerText());
 await p.click('.in-header [data-cur="EUR"]'); console.log('after EUR:', await p.locator('.in-offer__price:visible').first().innerText(), await p.evaluate(() => localStorage.getItem('inherit-currency')));
 await p.click('.in-header [data-theme-toggle]'); await p.waitForTimeout(900);
@@ -20,12 +20,12 @@ await p.evaluate(() => window.scrollTo(0, 1500)); await p.waitForTimeout(300); a
 console.log('marquee set widths:', await p.evaluate(() => [...document.querySelectorAll('.in-marquee__set')].map((e) => Math.round(e.getBoundingClientRect().width))));
 await c.close();
 // 3. Phone menu + keyboard focus
-c = await b.newContext({ viewport: { width: 390, height: 844 } }); p = await c.newPage(); await p.goto('http://localhost:4321/');
+c = await b.newContext({ viewport: { width: 390, height: 844 } }); p = await c.newPage(); await p.goto('http://localhost:4326/');
 await p.click('#in-menu-btn'); console.log('menu open visible:', await p.locator('#in-menu').isVisible());
 await p.keyboard.press('Escape'); await p.waitForTimeout(700); console.log('menu closed:', !(await p.locator('#in-menu').isVisible()));
 await c.close();
 // 4. Focus ring
-c = await b.newContext({ viewport: { width: 1440, height: 900 } }); p = await c.newPage(); await p.goto('http://localhost:4321/');
+c = await b.newContext({ viewport: { width: 1440, height: 900 } }); p = await c.newPage(); await p.goto('http://localhost:4326/');
 await p.keyboard.press('Tab'); await p.keyboard.press('Tab');
 console.log('focus outline:', await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle + ' ' + getComputedStyle(document.activeElement).outlineWidth));
 await b.close();
