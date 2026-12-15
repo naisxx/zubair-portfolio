@@ -52,3 +52,6 @@ html.js .site .in-menu-fallback { display: none; }
 /* Motion off / reduced: keyframe delays must not leave content in its "from" state */
 html.in-motion-off *, html.in-motion-off *::before, html.in-motion-off *::after { animation-delay: 0s !important; transition-delay: 0s !important; }
 
+
+/* Footer column labels are h3 (no skipped heading level) with the original h4 look */
+.foot .foot__h { font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 20px; }
