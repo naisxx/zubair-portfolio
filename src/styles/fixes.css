@@ -71,3 +71,13 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 .faq__item::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-base) var(--ease-out), content-visibility var(--dur-base) allow-discrete; }
 .faq__item[open]::details-content { block-size: auto; }
 .faq__q:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Free-read form additions */
+[hidden] { display: none !important; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.chip { position: relative; display: inline-block; cursor: pointer; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.in-field--error .chips .chip { border-color: var(--error); }
+.btn-busy { opacity: 0.85; cursor: progress; }

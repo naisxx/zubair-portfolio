@@ -11,8 +11,9 @@ import fontSans from '../styles/fonts/ibm-plex-sans-latin-400-normal.woff2?url';
 import fontSans6 from '../styles/fonts/ibm-plex-sans-latin-600-normal.woff2?url';
 import fontCond from '../styles/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2?url';
 import fontMono from '../styles/fonts/ibm-plex-mono-latin-400-normal.woff2?url';
-interface Props { title: string; description: string; current?: string; path?: string; progress?: boolean }
-const { title, description, current = "", path = Astro.url.pathname, progress = false } = Astro.props;
+import fontMono5 from '../styles/fonts/ibm-plex-mono-latin-500-normal.woff2?url';
+interface Props { title: string; description: string; current?: string; path?: string; progress?: boolean; band?: boolean }
+const { title, description, current = "", path = Astro.url.pathname, progress = false, band = true } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 ---
 <!doctype html>
@@ -27,11 +28,17 @@ const canonical = new URL(path, Astro.site).href;
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
   <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content="Inherit">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <!-- TODO: og:image (1200x627 per page) once the designer supplies it -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F4F2EC">
   <link rel="preload" as="font" type="font/woff2" href={fontSans} crossorigin>
   <link rel="preload" as="font" type="font/woff2" href={fontSans6} crossorigin>
   <link rel="preload" as="font" type="font/woff2" href={fontCond} crossorigin>
   <link rel="preload" as="font" type="font/woff2" href={fontMono} crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href={fontMono5} crossorigin>
   <script is:inline>
     // No-flash init: theme, motion, currency. Runs before first paint.
     (function () {
@@ -62,7 +69,7 @@ const canonical = new URL(path, Astro.site).href;
     <Header current={current} />
     <PhoneMenu current={current} />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer band={band} />
   </div>
   <script>import '../scripts/site.ts';</script>
 </body>

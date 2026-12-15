@@ -155,3 +155,6 @@ if (menu && btn) {
   desktop.addEventListener('change', (e) => { if (e.matches) close(false); });
   addEventListener('pageshow', (e) => { if (e.persisted) close(false); });
 }
+
+/* Other scripts can ask for a currency change (free-read country select) */
+document.addEventListener('inherit:currency', (e) => setCur((e as CustomEvent<string>).detail));

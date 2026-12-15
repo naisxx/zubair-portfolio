@@ -1,9 +1,11 @@
 ---
 import { studio, freeReadHref } from '../settings';
 import CurrencySwitch from './CurrencySwitch.astro';
+interface Props { band?: boolean }
+const { band = true } = Astro.props;
 ---
 <div data-theme="dark" class="foot">
-  <div class="wrap foot__band">
+  {band ? <div class="wrap foot__band">
     <section class="in-band" data-reveal aria-labelledby="band-title">
       <div>
         <p class="in-band__prompt" aria-hidden="true">$ git clone your-repo --read-only</p>
@@ -15,7 +17,7 @@ import CurrencySwitch from './CurrencySwitch.astro';
         <div class="in-band__stamps"><span class="in-stamp" style="--tilt: -4deg">Read-only</span><span class="in-stamp" style="--tilt: 3deg">Under NDA</span></div>
       </div>
     </section>
-  </div>
+  </div> : <div style="height: 8px"></div>}
   <footer class="wrap">
     <div class="foot__grid" id="footer-nav">
       <div>

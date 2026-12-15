@@ -52,3 +52,21 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | Related card: `[Industry]`, `[N]k`, `[N]`, `[Outcome: ...]`, `[N]` tools | AI-integration card (same as Home) |
 | "See the codebase takeover offer", "Plan from" teaser `#` | Takeover offer page not built |
 | Whole page numbers | 400k lines, 12 yrs, 30 days, 6 to 2 weeks, zero downtime, 1 + 3 engineers come from the approved design; spec calls them placeholders to replace with defensible numbers |
+
+## Free read (`src/pages/free-read/index.astro`, `thanks.astro`)
+
+| Placeholder | Context |
+|---|---|
+| `[company]` | Sample document header (unmarked as in the design) |
+| `[Founder name]` | Sample document signature (unmarked) |
+| `[Founder first name]` | Form footer, thank-you text, step 02 of "what happens next" (unmarked) |
+| Links `#` | "How we handle your code", "Read our standard NDA", "privacy policy", "Security and confidentiality": pages/PDF not built |
+| Submission handling | `src/pages/api/free-read.ts` stores/sends nothing (TODO); no confirmation email, no NDA attachment |
+
+## Site-wide
+| Item | Where |
+|---|---|
+| Domain | `astro.config.mjs` `site` / `SITE_URL`; build warns while it is `example.com`, fails with `STRICT=1` |
+| og:image | Not set; needs a 1200 x 627 image per page |
+| Founder photo | Add `src/assets/founder.jpg` (or .png/.webp); until then the grey "Founder photo" slot shows |
+| Footer and menu `#` links | Services (AI integration, takeover, agent-readiness, upkeep), Writing, GitHub, Clutch, LinkedIn, voice call, Privacy, Terms, Legal notice, Security |

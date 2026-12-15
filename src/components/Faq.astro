@@ -1,0 +1,15 @@
+---
+// FAQ as <details name="..."> (exclusive, works without JS). `answer` slot content is passed as plain text or via slot per item.
+interface Item { q: string; a: string; upkeep?: boolean }
+interface Props { items: Item[]; name?: string }
+import Price from './Price.astro';
+const { items, name = 'faq' } = Astro.props;
+---
+<div>
+  {items.map((f, i) => (
+    <details class="faq__item" open={i === 0} name={name}>
+      <summary class="faq__q"><span>{f.q}</span><span class="faq__icon" aria-hidden="true">+</span></summary>
+      <div class="faq__a"><div><p>{f.a}{f.upkeep && <Price k="upkeepLong" />}{f.upkeep && '.'}</p></div></div>
+    </details>
+  ))}
+</div>

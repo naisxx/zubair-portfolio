@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import { emptyValues, validate, helpText, summary, roles, countries, needs, sizes, hosts, type Values, type Errors } from '../../lib/free-read';
+export const prerender = false; // reads the short-lived error cookie set by /api/free-read for the no-JS path
+
+let v: Values = emptyValues();
+let errs: Errors = {};
+const raw = Astro.cookies.get('fr_state')?.value;
+if (raw) {
+  try {
+    const s = JSON.parse(raw);
+    v = { ...emptyValues(), ...s.v };
+    errs = s.e ?? validate(v);
+  } catch { /* ignore a malformed cookie */ }
+  Astro.cookies.delete('fr_state', { path: '/free-read' });
+}
+const busy = Astro.url.searchParams.has('busy');
+const nErr = Object.keys(errs).length;
+const cls = (k: keyof Values) => (errs[k] ? 'in-field in-field--error' : 'in-field');
+// A single space (not empty) keeps the help line in the layout, like the approved design (:empty would hide it)
+const help = (k: keyof Values) => errs[k] || helpText[k] || ' ';
+const d = (k: keyof Values) => ({ 'aria-invalid': errs[k] ? 'true' : undefined, 'aria-describedby': `h-${k}` });
+
+const faqs = [
+  { q: 'Is it really free?', a: 'Yes. The read is two pages, written by a senior architect, with no obligation. We take three a month so we can do each one properly.' },
+  { q: 'Do you keep our code?', a: 'No. Access is read-only through a named account, nothing is copied to personal devices, and everything is deleted within 30 days of the read.' },
+  { q: 'Do we need a call?', a: "No. The written brief and read-only access are enough. If you'd like to talk it through, you can book a 30-minute voice call at any point." },
+  { q: "What if you can't help?", a: 'We say so in the read, plainly, and tell you what kind of team could. You still keep the two pages.' },
+  { q: 'Who sees the code?', a: 'The architect who writes the read and the engineers on the team, under NDA. No client code goes into third-party AI tools without your written consent.' },
+];
+---
+<BaseLayout
+  title="Free codebase read · Inherit"
+  description="A free 2-page written read of your codebase in 5 working days, by a senior architect. Read-only access under NDA. We take three a month."
+  path="/free-read/"
+  band={false}
+>
+  <section class="phead">
+    <div class="wrap fr-hero">
+      <div>
+        <p class="crumbs" data-reveal><a href="/">~</a>/<b>free-read</b></p>
+        <h1 data-reveal style="--d: 80ms">A free 2-page read of your codebase, in 5 working days.</h1>
+        <p class="phead__sub" data-reveal style="--d: 160ms">Written by a senior architect. Read-only access under NDA. We take three a month.</p>
+        <div class="hero__ctas" data-reveal style="--d: 240ms">
+          <a class="in-btn in-btn--primary" href="#form"><span class="in-btn__label">Start the request</span><span class="in-btn__arrow" aria-hidden="true">↓</span></a>
+          <a class="in-link" href="#">How we handle your code</a>
+        </div>
+      </div>
+      <div class="docstack" data-reveal style="--d: 200ms">
+        <div class="doc--back" aria-hidden="true"></div>
+        <div class="doc" role="img" aria-label="Example of the 2-page read: what it does well, the three biggest risks, what a fix would cost and take, and whether we can help">
+          <div class="doc__head"><span>codebase-read.pdf · page 1 of 2</span><span>[company]</span></div>
+          <h4>What it does well</h4><div class="doc__bar" style="width: 92%"></div><div class="doc__bar" style="width: 74%"></div>
+          <h4>The three biggest risks</h4><div class="doc__bar" style="width: 88%"></div><div class="doc__bar" style="width: 80%"></div><div class="doc__bar" style="width: 64%"></div>
+          <h4>What a fix would cost and take</h4><div class="doc__bar" style="width: 70%"></div>
+          <h4>Can we help?</h4><div class="doc__bar" style="width: 52%"></div>
+          <p class="doc__sig">— [Founder name]</p>
+        </div>
+        <span class="in-stamp" style="--tilt: -8deg; left: -36px; bottom: -18px">Read-only<small>access only</small></span>
+        <span class="in-stamp" style="--tilt: 6deg; right: -16px; top: -18px">Under NDA</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>what-you-get</b></p><h2>What you get</h2></div>
+      <ul class="deliv">
+        <li data-reveal style="--d: 0ms"><i>01</i><b>What the codebase does well</b><span>So you know what to protect, not only what to fix.</span></li>
+        <li data-reveal style="--d: 80ms"><i>02</i><b>The three biggest risks</b><span>Ranked, with where in the code each one lives.</span></li>
+        <li data-reveal style="--d: 160ms"><i>03</i><b>What a fix would cost and take</b><span>A price range and a timeframe, in EUR or AUD.</span></li>
+        <li data-reveal style="--d: 240ms"><i>04</i><b>An honest "we can help" or "we can't"</b><span>If we're not the right team, the read says so.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>what-we-need</b></p><h2>What we need</h2></div>
+      <div>
+        <div class="need">
+          <div data-reveal style="--d: 0ms"><i>01 · access</i><b>Read-only repository access</b><span>GitHub, GitLab, Azure DevOps or Bitbucket, through a read-only invite to a named account.</span></div>
+          <div data-reveal style="--d: 100ms"><i>02 · or</i><b>An export</b><span>If access isn't possible, a repository export works too.</span></div>
+          <div data-reveal style="--d: 200ms"><i>03 · brief</i><b>A 10-minute written brief</b><span>The form below. No call needed unless you want one.</span></div>
+        </div>
+        <p data-reveal style="margin-top: 28px; display: flex; gap: 20px; align-items: center"><span class="in-stamp" style="--tilt: -3deg">No prod data<small>ever</small></span><span class="muted" style="font-size: 16px">We never ask for, or accept, production data.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="form">
+    <div class="wrap fr-grid">
+      <div class="formcard" data-reveal>
+        <div data-form-pane>
+          <p class="in-sechead__path">~/<b>request</b> · about 10 minutes</p>
+          <h2 style="font: 600 36px/1.1 var(--font-sans); letter-spacing: -0.02em; margin-bottom: 36px">Request your free read</h2>
+          <form class="form" method="post" action="/api/free-read" novalidate data-free-read>
+            <p class="form__sum" role="alert" data-summary hidden={nErr === 0 && !busy}><b aria-hidden="true">−</b><span data-summary-text>{busy ? 'Too many requests. Try again in a minute.' : nErr ? summary(nErr) : ''}</span></p>
+            <p class="form__group"><span>// you</span><span>required unless marked</span></p>
+
+            <label class={cls('name')}><span class="in-field__label">Name</span><input class="in-field__input" name="name" autocomplete="name" aria-required="true" value={v.name} {...d('name')}><span class="in-field__help" id="h-name">{help('name')}</span></label>
+            <label class={cls('email')}><span class="in-field__label">Work email</span><input class="in-field__input" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" aria-required="true" value={v.email} {...d('email')}><span class="in-field__help" id="h-email">{help('email')}</span></label>
+            <label class={cls('company')}><span class="in-field__label">Company</span><input class="in-field__input" name="company" autocomplete="organization" aria-required="true" value={v.company} {...d('company')}><span class="in-field__help" id="h-company">{help('company')}</span></label>
+            <label class={cls('website')}><span class="in-field__label">Website</span><input class="in-field__input" name="website" inputmode="url" placeholder="company.com" aria-required="true" value={v.website} {...d('website')}><span class="in-field__help" id="h-website">{help('website')}</span></label>
+            <label class={cls('role')}><span class="in-field__label">Role</span>
+              <select class="in-field__input" name="role" aria-required="true" {...d('role')}><option value="">Choose…</option>{roles.map((r) => <option selected={v.role === r}>{r}</option>)}</select>
+              <span class="in-field__help" id="h-role">{help('role')}</span></label>
+            <label class={cls('country')}><span class="in-field__label">Country</span>
+              <select class="in-field__input" name="country" aria-required="true" {...d('country')}><option value="">Choose…</option>{countries.map((c) => <option selected={v.country === c}>{c}</option>)}</select>
+              <span class="in-field__help" id="h-country">{help('country')}</span><span class="cur" data-cur-note aria-live="polite"></span></label>
+
+            <p class="form__group"><span>// the codebase</span></p>
+            <div class={`${cls('need')} form__full`} role="radiogroup" aria-labelledby="l-need" aria-describedby="h-need"><span class="in-field__label" id="l-need">What do you need?</span>
+              <div class="chips">{needs.map((n) => <label class="chip"><input type="radio" name="need" value={n} checked={v.need === n}><span>{n}</span></label>)}</div>
+              <span class="in-field__help" id="h-need">{help('need')}</span></div>
+            <label class={`${cls('what')} form__full`}><span class="in-field__label">What the codebase does</span><textarea class="in-field__input in-field__input--area" name="what" maxlength="500" aria-required="true" placeholder="A booking platform used by 200 hotels; C# back end, Angular front end…" {...d('what')}>{v.what}</textarea><span class="in-field__help" id="h-what">{help('what')}</span><span class="count" data-count="what" data-max="500">{v.what.length} / 500</span></label>
+            <label class="in-field"><span class="in-field__label">Approximate size <span>optional</span></span><select class="in-field__input" name="size"><option value="">Choose…</option>{sizes.map((s) => <option selected={v.size === s}>{s}</option>)}</select></label>
+            <label class="in-field"><span class="in-field__label">Main stack <span>optional</span></span><input class="in-field__input" name="stack" placeholder="C#, .NET Framework 4.8, SQL Server" value={v.stack}></label>
+            <label class="in-field"><span class="in-field__label">Repository host <span>optional</span></span><select class="in-field__input" name="host"><option value="">Choose…</option>{hosts.map((h) => <option selected={v.host === h}>{h}</option>)}</select></label>
+            <div></div>
+            <label class={`${cls('why')} form__full`}><span class="in-field__label">What prompted this now? <span>optional</span></span><textarea class="in-field__input in-field__input--area" name="why" maxlength="300" placeholder="Our lead developer leaves in March…" aria-describedby="h-why">{v.why}</textarea><span class="in-field__help" id="h-why">{help('why')}</span><span class="count" data-count="why" data-max="300">{v.why.length} / 300</span></label>
+
+            <p class="form__group"><span>// paperwork</span></p>
+            <label class="check form__full"><input type="checkbox" name="nda" value="yes" checked={v.nda === 'yes'}><span>Send us your NDA, or use ours. <a href="#">Read our standard NDA</a> <span class="muted">(optional)</span></span></label>
+            <div class="form__full">
+              <label class="check"><input type="checkbox" name="consent" value="yes" aria-required="true" checked={v.consent === 'yes'} aria-describedby="h-consent" aria-invalid={errs.consent ? 'true' : undefined}><span>I agree to the <a href="#">privacy policy</a>, so you can store these details to reply and deliver the read.</span></label>
+              <p class="in-field in-field--error" style="margin-top: 8px" hidden={!errs.consent} data-consent-err><span class="in-field__help" id="h-consent">{errs.consent}</span></p>
+            </div>
+
+            <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp_url" tabindex="-1" autocomplete="off"></label></div>
+
+            <div class="formcard__foot form__full">
+              <p class="muted" style="font-size: 15px; max-width: 36ch">You'll hear from [Founder first name] within one working day.</p>
+              <button class="in-btn in-btn--primary" type="submit" data-submit><span class="in-btn__label" data-submit-label>Send request</span><span class="in-btn__arrow" aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </div>
+        <div class="thanks" role="status" tabindex="-1" hidden data-thanks>
+          <div class="thanks__tick" aria-hidden="true">✓</div>
+          <p class="in-sechead__path">~/<b>request</b> · received</p>
+          <h2 style="font: 600 40px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 8px 0 16px">Got it, <span data-first-name>there</span>.</h2>
+          <p style="font-size: 19px; line-height: 1.6; max-width: 34em">You'll hear from [Founder first name] within one working day, with read-only access instructions. A confirmation and our standard NDA are on their way to your inbox.</p>
+          <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 36px">
+            <a class="in-btn in-btn--secondary" href="/case-studies/leisure-booking/"><span class="in-btn__label">Read a case study meanwhile</span></a>
+          </div>
+        </div>
+      </div>
+      <aside class="fr-side" data-reveal style="--d: 150ms" aria-label="How your code is handled">
+        <span class="in-stamp" style="--tilt: -4deg">Read-only<small>access only</small></span>
+        <p>Access is a read-only invite to a named account. Nothing is copied to personal devices, and everything is deleted within 30 days.</p>
+        <span class="in-stamp" style="--tilt: 3deg">Under NDA<small>ours or yours</small></span>
+        <p>Use our two-page mutual NDA, or send yours with the request.</p>
+        <a class="in-link" href="#">Security and confidentiality</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>next</b> · 6 steps</p><h2>What happens next</h2></div>
+      <ol class="next">
+        <li data-reveal style="--d: 0ms"><i>01</i><span>You see a thank-you page and get a confirmation email with our standard NDA.</span><em>right away</em></li>
+        <li data-reveal style="--d: 60ms"><i>02</i><span>[Founder first name] replies personally with read-only access instructions.</span><em>within 1 working day</em></li>
+        <li data-reveal style="--d: 120ms"><i>03</i><span>You send a read-only invite to a named account, or an export.</span><em>when you're ready</em></li>
+        <li data-reveal style="--d: 180ms"><i>04</i><span>The team writes the read; the architect edits and signs it.</span><em>5 working days</em></li>
+        <li data-reveal style="--d: 240ms"><i>05</i><span>You get two pages: strengths, three risks, cost and time, can we help.</span><em>day 5</em></li>
+        <li data-reveal style="--d: 300ms"><i>06</i><span>One follow-up, offering a voice call or a proposal. Then we leave it with you.</span><em>3 days later</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · 5</p><h2>Questions</h2></div>
+      <div data-reveal><Faq items={faqs} name="faq-fr" /></div>
+    </div>
+  </section>
+
+  <script>import '../../scripts/free-read.ts';</script>
+</BaseLayout>

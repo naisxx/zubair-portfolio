@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Price from '../../components/Price.astro';
+import Faq from '../../components/Faq.astro';
 import CurrencySwitch from '../../components/CurrencySwitch.astro';
 import { freeReadHref, caseHref, voiceCallHref } from '../../settings';
 
@@ -139,12 +140,7 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · 6</p><h2>Questions</h2></div>
       <div data-reveal>
-        {faqs.map((f, i) => (
-          <details class="faq__item" open={i === 0} name="faq">
-            <summary class="faq__q"><span>{f.q}</span><span class="faq__icon" aria-hidden="true">+</span></summary>
-            <div class="faq__a"><div><p>{f.a}{f.upkeep && <Price k="upkeepLong" />}{f.upkeep && '.'}</p></div></div>
-          </details>
-        ))}
+        <Faq items={faqs} />
       </div>
     </div>
   </section>

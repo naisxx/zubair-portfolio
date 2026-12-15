@@ -6,6 +6,6 @@ import node from '@astrojs/node';
 export default defineConfig({
   output: 'static',
   adapter: node({ mode: 'standalone' }),
-  site: 'https://example.com', // TODO: real domain
+  site: process.env.SITE_URL || 'https://example.com', // PLACEHOLDER domain: set SITE_URL (or edit) before launch; scripts/check-build.mjs flags it
   build: { inlineStylesheets: 'auto' },
 });

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Price from '../components/Price.astro';
+import FounderPhoto from '../components/FounderPhoto.astro';
 import { freeReadHref, caseHref } from '../settings';
 
 const stacks = [
@@ -176,10 +177,7 @@ const offers = [
       <SectionHead path="about" meta="founder-led" word="Founder" />
       <div class="founder">
         <div data-reveal>
-          <div class="portrait">
-            <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: var(--paper-sunk); display: grid; place-items: center; font: 400 13px/1 var(--font-mono); color: var(--ink-muted)">Founder photo</div>
-            <div class="portrait__dither" aria-hidden="true"></div>
-          </div>
+          <FounderPhoto />
           <p class="portrait__cap"><span>[Founder name]</span><span>hover: original</span></p>
         </div>
         <div data-reveal style="--d: 150ms">

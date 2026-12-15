@@ -1,34 +1,53 @@
 import type { APIRoute } from 'astro';
+import { emptyValues, fieldNames, validate, type Values } from '../../lib/free-read';
 export const prerender = false;
 
-// Free-mail domains are flagged, not rejected (spec: "reject with a polite message, or flag").
-const FREE_MAIL = new Set(['gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de', 'mail.com', 'yandex.com']);
-const required = ['name', 'email', 'company', 'role', 'country', 'need', 'about', 'consent'] as const;
-const limits: Record<string, number> = { name: 200, email: 254, company: 300, about: 500, prompted: 300, stack: 200 };
+// JSON clients (Accept: application/json or a JSON body) get JSON. Native form posts get a 303:
+// success -> /free-read/thanks/, errors -> /free-read/ with the values and messages in a short-lived cookie.
+// TODO(INH-1): store/forward the submission (pipeline sheet, notification, confirmation email with the NDA).
+// Nothing is stored or sent here, and there are no secrets in this file.
 
-export const POST: APIRoute = async ({ request, redirect }) => {
-  const ct = request.headers.get('content-type') || '';
-  const isForm = ct.includes('form');
-  let data: Record<string, string> = {};
+const hits = new Map<string, number[]>(); // naive in-memory rate limit; use the host's edge limiter in production
+const limited = (ip: string) => {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > 6;
+};
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+export const POST: APIRoute = async ({ request, redirect, cookies, clientAddress }) => {
+  const isJson = (request.headers.get('content-type') || '').includes('json') || (request.headers.get('accept') || '').includes('application/json');
+  const raw: Record<string, string> = {};
   try {
-    if (isForm) { const f = await request.formData(); f.forEach((v, k) => { if (typeof v === 'string') data[k] = v.trim(); }); }
-    else data = Object.fromEntries(Object.entries(await request.json()).map(([k, v]) => [k, String(v ?? '').trim()]));
-  } catch { return json({ ok: false, errors: { _: 'Could not read the request.' } }, 400); }
-
-  if (data.website) return isForm ? redirect('/free-read/thanks/', 303) : json({ ok: true }); // honeypot: pretend success
-
-  const errors: Record<string, string> = {};
-  for (const k of required) if (!data[k]) errors[k] = 'This field is required.';
-  for (const [k, max] of Object.entries(limits)) if ((data[k] || '').length > max) errors[k] = `Keep this under ${max} characters.`;
-  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'Enter a valid email address.';
-  if (Object.keys(errors).length) {
-    return isForm ? redirect('/free-read/?error=1', 303) : json({ ok: false, errors }, 422);
+    if ((request.headers.get('content-type') || '').includes('json')) {
+      for (const [k, v] of Object.entries(await request.json())) raw[k] = String(v ?? '');
+    } else {
+      (await request.formData()).forEach((v, k) => { if (typeof v === 'string') raw[k] = v; });
+    }
+  } catch {
+    return json({ ok: false, errors: { _: 'Could not read the request.' } }, 400);
   }
 
-  const freeEmail = FREE_MAIL.has(data.email.split('@')[1]?.toLowerCase());
-  // TODO(INH-1): store/forward the submission (pipeline sheet, notification, confirmation email).
-  // Nothing is sent or stored here; no secrets. Add rate limiting at the host/edge.
-  return isForm ? redirect('/free-read/thanks/', 303) : json({ ok: true, freeEmail });
-};
+  if (raw.hp_url) return isJson ? json({ ok: true }) : redirect('/free-read/thanks/', 303); // honeypot: pretend success
+  let ip = 'unknown'; try { ip = clientAddress; } catch { /* not available in some adapters */ }
+  if (limited(ip)) return isJson ? json({ ok: false, errors: { _: 'Too many requests. Try again in a minute.' } }, 429) : redirect('/free-read/?busy=1', 303);
 
-const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+  const values = emptyValues();
+  for (const k of fieldNames) values[k] = (raw[k] ?? '').toString().slice(0, 600);
+  if (!raw.consent) values.consent = '';
+  const errors = validate(values);
+
+  if (Object.keys(errors).length) {
+    if (isJson) return json({ ok: false, errors }, 422);
+    cookies.set('fr_state', JSON.stringify({ v: values, e: errors }), { path: '/free-read', maxAge: 300, httpOnly: true, sameSite: 'lax' });
+    return redirect('/free-read/#form', 303);
+  }
+
+  cookies.delete('fr_state', { path: '/free-read' });
+  const first = values.name.trim().split(/\s+/)[0].slice(0, 60);
+  if (isJson) return json({ ok: true, firstName: first });
+  cookies.set('fr_name', first, { path: '/free-read', maxAge: 600, httpOnly: true, sameSite: 'lax' });
+  return redirect('/free-read/thanks/', 303);
+};
