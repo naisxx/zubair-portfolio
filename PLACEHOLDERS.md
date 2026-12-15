@@ -38,3 +38,17 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | Teardown link `#` | "Read the teardown": writing section not built |
 | "Book a 30-minute voice call" `#` | `voiceCallHref` in `src/settings.ts`; scheduler URL unknown |
 | Prices | Taken from the spec ("prices are placeholders from the go-to-market roadmap"); edit in `src/settings.ts` |
+
+## Case study: leisure booking (`src/pages/case-studies/leisure-booking.astro`)
+
+| Placeholder | Context |
+|---|---|
+| `[N] weeks` | Situation: weeks of handover left |
+| `[the vendor's own infrastructure]` | Situation: where builds ran |
+| `[the client's CI]` | Day 13-20 step |
+| `[The part you chose not to touch]` | "kept as is" decision card |
+| `[uptime monitoring]` | Result 1 note: source of the downtime figure |
+| `[N]` | Result 2 note: months after takeover |
+| Related card: `[Industry]`, `[N]k`, `[N]`, `[Outcome: ...]`, `[N]` tools | AI-integration card (same as Home) |
+| "See the codebase takeover offer", "Plan from" teaser `#` | Takeover offer page not built |
+| Whole page numbers | 400k lines, 12 yrs, 30 days, 6 to 2 weeks, zero downtime, 1 + 3 engineers come from the approved design; spec calls them placeholders to replace with defensible numbers |

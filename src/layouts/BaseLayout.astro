@@ -11,8 +11,8 @@ import fontSans from '../styles/fonts/ibm-plex-sans-latin-400-normal.woff2?url';
 import fontSans6 from '../styles/fonts/ibm-plex-sans-latin-600-normal.woff2?url';
 import fontCond from '../styles/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2?url';
 import fontMono from '../styles/fonts/ibm-plex-mono-latin-400-normal.woff2?url';
-interface Props { title: string; description: string; current?: string; path?: string }
-const { title, description, current = '', path = Astro.url.pathname } = Astro.props;
+interface Props { title: string; description: string; current?: string; path?: string; progress?: boolean }
+const { title, description, current = "", path = Astro.url.pathname, progress = false } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 ---
 <!doctype html>
@@ -58,6 +58,7 @@ const canonical = new URL(path, Astro.site).href;
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="site">
+    {progress && <div class="progress" aria-hidden="true"></div>}
     <Header current={current} />
     <PhoneMenu current={current} />
     <main id="main"><slot /></main>
