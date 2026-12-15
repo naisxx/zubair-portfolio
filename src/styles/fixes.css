@@ -55,3 +55,19 @@ html.in-motion-off *, html.in-motion-off *::before, html.in-motion-off *::after 
 
 /* Footer column labels are h3 (no skipped heading level) with the original h4 look */
 .foot .foot__h { font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 20px; }
+
+/* ---------- Offer page additions ---------- */
+.shrink__fill { }
+html:not(.js) .shrink__fill { transform: scaleX(0.62); }
+.price__amt, .in-facts__v.cur-v { font-variant-numeric: tabular-nums; }
+
+/* FAQ as <details name="faq">: works with no JS; height animates where ::details-content is supported */
+:root { interpolate-size: allow-keywords; }
+.faq__q { list-style: none; }
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::marker { content: ""; }
+.faq__a { display: block; }
+.faq__item[open] .faq__icon { transform: rotate(45deg); background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.faq__item::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-base) var(--ease-out), content-visibility var(--dur-base) allow-discrete; }
+.faq__item[open]::details-content { block-size: auto; }
+.faq__q:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

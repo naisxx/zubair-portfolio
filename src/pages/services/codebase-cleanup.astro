@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Price from '../../components/Price.astro';
+import CurrencySwitch from '../../components/CurrencySwitch.astro';
+import { freeReadHref, caseHref, voiceCallHref } from '../../settings';
+
+const faqs: { q: string; a: string; upkeep?: boolean }[] = [
+  { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before we start and once after. You get both reports, so you can run the count yourself.' },
+  { q: 'What if you miss the reduction target?', a: 'You pay in proportion. If we reach 60% of the agreed target, you pay 60% of the price. The target is agreed in writing after the free read, before any work starts.' },
+  { q: 'Will any features change?', a: 'No. Before we change anything we write a behaviour checklist with you, and every item on it must still pass at the end of the week.' },
+  { q: 'Do you need our production data?', a: "No, never. Read-only access to the repository and its CI is enough. We work from the code and the tests, not from your users' data." },
+  { q: 'Is one week really enough?', a: 'For one size band, yes. The free read tells us where the weight is, so the week is planned before it starts. Larger codebases move up a band, not into an open-ended project.' },
+  { q: 'What happens after the week?', a: 'You keep the CI checks, lint rules and agent instruction files, so the codebase stays smaller. If you want us to watch it, the upkeep plan starts at ', upkeep: true },
+];
+---
+<BaseLayout
+  title="Codebase cleanup · Inherit"
+  description="Make your AI-built codebase smaller and readable again in one week. From €3,500, paid in proportion to the reduction we deliver."
+  current="/services/codebase-cleanup/"
+  path="/services/codebase-cleanup/"
+>
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/#services">services</a>/<b>codebase-cleanup</b></p>
+      <div class="hero__grid" style="align-items: start">
+        <div>
+          <p class="in-sechead__path" data-reveal>02 · codebase cleanup</p>
+          <h1 data-reveal style="--d: 80ms">Make your AI-built codebase smaller and readable again, in one week.</h1>
+          <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs of startups with paying users and an AI-built codebase. We pin what it does, cut what it doesn't need, and you pay in proportion to the reduction we deliver.</p>
+          <div class="hero__ctas" data-reveal style="--d: 240ms">
+            <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+            <a class="in-btn in-btn--secondary" href={voiceCallHref}><span class="in-btn__label">Book a 30-minute voice call</span></a>
+          </div>
+        </div>
+        <div class="shrink" data-reveal style="--d: 300ms; margin-top: 96px">
+          <p class="hero__proof-label"><span>$ cloc --by-percent before after</span><span>illustrative</span></p>
+          <div class="shrink__row"><span>before</span><div class="shrink__bar"></div><span class="shrink__v">your line count</span></div>
+          <div class="shrink__row"><span>after</span><div class="shrink__bar shrink__bar--after"><div class="shrink__fill"></div></div><span class="shrink__v">− agreed target</span></div>
+          <p class="muted" style="font-size: 15px; line-height: 1.5; margin-top: 8px">Behaviour unchanged: every item on the checklist passes before and after.</p>
+        </div>
+      </div>
+      <div class="in-facts" data-reveal style="--d: 320ms">
+        <div class="in-facts__item"><span class="in-facts__k">price from</span><Price k="cleanup" class="in-facts__v" /></div>
+        <div class="in-facts__item"><span class="in-facts__k">duration</span><span class="in-facts__v">1 week per size band</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">in proportion to reduction</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo + CI access</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>who-its-for</b></p><h2>Who it is for</h2></div>
+      <ul class="bullets">
+        <li data-reveal style="--d: 0ms">Your product has paying users, and most of its code was written with AI assistants.</li>
+        <li data-reveal style="--d: 100ms">Every new feature breaks an old one, and nobody on the team can say exactly why.</li>
+        <li data-reveal style="--d: 200ms">Your engineers now spend more time reading the code than changing it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>deliverables</b> · 5 files</p><h2>What you get</h2></div>
+      <ul class="deliv">
+        <li data-reveal style="--d: 0ms"><i>01</i><b>A reduced codebase</b><span>Smaller by the agreed target, merged through your normal review process.</span></li>
+        <li data-reveal style="--d: 80ms"><i>02</i><b>A behaviour checklist</b><span>Written with you before any change, so "nothing broke" is something you can check.</span></li>
+        <li data-reveal style="--d: 160ms"><i>03</i><b>CI checks</b><span>Run on every pull request, so the checklist keeps passing after we leave.</span></li>
+        <li data-reveal style="--d: 240ms"><i>04</i><b>Lint rules</b><span>Tuned to stop the patterns that made the codebase grow in the first place.</span></li>
+        <li data-reveal style="--d: 320ms"><i>05</i><b>Agent instruction files</b><span>So the AI assistants your team uses write code that fits the cleaned-up structure.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b> · 1 week</p><h2>How it works</h2></div>
+      <ol class="tl">
+        <li data-reveal style="--d: 0ms"><span class="tl__when">before</span><div><b>Free read and a target</b><span>We read the code, then agree a reduction target and the size band in writing.</span></div></li>
+        <li data-reveal style="--d: 80ms"><span class="tl__when">day 1</span><div><b>Behaviour checklist</b><span>We write down what the product must keep doing, and turn it into checks that run.</span></div></li>
+        <li data-reveal style="--d: 160ms"><span class="tl__when">days 2–4</span><div><b>Reduce</b><span>Duplicate code, dead paths and unused dependencies go. Each change is small and reviewed.</span></div></li>
+        <li data-reveal style="--d: 240ms"><span class="tl__when">day 5</span><div><b>Guardrails</b><span>CI checks, lint rules and agent instruction files land, so the gains hold.</span></div></li>
+        <li data-reveal style="--d: 320ms"><span class="tl__when">handover</span><div><b>Count and invoice</b><span>Lines are counted again with the same open-source counter. You pay for what was delivered.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
+      <div data-reveal>
+        <table class="price">
+          <thead><tr><th scope="col">codebase size (non-blank, non-comment lines)</th><th scope="col">price for one week · <span data-c="EUR">€ EUR</span><span data-c="AUD">A$ AUD</span></th><th scope="col">reduction target</th></tr></thead>
+          <tbody>
+            <tr><td>20,000–50,000</td><td><Price k="cleanup" class="price__amt" /></td><td class="muted">Agreed after the free read</td></tr>
+            <tr><td>50,000–100,000</td><td><Price k="cleanupM" class="price__amt" /></td><td class="muted">Agreed after the free read</td></tr>
+            <tr><td>100,000+</td><td><Price k="cleanupL" class="price__amt" /></td><td class="muted">Agreed after the free read</td></tr>
+          </tbody>
+        </table>
+        <div class="price__note"><b>60% → 60%</b><span>If we hit 60% of the agreed target, you pay 60% of the price. Lines are counted with an open-source counter, before and after.</span></div>
+        <div class="price__cur"><CurrencySwitch /><p class="muted mono" style="font-size: 13px" aria-live="polite"><span data-c="EUR">Prices in EUR, excluding VAT. Switch to AUD in the header.</span><span data-c="AUD">Prices in AUD, converted from EUR at A$1.65 = €1 and rounded. Invoiced in AUD.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>proof</b></p><h2>Proof</h2></div>
+      <div class="cards2">
+        <div data-reveal style="--d: 0ms"><a class="in-case" href={caseHref}>
+          <span class="in-case__tab">cleanup / [slug].md</span>
+          <div class="in-case__body">
+            <p class="in-case__meta"><span class="ph">[Industry]</span> · <span class="ph">[N]k</span> lines · AI-built</p>
+            <h3 class="in-case__title"><span class="ph">[Outcome: what got smaller, in how long, with what unchanged]</span></h3>
+            <div class="in-case__foot"><div class="in-case__metric">−[N]%<small>lines, counted with cloc</small></div><span class="in-case__go">Read</span></div>
+          </div>
+        </a></div>
+        <div data-reveal style="--d: 120ms"><a class="teaser" href="#">
+          <p class="in-sechead__path" style="margin: 0">~/writing/<b>teardown</b> · public</p>
+          <h3>A public teardown: what we would cut from <span class="ph">[an open-source AI-built project]</span>, and why</h3>
+          <span class="in-link">Read the teardown</span>
+        </a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
+      <ul class="wont">
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Rewrite it in a new language</s><span>We keep your stack. A rewrite is a different, riskier project, and not what you need to move faster.</span></div></li>
+        <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Change your features</s><span>Behaviour stays exactly as it is. That's what the checklist is for.</span></div></li>
+        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Work without tests</s><span>If the checks don't exist yet, writing them is the first part of the week.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · 6</p><h2>Questions</h2></div>
+      <div data-reveal>
+        {faqs.map((f, i) => (
+          <details class="faq__item" open={i === 0} name="faq">
+            <summary class="faq__q"><span>{f.q}</span><span class="faq__icon" aria-hidden="true">+</span></summary>
+            <div class="faq__a"><div><p>{f.a}{f.upkeep && <Price k="upkeepLong" />}{f.upkeep && '.'}</p></div></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,17 +1,24 @@
-# Usage: python qa/compare.py <iter>  -> qa/home/cmp-<iter>-<n>.png (reference left, ours right), 4 tiles
+# Usage: python qa/compare.py <page> <iter> <refFile> <tile> <anchorRefY> <myPageY>
+# Writes qa/<page>/cmp-<iter>-<tile>.png: reference tile (left) and our 1440 light shot (right), same scale.
+# anchorRefY = y inside the reference tile of a landmark (hairline), myPageY = that landmark's y in our page (qa/tops.mjs).
+# Tile 1 uses anchor 0/0. Reference tiles are 1440-px frames scaled to 916 px.
 import sys
 from PIL import Image
-it=sys.argv[1]
-R='C:/inherit-hq/inherit-handoff/inherit-handoff/reference-screenshots/'
-ours=Image.open(f'qa/home/iter-{it}-1440-light.png').convert('RGB')
-s=916/1440
-refs={1:('home-1-2.png',(12,24,928,1151)),2:('home-1-2.png',(940,24,1856,1151)),3:('home-3-4.png',(12,24,928,1151)),4:('home-3-4.png',(940,24,1856,1151))}
-# ref tile height in page px ~ 1127/s
-th=int(1127/s)
-offs=[int(a) for a in (sys.argv[2:] or [0,0,0,0])]
-for n,(f,box) in refs.items():
-    ref=Image.open(R+f).convert('RGB').crop(box)
-    y0=offs[n-1] if offs[n-1] else (n-1)*th
-    t=ours.crop((0,y0,1440,min(y0+th,ours.height))).resize((916,int(min(th,ours.height-y0)*s)))
-    out=Image.new('RGB',(916*2+10,max(ref.height,t.height)),'red')
-    out.paste(ref,(0,0)); out.paste(t,(926,0)); out.save(f'qa/home/cmp-{it}-{n}.png')
+page, it, ref, tile, ay, my = sys.argv[1:7]
+tile, ay, my = int(tile), float(ay), float(my)
+R = 'C:/inherit-hq/inherit-handoff/inherit-handoff/reference-screenshots/'
+s = 916 / 1440
+boxes = {1: (12, 24, 928, 1040), 2: (940, 24, 1856, 1040)}
+box = boxes[1 if tile % 2 else 2]
+im = Image.open(R + ref).convert('RGB')
+H = im.height
+box = (box[0], box[1], box[2], min(box[3], H - 10) if H < 1100 else 1151)
+r = im.crop(box)
+ours = Image.open(f'qa/{page}/iter-{it}-1440-light.png').convert('RGB')
+y0 = max(0, int(my - ay / s))
+t = ours.crop((0, y0, 1440, min(y0 + int(r.height / s), ours.height)))
+t = t.resize((916, int(t.height * s)))
+out = Image.new('RGB', (916 * 2 + 10, max(r.height, t.height)), 'red')
+out.paste(r, (0, 0)); out.paste(t, (926, 0))
+out.save(f'qa/{page}/cmp-{it}-{tile}.png')
+print('y0', y0)

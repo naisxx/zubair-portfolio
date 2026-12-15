@@ -42,3 +42,6 @@ export const nav = [
   { label: 'About', href: '/#about' },
 ];
 export const freeReadHref = '/free-read/';
+
+export const caseHref = '/case-studies/leisure-booking/';
+export const voiceCallHref = '#'; // TODO: scheduler URL (voice only, 30 minutes)

@@ -28,3 +28,13 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | `[Legal entity name]` | Footer bottom bar (unmarked) | "© 2027 [Legal entity name]" (settings.ts) |
 | `#` links | Footer/Home: AI integration, Takeover, Agent-readiness, Upkeep, Writing, GitHub, Clutch, LinkedIn, voice call, Privacy, Terms, Legal notice, Security, More about us, View on GitHub, Read the write-up | targets not yet decided or built |
 | Domain | `astro.config.mjs` `site` | canonical URLs use `https://example.com` until the real domain exists |
+
+## Offer: codebase cleanup (`src/pages/services/codebase-cleanup.astro`)
+
+| Placeholder | Context |
+|---|---|
+| `[Industry]`, `[N]k`, `[Outcome: ...]`, `−[N]%`, `cleanup / [slug].md` | Proof card 1 (same as Home case card 2) |
+| `[an open-source AI-built project]` | Teardown teaser title |
+| Teardown link `#` | "Read the teardown": writing section not built |
+| "Book a 30-minute voice call" `#` | `voiceCallHref` in `src/settings.ts`; scheduler URL unknown |
+| Prices | Taken from the spec ("prices are placeholders from the go-to-market roadmap"); edit in `src/settings.ts` |

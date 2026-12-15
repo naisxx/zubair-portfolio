@@ -14,7 +14,7 @@ const { current = '' } = Astro.props;
     <div class="prefs">
       <CurrencySwitch />
       <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><ThemeIcons /></button>
-      <button class="in-switch" type="button" role="switch" aria-checked="true" data-motion-toggle><span class="in-switch__track"></span><span class="in-switch__txt" data-motion-label>motion: on</span><span class="sr">Motion</span></button>
+      <button class="in-switch" type="button" role="switch" aria-checked="true" data-motion-toggle><span class="in-switch__track"></span><span class="in-switch__txt" data-motion-label aria-hidden="true">motion: on</span><span class="sr">Motion</span></button>
     </div>
     <a class="in-btn in-btn--primary in-btn--sm" href={freeReadHref}><span class="in-btn__label">Free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
     <button class="in-header__menu in-menu-btn" id="in-menu-btn" type="button" aria-expanded="false" aria-controls="in-menu"><span>menu</span><span class="in-menu-btn__glyph" aria-hidden="true">≡</span></button>
