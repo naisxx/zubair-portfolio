@@ -1,15 +1,19 @@
 ---
 import type { CaseStudy } from '../lib/case-studies';
 import { caseHref, caseTab, metaLine } from '../lib/case-studies';
-interface Props { study: CaseStudy; delay?: number; vt?: boolean }
-const { study, delay = 0, vt = true } = Astro.props;
+import PenUnderline from './pen/PenUnderline.astro';
+interface Props { study: CaseStudy; delay?: number; vt?: boolean; underline?: string }
+const { study, delay = 0, vt = true, underline } = Astro.props;
 const d = study.data;
+// Optional pen underline on a phrase of the title (the phrase must appear verbatim in the title).
+const at = underline ? d.title.indexOf(underline) : -1;
+const parts = at >= 0 ? [d.title.slice(0, at), underline!, d.title.slice(at + underline!.length)] : null;
 ---
 <div data-reveal style={`--d: ${delay}ms`} data-case-card={study.data.slug} data-offer={d.offer_tag.toLowerCase().replace(/\s+/g, '-')}><a class="in-case" href={caseHref(d.slug)} style={vt ? `view-transition-name: case-${d.slug}` : undefined}>
   <span class="in-case__tab">{caseTab(study)}</span>
   <div class="in-case__body">
     <p class="in-case__meta">{metaLine(study)}</p>
-    <h3 class="in-case__title">{d.title}</h3>
+    <h3 class="in-case__title">{parts ? <>{parts[0]}<PenUnderline at={700}>{parts[1]}</PenUnderline>{parts[2]}</> : d.title}</h3>
     <div class="in-case__foot"><div class="in-case__metric">{d.card_metric.value}<small>{d.card_metric.label}</small></div><span class="in-case__go">Read</span></div>
   </div>
 </a></div>

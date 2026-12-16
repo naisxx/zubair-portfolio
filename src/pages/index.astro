@@ -13,7 +13,7 @@ import PenTick from '../components/pen/PenTick.astro';
 import PenArrow from '../components/pen/PenArrow.astro';
 import PenNote from '../components/pen/PenNote.astro';
 import caveat6 from '../styles/fonts/caveat-latin-600-normal.woff2?url';
-import { freeReadHref, caseHref, ext, readinessHref } from '../settings';
+import { freeReadHref, caseHref, ext, readinessHref, prices, fmt } from '../settings';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
 
 const live = await getLiveCaseStudies();
@@ -97,6 +97,7 @@ const offers = [
         </div>
         <div class="prob" data-reveal style="--d: 120ms">
           <span class="prob__n">02 / ai-built</span>
+          <span class="pen-wrap" data-reveal="pen" style="margin: -6px 0 -4px"><PenNote size={27} rot={-2} at={700} dur={900}>most of our calls right now</PenNote></span>
           <h3 class="prob__h">Your AI-built codebase grew faster than anyone can read it.</h3>
           <p class="prob__p">Features shipped, but every change now breaks something. We shrink it, pin its behaviour with checks, and hand it back readable.</p>
           <a class="in-link" href="/services/codebase-cleanup/">Codebase cleanup</a>
@@ -115,11 +116,16 @@ const offers = [
     <div class="wrap">
       <div class="sechead-row">
         <SectionHead path="services" meta="5 offers" word="Services" />
-        <p class="muted" style="max-width: 30ch; font-size: 18px" data-reveal>Fixed scope, fixed price, and payment tied to the result we commit to.</p>
+        <div class="sechead-aside">
+          <p class="muted" style="font-size: 18px; margin: 0" data-reveal>Fixed scope, fixed price, and payment tied to the result we commit to.</p>
+          <span class="pen-wrap" data-reveal="pen"><PenNote size={28} rot={-1.5} at={400} dur={900}>Not sure? Most teams start with the cleanup<PenArrow dir="down" at={1300} /></PenNote></span>
+        </div>
       </div>
       <div class="offers">
         {offers.map((o, i) => (
-          <div data-reveal style={`--d: ${i * 80}ms`}><a class="in-offer" href={o.href}><span class="in-offer__n">{o.n}</span><span class="in-offer__name">{o.name}</span><span class="in-offer__out">{o.out}</span><Price k={o.k} prefix="from " class="in-offer__price" /></a></div>
+          <div data-reveal style={`--d: ${i * 80}ms`}><a class="in-offer" href={o.href}><span class="in-offer__n">{o.n}</span><span class="in-offer__name">{o.name}</span><span class="in-offer__out">{o.out}</span>{o.k === 'cleanup'
+            ? <span class="in-offer__price"><PenCircle at={500} padX={10} padY={9}>{'from ' + fmt.eur(prices.cleanup)}</PenCircle></span>
+            : <Price k={o.k} prefix="from " class="in-offer__price" />}</a></div>
         ))}
       </div>
     </div>
@@ -130,7 +136,7 @@ const offers = [
       <SectionHead path="process" meta="4 steps" word="Process" />
       <ol class="steps">
         <li class="steps__line" data-reveal="line" aria-hidden="true"></li>
-        <li class="step step--key" data-reveal style="--d: 100ms"><span class="step__n">01</span><span class="step__when">week 0 · free</span><h3 class="step__h">Free codebase read</h3><p class="step__p">Read-only access. A 2-page written read.</p></li>
+        <li class="step step--key" data-reveal style="--d: 100ms"><span class="step__n">01</span><span class="step__when">week 0 · free</span><h3 class="step__h"><PenCircle at={900} padX={14} padY={10}>Free codebase read</PenCircle></h3><p class="step__p">Read-only access. A 2-page written read.</p><span class="pen-wrap" data-reveal="pen"><PenNote size={26} rot={-2} at={1500} dur={900} style="margin-top: 10px">You can stop after this one. Really.</PenNote></span></li>
         <li class="step" data-reveal style="--d: 250ms"><span class="step__n">02</span><span class="step__when">within days</span><h3 class="step__h">Fixed proposal</h3><p class="step__p">A scope, a price and a result we commit to.</p></li>
         <li class="step" data-reveal style="--d: 400ms"><span class="step__n">03</span><span class="step__when">1–8 weeks</span><h3 class="step__h">Delivery</h3><p class="step__p">One senior architect accountable; three engineers doing the work.</p></li>
         <li class="step" data-reveal style="--d: 550ms"><span class="step__n">04</span><span class="step__when">on acceptance</span><h3 class="step__h">Pay on results</h3><p class="step__p">Acceptance tests pass or reduction targets are met, or you pay less.</p></li>
@@ -145,7 +151,7 @@ const offers = [
         <a class="in-btn in-btn--secondary" href={caseHref} data-reveal><span class="in-btn__label">All case studies</span></a>
       </div>
       <div class="cards3">
-        {featured.map((c, i) => <CaseCard study={c} delay={i * 120} />)}
+        {featured.map((c, i) => <CaseCard study={c} delay={i * 120} underline={i === 0 ? 'without stopping' : undefined} />)}
       </div>
     </div>
   </section>
@@ -181,6 +187,7 @@ const offers = [
             <p class="in-note">Read before we touch. It's the one rule we've never broken.<span class="in-note__by">founder</span></p>
             <a class="in-link" href={ext.linkedin} data-placeholder="linkedin">Zubair on LinkedIn</a>
           </div>
+          <div class="founder__sign" data-reveal="pen"><PenNote size={44} rot={-3} at={300} dur={1100}>Zubair</PenNote></div>
         </div>
         <dl class="founder__facts" data-reveal style="--d: 150ms">
           <div><dt>Based in</dt><dd>Karachi (PKT, UTC+5)</dd></div>

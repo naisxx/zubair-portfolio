@@ -61,3 +61,8 @@ html:not(.js) .pen-note { clip-path: none !important; animation: none !important
   .h2x__grid { grid-template-columns: minmax(0, 1fr); }
   .h2x__margin { border-left: 0; border-top: 1.5px dashed var(--rule); padding: 24px 0 0; gap: 28px; }
 }
+
+/* pen notes in other sections */
+.pen-wrap { display: block; }
+.sechead-aside { display: flex; flex-direction: column; gap: 10px; max-width: 34ch; }
+.founder__sign { margin-top: 28px; }
