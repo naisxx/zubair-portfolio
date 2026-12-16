@@ -10,7 +10,7 @@ const walk = (d) => {
     else if (/\.(html|xml|txt|json)$/.test(f) && readFileSync(p, 'utf8').includes(PLACEHOLDER)) hits.push(p);
   }
 };
-walk('dist/client');
+walk('dist');
 if (hits.length) {
   const msg = `[check-build] "${PLACEHOLDER}" (placeholder domain) found in ${hits.length} file(s). Set \`site\` in astro.config.mjs (or SITE_URL) before launch.`;
   if (process.env.STRICT === '1') { console.error(msg); process.exit(1); }
@@ -24,8 +24,8 @@ const FORBIDDEN = [/gladstone/i, /centaman/i, /bec\s+legal/i, /aqm\s+solutions/i
 const problems = [];
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
 const htmlFiles = [];
-const collect = (d) => { for (const f of readdirSync(d)) { const p = `${d}/${f}`; if (statSync(p).isDirectory()) collect(p); else if (/\.(html|css|js|mjs)$/.test(f) && !p.includes('dist/server')) htmlFiles.push(p); } };
-collect('dist/client');
+const collect = (d) => { for (const f of readdirSync(d)) { const p = `${d}/${f}`; if (statSync(p).isDirectory()) collect(p); else if (/\.(html|css|js|mjs)$/.test(f)) htmlFiles.push(p); } };
+collect('dist');
 for (const p of htmlFiles) {
   const html = readFileSync(p, 'utf8');
   if (!p.endsWith('.html')) { for (const re of FORBIDDEN) if (re.test(html)) problems.push(`${p}: forbidden name ${re}`); continue; }
@@ -34,7 +34,7 @@ for (const p of htmlFiles) {
   let scope = null;
   const main = (strip(html).match(/<main[\s\S]*?<\/main>/) || [''])[0]; // footer/site-wide placeholders are tracked in PLACEHOLDERS.md
   if (p.includes('/case-studies/')) scope = main;
-  else if (p.endsWith('dist/client/index.html')) { const m = main.match(/<section class="sec" id="cases">[\s\S]*?<\/section>/); scope = m ? m[0] : ''; }
+  else if (p.endsWith('dist/index.html')) { const m = main.match(/<section class="sec" id="cases">[\s\S]*?<\/section>/); scope = m ? m[0] : ''; }
   if (scope) { const b = scope.match(/\[[^\]\n]{0,80}\]/g); if (b) problems.push(`${p}: bracket text ${JSON.stringify(b.slice(0, 3))}`); }
 }
 if (problems.length) { console.error('[check-build] case-study checks FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }

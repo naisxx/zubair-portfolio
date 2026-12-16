@@ -47,7 +47,7 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 | `[Founder name]` | Sample document signature (unmarked) |
 | `[Founder first name]` | Form footer, thank-you text, step 02 of "what happens next" (unmarked) |
 | Links `#` | "How we handle your code", "Read our standard NDA", "privacy policy", "Security and confidentiality": pages/PDF not built |
-| Submission handling | `src/pages/api/free-read.ts` stores/sends nothing (TODO); no confirmation email, no NDA attachment |
+| Submission handling | `functions/_lib/free-read-handler.ts` stores/sends nothing (TODO); no confirmation email, no NDA attachment. The function is not wired to a host yet (`functions/README.md`) |
 
 ## Site-wide
 | Item | Where |

@@ -56,6 +56,6 @@ for (const [from, sel, to] of [['/', '#cases a.in-case', '/case-studies/leisure-
 // JS weight
 let raw = 0, gz = 0; for (const [u, bd] of js) { raw += bd.length; gz += zlib.gzipSync(bd).length; }
 console.log('JS files on index/home/case:', [...js.keys()].map((u) => u.split('/').pop()), 'raw KB', (raw / 1024).toFixed(1), 'gzip KB', (gz / 1024).toFixed(1));
-let tot = 0; const walk = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = d + '/' + f.name; if (f.isDirectory()) walk(q); else if (f.name.endsWith('.js')) tot += fs.statSync(q).size; } }; walk('dist/client'); console.log('dist/client total .js raw KB', (tot / 1024).toFixed(1));
+let tot = 0; const walk = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = d + '/' + f.name; if (f.isDirectory()) walk(q); else if (f.name.endsWith('.js')) tot += fs.statSync(q).size; } }; walk('dist'); console.log('dist total .js raw KB', (tot / 1024).toFixed(1));
 console.log('console errors:', errs.length ? errs : 'none');
 await b.close();

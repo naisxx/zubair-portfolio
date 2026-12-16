@@ -1,23 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Faq from '../../components/Faq.astro';
-import { emptyValues, validate, helpText, summary, roles, countries, needs, sizes, hosts, type Values, type Errors } from '../../lib/free-read';
-export const prerender = false; // reads the short-lived error cookie set by /api/free-read for the no-JS path
-Astro.response.headers.set('Cache-Control', 'private, no-store');
-
+import { emptyValues, helpText, roles, countries, needs, sizes, hosts, type Values, type Errors } from '../../lib/free-read';
+// Prerendered. With JS the form validates and shows its states in place; without JS it posts natively to /api/free-read,
+// which redirects to /free-read/thanks/ on success or returns a plain error page with a link back.
 let v: Values = emptyValues();
 let errs: Errors = {};
-const raw = Astro.cookies.get('fr_state')?.value;
-if (raw) {
-  try {
-    const s = JSON.parse(raw);
-    v = { ...emptyValues(), ...s.v };
-    errs = s.e ?? validate(v);
-  } catch { /* ignore a malformed cookie */ }
-  Astro.cookies.delete('fr_state', { path: '/free-read' });
-}
-const busy = Astro.url.searchParams.has('busy');
-const nErr = Object.keys(errs).length;
+const nErr = 0;
 const cls = (k: keyof Values) => (errs[k] ? 'in-field in-field--error' : 'in-field');
 // A single space (not empty) keeps the help line in the layout, like the approved design (:empty would hide it)
 const help = (k: keyof Values) => errs[k] || helpText[k] || ' ';
@@ -97,7 +86,7 @@ const faqs = [
           <p class="in-sechead__path">~/<b>request</b> · about 10 minutes</p>
           <h2 style="font: 600 36px/1.1 var(--font-sans); letter-spacing: -0.02em; margin-bottom: 36px">Request your free read</h2>
           <form class="form" method="post" action="/api/free-read" novalidate data-free-read>
-            <p class="form__sum" role="alert" data-summary hidden={nErr === 0 && !busy}><b aria-hidden="true">−</b><span data-summary-text>{busy ? 'Too many requests. Try again in a minute.' : nErr ? summary(nErr) : ''}</span></p>
+            <p class="form__sum" role="alert" data-summary hidden><b aria-hidden="true">−</b><span data-summary-text></span></p>
             <p class="form__group"><span>// you</span><span>required unless marked</span></p>
 
             <label class={cls('name')}><span class="in-field__label">Name</span><input class="in-field__input" name="name" autocomplete="name" aria-required="true" value={v.name} {...d('name')}><span class="in-field__help" id="h-name">{help('name')}</span></label>

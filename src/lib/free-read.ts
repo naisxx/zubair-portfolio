@@ -1,4 +1,4 @@
-// Shared by the server endpoint (src/pages/api/free-read.ts), the SSR page and the browser script,
+// Shared by the serverless endpoint (functions/_lib/free-read-handler.ts) and the browser script,
 // so a visitor sees identical rules and wording with and without JavaScript.
 export const FREE_MAIL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de', 'web.de', 'mail.com', 'yandex.com'];
 

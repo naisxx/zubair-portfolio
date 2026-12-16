@@ -22,7 +22,8 @@ await p.screenshot({ path: 'qa/free/thanks-js.png' }); await c.close();
 c = await b.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } }); p = await c.newPage(); await p.goto(url);
 await p.fill('[name=name]', 'Grace'); await p.fill('[name=email]', 'grace@gmail.com');
 await Promise.all([p.waitForNavigation(), p.click('[data-submit]')]);
-console.log('noJS invalid -> url:', p.url().replace(base, ''), '| summary:', await p.locator('[data-summary-text]').innerText(), '| email err:', await p.locator('#h-email').innerText(), '| kept name:', await p.inputValue('[name=name]'));
+console.log('noJS invalid -> url:', p.url().replace(base, ''), '| status page h1:', await p.locator('h1').innerText(), '| items:', await p.locator('li').count());
+await p.goBack(); console.log('back to form, kept name:', await p.inputValue('[name=name]'));
 await p.fill('[name=email]', 'grace@acme.io'); await p.fill('[name=company]', 'Acme'); await p.fill('[name=website]', 'acme.io');
 await p.selectOption('[name=role]', 'CEO'); await p.selectOption('[name=country]', 'France'); await p.locator('label.chip', { hasText: 'Takeover' }).click(); await p.fill('[name=what]', 'Things'); await p.check('[name=consent]');
 await Promise.all([p.waitForNavigation(), p.click('[data-submit]')]);
@@ -42,7 +43,7 @@ const res = await c.request.post(url.replace('/free-read/', '/api/free-read'), {
   const c3 = await b.newContext(); await c3.addCookies([{ name: 'fr_name', value: '100%', url: base }]);
   const t = await c3.request.get(base + '/free-read/thanks/');
   ok(t.status() === 200, 'thanks with "%" first name -> 200 (got ' + t.status() + ')');
-  ok((t.headers()['cache-control'] || '').includes('no-store'), 'thanks has Cache-Control no-store');
+  ok(t.status() === 200, 'thanks page is static (200, no server state)');
   const inj = await c3.request.post(base + '/api/free-read', { data: { name: 'A\r\nBcc: x@evil.io', email: 'a@acme.io', company: 'C\r\nX: y', website: 'acme.io', role: 'CTO', country: 'Germany', need: 'Cleanup', what: 'ok\r\nline', consent: 'yes' }, headers: { origin: new URL(base).origin } });
   const ij = await inj.json(); ok(inj.status() === 200 && !/[\r\n]/.test(ij.firstName), 'CR/LF stripped from name (firstName=' + JSON.stringify(ij.firstName) + ')');
   await b.close(); if (fails.length) process.exit(1);

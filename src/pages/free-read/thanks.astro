@@ -1,10 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { caseHref } from '../../settings';
-export const prerender = false; // reads the first-name cookie set by /api/free-read
-Astro.response.headers.set('Cache-Control', 'private, no-store');
-const name = Astro.cookies.get('fr_name')?.value;
-const first = name || 'there'; // Astro already decodes cookie values
 ---
 <BaseLayout
   title="Request received · Inherit"
@@ -12,6 +8,7 @@ const first = name || 'there'; // Astro already decodes cookie values
   path="/free-read/thanks/"
   band={false}
 >
+  <meta slot="head" name="robots" content="noindex, nofollow">
   <section class="phead">
     <div class="wrap">
       <p class="crumbs"><a href="/">~</a>/<a href="/free-read/">free-read</a>/<b>thanks</b></p>
@@ -19,7 +16,7 @@ const first = name || 'there'; // Astro already decodes cookie values
         <div class="thanks" role="status">
           <div class="thanks__tick" aria-hidden="true">✓</div>
           <p class="in-sechead__path">~/<b>request</b> · received</p>
-          <h1 style="font: 600 40px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 8px 0 16px">Got it, {first}.</h1>
+          <h1 style="font: 600 40px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 8px 0 16px">Got it, <span data-first-name>there</span>.</h1>
           <p style="font-size: 19px; line-height: 1.6; max-width: 34em">You'll hear from [Founder first name] within one working day, with read-only access instructions. A confirmation and our standard NDA are on their way to your inbox.</p>
           <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 36px">
             <a class="in-btn in-btn--secondary" href={caseHref}><span class="in-btn__label">Read a case study meanwhile</span></a>
@@ -29,4 +26,8 @@ const first = name || 'there'; // Astro already decodes cookie values
       </div>
     </div>
   </section>
+  <script is:inline>
+    // Optional: the endpoint redirects here with ?n=<first name>. Static page, so the name is filled in client-side (textContent only).
+    try { var n = new URLSearchParams(location.search).get('n'); if (n) document.querySelector('[data-first-name]').textContent = n.slice(0, 60); } catch (e) {}
+  </script>
 </BaseLayout>

@@ -1,5 +1,5 @@
 // Free-read form: client-side validation (same rules as the server), counters, sending state, thank-you state,
-// and "Australia" switches the site to AUD. Without JS the form posts natively to /api/free-read (303 flow).
+// and "Australia" switches the site to AUD. Without JS the form posts natively to /api/free-read (serverless function, see functions/): 303 to the thanks page, or a plain error page.
 import { validate, helpText, summary, fieldNames, type Values, type Errors } from '../lib/free-read';
 
 const form = document.querySelector<HTMLFormElement>('form[data-free-read]');
