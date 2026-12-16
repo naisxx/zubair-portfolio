@@ -4,7 +4,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = resolve('dist');
@@ -24,7 +24,11 @@ createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     if (url.pathname === '/api/free-read') {
       const chunks = []; let size = 0;
-      for await (const c of req) { size += c.length; if (size > 1_000_000) break; chunks.push(c); }
+      for await (const c of req) {
+        size += c.length;
+        if (size > 1_000_000) { res.writeHead(413, { 'content-type': 'text/plain' }); res.end('Request too large'); req.destroy(); return; }
+        chunks.push(c);
+      }
       const request = new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) });
       const out = await handleFreeRead(request, { ip: req.socket.remoteAddress });
       res.writeHead(out.status, Object.fromEntries(out.headers));
@@ -33,9 +37,11 @@ createServer(async (req, res) => {
     const hit = rules.find(([from]) => from === url.pathname);
     if (hit) { res.writeHead(Number(hit[2]) || 301, { location: hit[1] }); return res.end(); }
 
-    const rel = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\]|\.\.[/\\])+/, '');
+    let decoded;
+    try { decoded = decodeURIComponent(url.pathname); } catch { res.writeHead(400, { 'content-type': 'text/plain' }); return res.end('Bad request'); }
+    const rel = normalize(decoded).replace(/^([/\\]|\.\.[/\\])+/, '');
     let file = join(ROOT, rel);
-    if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+    if (file !== ROOT && !file.startsWith(ROOT + sep)) { res.writeHead(403); return res.end(); }
     if (await isDir(file)) {
       if (!url.pathname.endsWith('/')) { res.writeHead(301, { location: url.pathname + '/' + url.search }); return res.end(); }
       file = join(file, 'index.html');

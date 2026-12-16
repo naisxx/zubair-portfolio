@@ -4,7 +4,7 @@ import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
 import CurrencySwitch from '../../components/CurrencySwitch.astro';
-import { freeReadHref, voiceCallHref } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
 
 const faqs = [
   { q: 'Is the plan an opinion or a guarantee?', a: 'A professional opinion, not a guarantee. It is written from the code, the tests and the history we can read, and it says what we could not check.' },
@@ -17,7 +17,7 @@ const faqs = [
 ---
 <BaseLayout
   title="Codebase takeover · Inherit"
-  description="A takeover plan before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover. Plan from €3,000, takeover from €4,000 a month."
+  description={`A takeover plan before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover. Plan from ${fmt.eur(prices.takeover)}, takeover from ${fmt.eur(prices.takeoverMonth)}.`}
   current="/services/codebase-cleanup/"
   path="/services/codebase-takeover/"
 >
@@ -81,7 +81,7 @@ const faqs = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b></p><h2>How it works</h2></div>
       <ol class="tl">
-        <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access, in 5 working days. It also tells us whether we are the right people.</span></div></li>
+        <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access. It also tells us whether we are the right people.</span></div></li>
         <li data-reveal style="--d: 80ms"><span class="tl__when">within days</span><div><b>Fixed proposal</b><span>The scope and the price of the plan, in writing.</span></div></li>
         <li data-reveal style="--d: 160ms"><span class="tl__when">the plan</span><div><b>Read, test, write up</b><span>We read the code and the history, run what runs, and write the plan. You get a call to walk through it if you want one.</span></div></li>
         <li data-reveal style="--d: 240ms"><span class="tl__when">optional</span><div><b>Hands-on takeover</b><span>We start with a first release alongside the outgoing team where possible, then take full ownership. Billed monthly.</span></div></li>

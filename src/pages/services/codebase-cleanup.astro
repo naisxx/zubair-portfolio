@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Price from '../../components/Price.astro';
 import Faq from '../../components/Faq.astro';
 import CurrencySwitch from '../../components/CurrencySwitch.astro';
-import { freeReadHref, caseHref, voiceCallHref, writingHref } from '../../settings';
+import { freeReadHref, caseHref, voiceCallHref, writingHref, prices, fmt } from '../../settings';
 
 const faqs: { q: string; a: string; upkeep?: boolean }[] = [
   { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before we start and once after. You get both reports, so you can run the count yourself.' },
@@ -16,7 +16,7 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
 ---
 <BaseLayout
   title="Codebase cleanup · Inherit"
-  description="Make your AI-built codebase smaller and readable again in one week. From €3,500, paid in proportion to the reduction we deliver."
+  description={`Make your AI-built codebase smaller and readable again in one week. From ${fmt.eur(prices.cleanup)}, paid in proportion to the reduction we deliver.`}
   current="/services/codebase-cleanup/"
   path="/services/codebase-cleanup/"
 >

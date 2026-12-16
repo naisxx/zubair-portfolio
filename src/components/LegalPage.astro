@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 interface Props { slug: string; title: string; description: string; h1: string; lead: string; updated?: string }
 const { slug, title, description, h1, lead } = Astro.props;
 ---
-<BaseLayout title={title} description={description} path={`/${slug}/`}>
+<BaseLayout title={title} description={description} path={`/${slug}/`} noindex>
   <section class="phead">
     <div class="wrap">
       <p class="crumbs" data-reveal><a href="/">~</a>/<b>{slug}</b></p>

@@ -4,7 +4,7 @@ import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
 import CurrencySwitch from '../../components/CurrencySwitch.astro';
-import { freeReadHref, voiceCallHref } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
 
 const faqs = [
   { q: 'Do we have to rewrite our product?', a: 'No. The agent layer sits beside the code you already trust and calls it through permissioned tools. Your stack stays as it is.' },
@@ -18,7 +18,7 @@ const faqs = [
 ---
 <BaseLayout
   title="AI integration for legacy software · Inherit"
-  description="Let AI agents use your legacy product without rewriting it. An agent-readiness assessment from €2,500 and an agent integration build from €8,000, paid when acceptance tests pass."
+  description={`Let AI agents use your legacy product without rewriting it. Readiness assessment from ${fmt.eur(prices.ready)}, agent build from ${fmt.eur(prices.ai)}. Paid when acceptance tests pass.`}
   current="/services/codebase-cleanup/"
   path="/services/ai-integration/"
 >
@@ -91,7 +91,7 @@ const faqs = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b></p><h2>How it works</h2></div>
       <ol class="tl">
-        <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access, in 5 working days, with an honest yes or no.</span></div></li>
+        <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access, with an honest yes or no.</span></div></li>
         <li data-reveal style="--d: 80ms"><span class="tl__when">step 1</span><div><b>Assessment</b><span>Fixed fee. You get the shortlist, the risks and a costed plan.</span></div></li>
         <li data-reveal style="--d: 160ms"><span class="tl__when">step 2</span><div><b>Agree scope and tests</b><span>The set of actions and the acceptance tests are written down before any build work starts.</span></div></li>
         <li data-reveal style="--d: 240ms"><span class="tl__when">build</span><div><b>Build, with you watching</b><span>Small steps, run against a test environment, reviewed through your normal process.</span></div></li>

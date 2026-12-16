@@ -41,3 +41,5 @@ If the site is served from a domain other than the request host (for example a s
 
 `npm run build && npm run preview` serves `dist/` and routes `POST /api/free-read` through the same handler (see `scripts/preview.mjs`),
 so both the no-JS form post and the JS flow work locally.
+
+Rate limiting keys on the `ip` option only. The handler ignores `X-Forwarded-For` (client-controlled). An adapter that passes no `ip` puts every visitor in one shared bucket, so always pass the platform's real client IP (and prefer the host's edge rate limiter).

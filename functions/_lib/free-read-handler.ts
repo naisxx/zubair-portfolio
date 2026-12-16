@@ -13,18 +13,25 @@ const MAX_KEYS = 40;
 const HEADERS = { 'cache-control': 'private, no-store' };
 
 export interface HandlerOptions {
-  /** Client IP as the host reports it (e.g. CF-Connecting-IP). Falls back to the first X-Forwarded-For hop. */
+  /** Client IP as the host reports it (e.g. CF-Connecting-IP). X-Forwarded-For is never trusted: it is client-controlled. Without this, all requests share one rate-limit bucket. */
   ip?: string;
   /** Extra hosts allowed in the Origin header (e.g. a preview domain). The request's own host is always allowed. */
   allowedHosts?: string[];
 }
 
 // Naive in-memory rate limit (per isolate/process). Use the host's edge rate limiter in production.
+const MAX_TRACKED = 1000;
 const hits = new Map<string, number[]>();
 const limited = (ip: string) => {
   const now = Date.now();
-  if (hits.size > 1000) for (const [k, ts] of hits) if (!ts.some((t) => now - t < 60_000)) hits.delete(k);
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
+  if (hits.size >= MAX_TRACKED) {
+    for (const [k, ts] of hits) if (!ts.some((t) => now - t < 60_000)) hits.delete(k);
+    // Still over the cap: evict oldest entries (Map keeps insertion order).
+    while (hits.size >= MAX_TRACKED) hits.delete(hits.keys().next().value as string);
+  }
+  const prev = hits.get(ip);
+  hits.delete(ip); // re-insert below so the most recently seen key is last
+  const recent = (prev ?? []).filter((t) => now - t < 60_000);
   recent.push(now);
   hits.set(ip, recent);
   return recent.length > 6;
@@ -50,7 +57,7 @@ export async function handleFreeRead(request: Request, opts: HandlerOptions = {}
     wantsJson ? json({ ok: false, errors }, status) : page(status, heading, Object.values(errors));
 
   // Rate limit first, so every request (including honeypot hits) is counted.
-  const ip = opts.ip || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  const ip = opts.ip || 'unknown'; // never trust x-forwarded-for: a client can set it to dodge the limit
   if (limited(ip)) return fail(429, { _: 'Too many requests. Try again in a minute.' }, 'Too many requests');
 
   // Origin check (JSON and native form posts): a browser always sends Origin on cross-site POSTs.
@@ -65,8 +72,21 @@ export async function handleFreeRead(request: Request, opts: HandlerOptions = {}
   if (Number(request.headers.get('content-length') || 0) > MAX_BODY) return fail(413, { _: 'Request too large.' }, 'Request too large');
   const raw: Record<string, string> = {};
   try {
-    const text = await request.text();
-    if (text.length > MAX_BODY) return fail(413, { _: 'Request too large.' }, 'Request too large');
+    // Read the stream with a hard limit, so a missing or false content-length cannot make us buffer a large body.
+    let text = '';
+    if (request.body) {
+      const reader = request.body.getReader();
+      const dec = new TextDecoder();
+      let size = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > MAX_BODY) { await reader.cancel().catch(() => {}); return fail(413, { _: 'Request too large.' }, 'Request too large'); }
+        text += dec.decode(value, { stream: true });
+      }
+      text += dec.decode();
+    }
     if (isJsonBody) {
       const obj = JSON.parse(text);
       if (!obj || typeof obj !== 'object' || Array.isArray(obj) || Object.keys(obj).length > MAX_KEYS) return fail(400, { _: 'Could not read the request.' }, 'Could not read the request');
@@ -86,6 +106,9 @@ export async function handleFreeRead(request: Request, opts: HandlerOptions = {}
   const errors = validate(values);
   if (Object.keys(errors).length) return fail(422, errors as Record<string, string>, 'Please check the form');
 
-  const first = values.name.split(/\s+/)[0].slice(0, 60);
-  return wantsJson ? json({ ok: true, firstName: first }) : see(`/free-read/thanks/?n=${encodeURIComponent(first)}`);
+  // Strip lone surrogates (a slice can split a pair) so encodeURIComponent cannot throw.
+  const first = values.name.split(/\s+/)[0].slice(0, 60).replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
+  let enc = '';
+  try { enc = encodeURIComponent(first); } catch { enc = ''; }
+  return wantsJson ? json({ ok: true, firstName: first }) : see(enc ? `/free-read/thanks/?n=${enc}` : '/free-read/thanks/');
 }

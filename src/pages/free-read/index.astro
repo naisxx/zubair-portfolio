@@ -15,15 +15,15 @@ const d = (k: keyof Values) => ({ 'aria-invalid': errs[k] ? 'true' : undefined, 
 
 const faqs = [
   { q: 'Is it really free?', a: 'Yes. The read is two pages, written by a senior architect, with no obligation. We take three a month so we can do each one properly.' },
-  { q: 'Do you keep our code?', a: 'No. Access is read-only through a named account, nothing is copied to personal devices, and everything is deleted within 30 days of the read.' },
+  { q: 'Do you keep our code?', a: 'No. Access is read-only through a named account, and we delete what we hold from you once the read is done, on the schedule set out on the security page.' },
   { q: 'Do we need a call?', a: "No. The written brief and read-only access are enough. If you'd like to talk it through, you can book a 30-minute voice call at any point." },
   { q: "What if you can't help?", a: 'We say so in the read, plainly, and tell you what kind of team could. You still keep the two pages.' },
-  { q: 'Who sees the code?', a: 'The architect who writes the read and the engineers on the team, under NDA. No client code goes into third-party AI tools without your written consent.' },
+  { q: 'Who sees the code?', a: 'The architect who writes the read and the engineers on the team, under NDA. If AI tools are ever used on your code, we agree that with you first.' },
 ];
 ---
 <BaseLayout
   title="Free codebase read · Inherit"
-  description="A free 2-page written read of your codebase in 5 working days, by a senior architect. Read-only access under NDA. We take three a month."
+  description="A free 2-page written read of your codebase by a senior architect. Read-only access under NDA. We take three a month."
   path="/free-read/"
   band={false}
 >
@@ -31,7 +31,7 @@ const faqs = [
     <div class="wrap fr-hero">
       <div>
         <p class="crumbs" data-reveal><a href="/">~</a>/<b>free-read</b></p>
-        <h1 data-reveal style="--d: 80ms">A free 2-page read of your codebase, in 5 working days.</h1>
+        <h1 data-reveal style="--d: 80ms">A free 2-page read of your codebase.</h1>
         <p class="phead__sub" data-reveal style="--d: 160ms">Written by a senior architect. Read-only access under NDA. We take three a month.</p>
         <div class="hero__ctas" data-reveal style="--d: 240ms">
           <a class="in-btn in-btn--primary" href="#form"><span class="in-btn__label">Start the request</span><span class="in-btn__arrow" aria-hidden="true">↓</span></a>
@@ -122,7 +122,7 @@ const faqs = [
             <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp_url" tabindex="-1" autocomplete="off"></label></div>
 
             <div class="formcard__foot form__full">
-              <p class="muted" style="font-size: 15px; max-width: 36ch">You'll hear from [Founder first name] within one working day.</p>
+              <p class="muted" style="font-size: 15px; max-width: 36ch">We reply to every request by personal email.</p>
               <button class="in-btn in-btn--primary" type="submit" data-submit><span class="in-btn__label" data-submit-label>Send request</span><span class="in-btn__arrow" aria-hidden="true">→</span></button>
             </div>
           </form>
@@ -131,7 +131,7 @@ const faqs = [
           <div class="thanks__tick" aria-hidden="true">✓</div>
           <p class="in-sechead__path">~/<b>request</b> · received</p>
           <h2 style="font: 600 40px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 8px 0 16px">Got it, <span data-first-name>there</span>.</h2>
-          <p style="font-size: 19px; line-height: 1.6; max-width: 34em">You'll hear from [Founder first name] within one working day, with read-only access instructions. A confirmation and our standard NDA are on their way to your inbox.</p>
+          <p style="font-size: 19px; line-height: 1.6; max-width: 34em">We have received your request. We will reply by personal email with the next steps. No confirmation email is sent automatically.</p>
           <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 36px">
             <a class="in-btn in-btn--secondary" href="/case-studies/"><span class="in-btn__label">Read a case study meanwhile</span></a>
           </div>
@@ -139,7 +139,7 @@ const faqs = [
       </div>
       <aside class="fr-side" data-reveal style="--d: 150ms" aria-label="How your code is handled">
         <span class="in-stamp" style="--tilt: -4deg">Read-only<small>access only</small></span>
-        <p>Access is a read-only invite to a named account. Nothing is copied to personal devices, and everything is deleted within 30 days.</p>
+        <p>Access is a read-only invite to a named account. We do not copy production data, and we delete what we hold once the read is done.</p>
         <span class="in-stamp" style="--tilt: 3deg">Under NDA<small>ours or yours</small></span>
         <p>Use our two-page mutual NDA, or send yours with the request.</p>
         <a class="in-link" href={legal.security}>Security and confidentiality</a>
@@ -151,12 +151,12 @@ const faqs = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>next</b> · 6 steps</p><h2>What happens next</h2></div>
       <ol class="next">
-        <li data-reveal style="--d: 0ms"><i>01</i><span>You see a thank-you page and get a confirmation email with our standard NDA.</span><em>right away</em></li>
-        <li data-reveal style="--d: 60ms"><i>02</i><span>[Founder first name] replies personally with read-only access instructions.</span><em>within 1 working day</em></li>
+        <li data-reveal style="--d: 0ms"><i>01</i><span>You see a thank-you page. No automatic confirmation email is sent.</span><em>right away</em></li>
+        <li data-reveal style="--d: 60ms"><i>02</i><span>We reply personally by email with read-only access instructions and the NDA.</span><em>after we read your request</em></li>
         <li data-reveal style="--d: 120ms"><i>03</i><span>You send a read-only invite to a named account, or an export.</span><em>when you're ready</em></li>
-        <li data-reveal style="--d: 180ms"><i>04</i><span>The team writes the read; the architect edits and signs it.</span><em>5 working days</em></li>
-        <li data-reveal style="--d: 240ms"><i>05</i><span>You get two pages: strengths, three risks, cost and time, can we help.</span><em>day 5</em></li>
-        <li data-reveal style="--d: 300ms"><i>06</i><span>One follow-up, offering a voice call or a proposal. Then we leave it with you.</span><em>3 days later</em></li>
+        <li data-reveal style="--d: 180ms"><i>04</i><span>The team writes the read; the architect edits and signs it.</span><em>turnaround agreed in the reply</em></li>
+        <li data-reveal style="--d: 240ms"><i>05</i><span>You get two pages: strengths, three risks, cost and time, can we help.</span><em>when the read is done</em></li>
+        <li data-reveal style="--d: 300ms"><i>06</i><span>One follow-up, offering a voice call or a proposal. Then we leave it with you.</span><em>afterwards</em></li>
       </ol>
     </div>
   </section>

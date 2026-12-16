@@ -4,7 +4,7 @@ import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
 import CurrencySwitch from '../../components/CurrencySwitch.astro';
-import { freeReadHref, voiceCallHref } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
 
 const faqs = [
   { q: 'Who is it for?', a: 'Teams we have already worked with, after a cleanup, a takeover or an integration. It keeps what we put in place working. It is not a general maintenance contract for any codebase.' },
@@ -17,7 +17,7 @@ const faqs = [
 ---
 <BaseLayout
   title="Upkeep plan · Inherit"
-  description="Keep the codebase clean as AI keeps writing code. Monthly guardrail upkeep and regression checks, from €500 a month."
+  description={`Keep the codebase clean as AI keeps writing code. Monthly guardrail upkeep and regression checks, from ${fmt.eur(prices.upkeepLong)}.`}
   current="/services/codebase-cleanup/"
   path="/services/upkeep/"
 >

@@ -43,7 +43,7 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 |---|---|
 | `[company]` | Sample document header (unmarked as in the design) |
 | `[Founder name]` | Sample document signature (unmarked) |
-| `[Founder first name]` | Form footer, thank-you text, step 02 of "what happens next" (unmarked) |
+| ~~`[Founder first name]`~~ | Removed from the form footer, thank-you text and step 02 (INH-5 QA): the copy now says "we reply by personal email", with no time promise |
 | Links | Now point to `/security/`, `/security/#nda` and `/privacy/` (real draft pages). The standard NDA full text does not exist yet (see Legal pages) |
 | Submission handling | `functions/_lib/free-read-handler.ts` stores/sends nothing (TODO); no confirmation email, no NDA attachment. The function is not wired to a host yet (`functions/README.md`) |
 
@@ -181,3 +181,18 @@ Offer pages (`codebase-takeover`, `ai-integration`, `upkeep`) contain no placeho
 | `[Registered address]`, `[Registration number]`, `[VAT ID, if any]`, `[Founder name]` | legal |
 
 Statements to confirm with a lawyer: 30-day deletion after the read (taken from the existing free-read FAQ), 2-week fix warranty, liability capped at fee, cookieless analytics (none installed yet; the privacy page says the provider will be named before any is added).
+
+## Before launch (INH-5 QA fixes)
+
+- **Remove noindex at launch.** `/legal/`, `/privacy/`, `/terms/`, `/security/` are `noindex,follow` via the `noindex` prop on `BaseLayout` (set in `src/components/LegalPage.astro`). Remove that prop once the pages are reviewed and final. `/writing/` is noindex only while it has zero posts (`noindex={posts.length === 0}`), so it clears itself with the first post.
+- **Turnaround time.** The roadmap gives no turnaround for the free read, so no time promise is shown anywhere (the old "5 working days" and "within one working day" are removed). `[turnaround to confirm]` (terms) is the only place left. Decide a real figure, then add it consistently to the free-read page, home, offers, footer band and terms.
+- **Retention period.** One statement: security page "[retention period to confirm] after the read", privacy page "[retention period to confirm]" for enquiry details. The old "30 days" claim is gone. The site form stores nothing yet.
+
+### To confirm with lawyer
+
+- Retention periods (above) and that the deletion statement matches what is actually stored once INH-1 stores anything.
+- "[AI tool policy to confirm]" (security page): the old absolute "no client code goes into third-party AI tools without written consent" was softened to "we agree that with you first", because the roadmap guardrails do not say it.
+- "Nothing is copied to personal devices" was dropped (roadmap says only read-only access under NDA and no copies of production data).
+- Terms: "We take a limited number each month" removed (roadmap: about 3 free reads a month, which the free-read page already says).
+- Terms case-study sentence now matches the case index: "scale, stack and results are real; company names withheld". Confirm that wording against each case's confidentiality position.
+- Free-read page still says "We take three a month" (roadmap: "3 teams a month").
