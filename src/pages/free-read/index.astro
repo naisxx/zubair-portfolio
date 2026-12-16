@@ -10,7 +10,7 @@ const nErr = 0;
 const cls = (k: keyof Values) => (errs[k] ? 'in-field in-field--error' : 'in-field');
 // A single space (not empty) keeps the help line in the layout, like the approved design (:empty would hide it)
 const help = (k: keyof Values) => errs[k] || helpText[k] || ' ';
-const d = (k: keyof Values) => ({ 'aria-invalid': errs[k] ? 'true' : undefined, 'aria-describedby': `h-${k}` });
+const d = (k: keyof Values) => ({ 'aria-invalid': errs[k] ? 'true' : undefined, 'aria-describedby': errs[k] || helpText[k] ? `h-${k}` : undefined });
 
 const faqs = [
   { q: 'Is it really free?', a: 'Yes. The read is two pages, written by a senior architect, with no obligation. We take three a month so we can do each one properly.' },
@@ -101,7 +101,7 @@ const faqs = [
               <span class="in-field__help" id="h-country">{help('country')}</span><span class="cur" data-cur-note aria-live="polite"></span></label>
 
             <p class="form__group"><span>// the codebase</span></p>
-            <div class={`${cls('need')} form__full`} role="radiogroup" aria-labelledby="l-need" aria-describedby="h-need"><span class="in-field__label" id="l-need">What do you need?</span>
+            <div class={`${cls('need')} form__full`} role="radiogroup" aria-labelledby="l-need"><span class="in-field__label" id="l-need">What do you need?</span>
               <div class="chips">{needs.map((n) => <label class="chip"><input type="radio" name="need" value={n} checked={v.need === n}><span>{n}</span></label>)}</div>
               <span class="in-field__help" id="h-need">{help('need')}</span></div>
             <label class={`${cls('what')} form__full`}><span class="in-field__label">What the codebase does</span><textarea class="in-field__input in-field__input--area" name="what" maxlength="500" aria-required="true" placeholder="A booking platform used by 200 hotels; C# back end, Angular front end…" {...d('what')}>{v.what}</textarea><span class="in-field__help" id="h-what">{help('what')}</span><span class="count" data-count="what" data-max="500">{v.what.length} / 500</span></label>
@@ -114,7 +114,7 @@ const faqs = [
             <p class="form__group"><span>// paperwork</span></p>
             <label class="check form__full"><input type="checkbox" name="nda" value="yes" checked={v.nda === 'yes'}><span>Send us your NDA, or use ours. <a href="#">Read our standard NDA</a> <span class="muted">(optional)</span></span></label>
             <div class="form__full">
-              <label class="check"><input type="checkbox" name="consent" value="yes" aria-required="true" checked={v.consent === 'yes'} aria-describedby="h-consent" aria-invalid={errs.consent ? 'true' : undefined}><span>I agree to the <a href="#">privacy policy</a>, so you can store these details to reply and deliver the read.</span></label>
+              <label class="check"><input type="checkbox" name="consent" value="yes" aria-required="true" checked={v.consent === 'yes'} aria-invalid={errs.consent ? 'true' : undefined}><span>I agree to the <a href="#">privacy policy</a>, so you can store these details to reply and deliver the read.</span></label>
               <p class="in-field in-field--error" style="margin-top: 8px" hidden={!errs.consent} data-consent-err><span class="in-field__help" id="h-consent">{errs.consent}</span></p>
             </div>
 

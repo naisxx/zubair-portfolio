@@ -16,12 +16,15 @@ if (form) {
     return v;
   };
 
+  // aria-describedby only while the help span has text (an empty description is noise for screen readers)
+  const toggleDesc = (el: Element | null | undefined, id: string, on: boolean) => { if (!el) return; if (on) el.setAttribute('aria-describedby', id); else el.removeAttribute('aria-describedby'); };
   const setError = (k: string, msg: string) => {
     if (k === 'consent') {
       const box = $('[data-consent-err]')!;
       box.hidden = !msg;
       $('#h-consent')!.textContent = msg;
       $('[name="consent"]')?.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      toggleDesc($('[name="consent"]'), 'h-consent', !!msg);
       return;
     }
     const input = form.querySelector<HTMLElement>(`[name="${k}"]`);
@@ -30,6 +33,8 @@ if (form) {
     field.classList.toggle('in-field--error', !!msg);
     const help = form.querySelector<HTMLElement>(`#h-${k}`);
     if (help) help.textContent = msg || (helpText as Record<string, string>)[k] || ' ';
+    const hasHelp = !!(msg || (helpText as Record<string, string>)[k]);
+    toggleDesc(k === 'need' ? field : input, 'h-' + k, hasHelp);
     form.querySelectorAll<HTMLElement>(`[name="${k}"]`).forEach((el) => {
       if (el.getAttribute('type') !== 'radio') el.setAttribute('aria-invalid', msg ? 'true' : 'false');
     });

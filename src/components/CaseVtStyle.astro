@@ -1,6 +1,7 @@
 ---
+// Use as <CaseVtStyle slot="head" /> so it lands in <head>.
 // Per-slug view-transition timing, generated from published studies only (drafts must never reach the output).
 import { getLiveCaseStudies } from '../lib/case-studies';
 const css = (await getLiveCaseStudies()).map((c) => `::view-transition-group(case-${c.data.slug})`).join(', ') + ' { animation-duration: 520ms; animation-timing-function: var(--ease-out); }';
 ---
-<style slot="head" set:html={css}></style>
+<style set:html={css}></style>

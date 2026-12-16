@@ -19,7 +19,7 @@ const chips = [
   current="/case-studies/"
   path="/case-studies/"
 >
-  <CaseVtStyle />
+  <CaseVtStyle slot="head" />
   <section class="phead">
     <div class="wrap">
       <p class="crumbs" data-reveal><a href="/">~</a>/<b>case-studies</b></p>
@@ -41,8 +41,6 @@ const chips = [
       <p class="caseempty" data-empty hidden>Nothing here yet. We add a study when a project of this kind is finished and the client agrees.</p>
     </div>
   </section>
-</BaseLayout>
-
 <script>
   const root = document.querySelector<HTMLElement>('[data-cases]');
   const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
@@ -65,3 +63,4 @@ const chips = [
   };
   chips.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
 </script>
+</BaseLayout>
