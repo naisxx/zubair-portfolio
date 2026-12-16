@@ -18,7 +18,7 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | Founder photo | Founder section | grey "Founder photo" slot; no asset supplied. Replace the `[data-picture-slot]` div with a 1-bit dithered image + original (hover). |
 | `hello@[domain]` | Footer, contact column (unmarked) | email (settings.ts `studio.email`) |
 | `[Legal entity name]` | Footer bottom bar (unmarked) | "© 2027 [Legal entity name]" (settings.ts) |
-| `#` links | Footer/Home: AI integration, Takeover, Agent-readiness, Upkeep, Writing, GitHub, Clutch, LinkedIn, voice call, Privacy, Terms, Legal notice, Security, More about us, View on GitHub, Read the write-up | targets not yet decided or built |
+| External `#` links | See "Remaining `#` links" below | profiles not yet known |
 | Domain | `astro.config.mjs` `site` | canonical URLs use `https://example.com` until the real domain exists |
 
 ## Offer: codebase cleanup (`src/pages/services/codebase-cleanup.astro`)
@@ -26,8 +26,6 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | Placeholder | Context |
 |---|---|
 | `[Industry]`, `[N]k`, `[Outcome: ...]`, `−[N]%`, `cleanup / [slug].md` | Proof card 1 (offer page only) |
-| `[an open-source AI-built project]` | Teardown teaser title |
-| Teardown link `#` | "Read the teardown": writing section not built |
 | "Book a 30-minute voice call" `#` | `voiceCallHref` in `src/settings.ts`; scheduler URL unknown |
 | Prices | Taken from the spec ("prices are placeholders from the go-to-market roadmap"); edit in `src/settings.ts` |
 
@@ -35,7 +33,7 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 
 The made-up leisure-booking page is gone; Home, the index and every case link are driven by the collection. Home's old case-card placeholders (cards 2 and 3) no longer exist.
 
-- Offer pages for `ai-integration`, `codebase-takeover` and `upkeep` are not built. Case-study "See the ... offer" links and related teasers fall back to `/#services` (see `offers` / `offerHref` in `src/settings.ts`; set `built: true` when a page exists).
+- All four offer pages exist (`built: true` in `src/settings.ts`), so case-study offer links resolve to `/services/<slug>/`.
 - Footer placeholders (`hello@[domain]`, `[Legal entity name]`) still render on every page, including case pages.
 
 
@@ -46,7 +44,7 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 | `[company]` | Sample document header (unmarked as in the design) |
 | `[Founder name]` | Sample document signature (unmarked) |
 | `[Founder first name]` | Form footer, thank-you text, step 02 of "what happens next" (unmarked) |
-| Links `#` | "How we handle your code", "Read our standard NDA", "privacy policy", "Security and confidentiality": pages/PDF not built |
+| Links | Now point to `/security/`, `/security/#nda` and `/privacy/` (real draft pages). The standard NDA full text does not exist yet (see Legal pages) |
 | Submission handling | `functions/_lib/free-read-handler.ts` stores/sends nothing (TODO); no confirmation email, no NDA attachment. The function is not wired to a host yet (`functions/README.md`) |
 
 ## Site-wide
@@ -55,7 +53,6 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 | Domain | `astro.config.mjs` `site` / `SITE_URL`; build warns while it is `example.com`, fails with `STRICT=1` |
 | og:image | Not set; needs a 1200 x 627 image per page |
 | Founder photo | Add `src/assets/founder.jpg` (or .png/.webp); until then the grey "Founder photo" slot shows |
-| Footer and menu `#` links | Services (AI integration, takeover, agent-readiness, upkeep), Writing, GitHub, Clutch, LinkedIn, voice call, Privacy, Terms, Legal notice, Security |
 
 ## Confirmed by Musayyib 2026-12-16
 
@@ -150,3 +147,37 @@ Case-study values. Each value below began as a conservative round number consist
 | `decisions[1].title` | Written runbooks for in-house staff |
 | `decisions[1].text` | Operating notes for each system, so department staff can run it without the build team. |
 | `metrics[1].value` | 8 |
+
+## Remaining `#` links (external profiles, not yet known)
+
+Each renders `href="#"` with `data-placeholder="<key>"` (values in `ext` in `src/settings.ts`). `qa/links.mjs` accepts only these keys and fails on any other bare `#`.
+
+| Key | Where | Needs |
+|---|---|---|
+| `github` | Footer, every page | GitHub organisation URL |
+| `clutch` | Footer, every page | Clutch profile URL |
+| `linkedin` | Footer, every page | founder LinkedIn URL |
+| `voice-call` | Footer, phone menu, hero of every offer page | scheduler URL (`voiceCallHref`) |
+| `email` | Footer | `mailto:hello@[domain]` once the domain exists |
+| `oss-repo` | Home, open-source card "View on GitHub" | repo URL |
+| `oss-writeup` | Home, open-source card "Read the write-up" | write-up URL |
+
+## New pages (INH-5)
+
+Offer pages (`codebase-takeover`, `ai-integration`, `upkeep`) contain no placeholders. Prices come from `src/settings.ts` (EUR list, AUD derived at x1.65; there is no separate fixed AUD list in the repo). Home "More about us" links to the in-page `#founder`. `/writing/` has no posts and shows an empty state.
+
+### Legal pages (`/privacy/`, `/terms/`, `/security/`, `/legal/`): all carry a visible "Draft — pending review" note; placeholders use `.ph`
+
+| Placeholder | Page |
+|---|---|
+| `[Legal entity name]` | privacy, terms, legal |
+| `hello@[domain]` | privacy, security, legal |
+| `[retention period for enquiries]` | privacy |
+| `[hosting provider]`, `[email provider]` | privacy |
+| `[date]` (last updated) | privacy |
+| `[IP ownership terms to confirm]` | terms |
+| `[Governing law and venue]` | terms |
+| `[NDA term]`, `[standard NDA text pending review]` | security (#nda) |
+| `[Registered address]`, `[Registration number]`, `[VAT ID, if any]`, `[Founder name]` | legal |
+
+Statements to confirm with a lawyer: 30-day deletion after the read (taken from the existing free-read FAQ), 2-week fix warranty, liability capped at fee, cookieless analytics (none installed yet; the privacy page says the provider will be named before any is added).

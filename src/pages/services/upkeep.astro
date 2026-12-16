@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceRange from '../../components/PriceRange.astro';
+import Faq from '../../components/Faq.astro';
+import OfferCases from '../../components/OfferCases.astro';
+import CurrencySwitch from '../../components/CurrencySwitch.astro';
+import { freeReadHref, voiceCallHref } from '../../settings';
+
+const faqs = [
+  { q: 'Who is it for?', a: 'Teams we have already worked with, after a cleanup, a takeover or an integration. It keeps what we put in place working. It is not a general maintenance contract for any codebase.' },
+  { q: 'What is included each month?', a: 'The guardrails we installed (CI checks, lint rules, agent instruction files) kept current, a regression check against your behaviour checklist or acceptance tests, and a short written note on what we found.' },
+  { q: 'What decides the price?', a: 'The size of the codebase and how many checks and guardrails there are to keep up. The price is set in the proposal at the end of the project.' },
+  { q: 'Can I stop at any time?', a: 'Yes, with the notice period written in the plan. You keep everything we installed.' },
+  { q: 'Do you need production data?', a: 'No, never. Read-only access to the repository and CI, under NDA.' },
+  { q: 'Does it include new features?', a: 'No. If you want changes built, that is a separate scoped piece of work, or a codebase takeover if you want us to own the codebase.' },
+];
+---
+<BaseLayout
+  title="Upkeep plan · Inherit"
+  description="Keep the codebase clean as AI keeps writing code. Monthly guardrail upkeep and regression checks, from €500 a month."
+  current="/services/codebase-cleanup/"
+  path="/services/upkeep/"
+>
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/#services">services</a>/<b>upkeep</b></p>
+      <div class="hero__grid" style="align-items: start">
+        <div>
+          <p class="in-sechead__path" data-reveal>05 · upkeep plan</p>
+          <h1 data-reveal style="--d: 80ms">Keep the codebase clean as AI keeps writing code.</h1>
+          <p class="phead__sub" data-reveal style="--d: 160ms">A monthly plan for teams we have already worked with. We keep the guardrails current and run the regression checks, so the gains from the project do not wear off.</p>
+          <div class="hero__ctas" data-reveal style="--d: 240ms">
+            <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+            <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="in-facts" data-reveal style="--d: 320ms">
+        <div class="in-facts__item"><span class="in-facts__k">price</span><PriceRange lo="upkeep" hi="upkeepMax" class="in-facts__v" /></div>
+        <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">monthly</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">starts</span><span class="in-facts__v">after a project with us</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo + CI access</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>who-its-for</b></p><h2>Who it is for</h2></div>
+      <ul class="bullets">
+        <li data-reveal style="--d: 0ms">We have just cleaned up, taken over or integrated something for you, and you want it to stay that way.</li>
+        <li data-reveal style="--d: 100ms">Your team keeps using AI assistants to write code, and the codebase starts to grow back.</li>
+        <li data-reveal style="--d: 200ms">You have no one on staff whose job is to watch the checks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>deliverables</b> · each month</p><h2>What you get</h2></div>
+      <ul class="deliv">
+        <li data-reveal style="--d: 0ms"><i>01</i><b>Guardrails kept current</b><span>CI checks, lint rules and agent instruction files updated as your code and tools change.</span></li>
+        <li data-reveal style="--d: 80ms"><i>02</i><b>Regression checks</b><span>Your behaviour checklist or acceptance tests run, and failures investigated.</span></li>
+        <li data-reveal style="--d: 160ms"><i>03</i><b>A monthly note</b><span>One short page: what we checked, what changed and what to watch.</span></li>
+        <li data-reveal style="--d: 240ms"><i>04</i><b>A named contact</b><span>You reach the people who did the project, not a queue.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
+      <div data-reveal>
+        <table class="price price--stack">
+          <thead><tr><th scope="col">plan</th><th scope="col">price · <span data-c="EUR">€ EUR</span><span data-c="AUD">A$ AUD</span></th><th scope="col">how it is paid</th></tr></thead>
+          <tbody>
+            <tr><td>Upkeep plan</td><td><PriceRange lo="upkeep" hi="upkeepMax" class="price__amt" /></td><td class="muted">Monthly, with a notice period</td></tr>
+          </tbody>
+        </table>
+        <div class="price__note"><b>Size sets price</b><span>Where you sit in the range depends on the size of the codebase and how many checks there are to keep running. It is written into the proposal at the end of the project.</span></div>
+        <div class="price__cur"><CurrencySwitch /><p class="muted mono" style="font-size: 13px" aria-live="polite"><span data-c="EUR">Prices in EUR, excluding VAT. Switch to AUD in the header.</span><span data-c="AUD">Prices in AUD, converted from EUR at A$1.65 = €1 and rounded. Invoiced in AUD.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <OfferCases offer="upkeep" />
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
+      <ul class="wont">
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Lock you in</s><span>You can stop with notice, and you keep every check and rule we installed.</span></div></li>
+        <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Build features under this plan</s><span>New work is scoped and priced separately.</span></div></li>
+        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Act as your security guarantor</s><span>We report what the checks find. We do not certify that the system is secure.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · {faqs.length}</p><h2>Questions</h2></div>
+      <div data-reveal>
+        <Faq items={faqs} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

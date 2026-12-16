@@ -22,12 +22,23 @@ export const prices = {
   cleanup: { eur: 3500 },
   cleanupM: { eur: 6000 },
   cleanupL: { eur: 8000 },
+  aiMax: { eur: 20000 },
   takeover: { eur: 3000 },
+  takeoverMax: { eur: 6000 },
   takeoverMonth: { eur: 4000, per: '/month' },
+  takeoverMonthMax: { eur: 8000, per: '/month' },
   ready: { eur: 2500 },
+  readyMax: { eur: 4000 },
   upkeep: { eur: 500, per: '/mo' },
+  upkeepMax: { eur: 1500, per: '/mo' },
   upkeepLong: { eur: 500, per: ' a month' },
 } satisfies Record<string, Price>;
+
+// Range: both ends converted separately, shown as one amount (e.g. €3,000–6,000 / A$5,000–9,900). The unit shows once, after the top end.
+export const range = {
+  eur: (lo: Price, hi: Price) => '€' + lo.eur.toLocaleString('en-GB') + '–' + hi.eur.toLocaleString('en-GB') + (hi.per ?? ''),
+  aud: (lo: Price, hi: Price) => 'A$' + toAud(lo.eur).toLocaleString('en-AU') + '–' + toAud(hi.eur).toLocaleString('en-AU') + (hi.per ?? ''),
+};
 
 export const fmt = {
   eur: (p: Price) => '€' + p.eur.toLocaleString('en-GB') + (p.per ?? ''),
@@ -38,7 +49,7 @@ export const nav = [
   { label: 'Services', href: '/services/codebase-cleanup/' },
   { label: 'Case studies', href: '/case-studies/' },
   { label: 'Open source', href: '/#open-source' },
-  { label: 'Writing', href: '#' },
+  { label: 'Writing', href: '/writing/' },
   { label: 'About', href: '/#about' },
 ];
 export const freeReadHref = '/free-read/';
@@ -48,11 +59,18 @@ export const caseHref = '/case-studies/'; // index of all published case studies
 // Offers a case study can point to (`related_offer` in its front matter).
 // `built` = a page exists at /services/<slug>/. Others fall back to the Services section on Home until their page is built.
 export const offers = {
-  'ai-integration': { name: 'AI integration for legacy software', short: 'AI integration', out: 'Let AI agents use your product without rewriting it.', price: 'ai', built: false },
+  'ai-integration': { name: 'AI integration for legacy software', short: 'AI integration', out: 'Let AI agents use your product without rewriting it.', price: 'ai', built: true },
   'codebase-cleanup': { name: 'Codebase cleanup', short: 'codebase cleanup', out: 'Make your AI-built codebase smaller and readable again, in one week.', price: 'cleanup', built: true },
-  'codebase-takeover': { name: 'Codebase takeover', short: 'codebase takeover', out: 'Take over a codebase before you buy it, inherit it, or lose its team.', price: 'takeover', built: false },
-  'upkeep': { name: 'Upkeep plan', short: 'upkeep plan', out: 'Keep the codebase clean as AI keeps writing code.', price: 'upkeep', built: false },
+  'codebase-takeover': { name: 'Codebase takeover', short: 'codebase takeover', out: 'Take over a codebase before you buy it, inherit it, or lose its team.', price: 'takeover', built: true },
+  'upkeep': { name: 'Upkeep plan', short: 'upkeep plan', out: 'Keep the codebase clean as AI keeps writing code.', price: 'upkeep', built: true },
 } as const satisfies Record<string, { name: string; short: string; out: string; price: keyof typeof prices; built: boolean }>;
 export type OfferSlug = keyof typeof offers;
 export const offerHref = (slug: string) => (slug in offers && offers[slug as OfferSlug].built ? `/services/${slug}/` : '/#services');
-export const voiceCallHref = '#'; // TODO: scheduler URL (voice only, 30 minutes)
+export const readinessHref = '/services/ai-integration/#agent-readiness';
+export const writingHref = '/writing/';
+// Pages that exist for the legal/trust links.
+export const legal = { privacy: '/privacy/', terms: '/terms/', notice: '/legal/', security: '/security/', nda: '/security/#nda' };
+// External profiles that do not exist yet. Each renders href="#" plus data-placeholder="<key>"; listed in PLACEHOLDERS.md and
+// the only bare "#" links qa/links.mjs accepts.
+export const ext = { github: '#', clutch: '#', linkedin: '#', voiceCall: '#', email: '#', ossRepo: '#', ossWriteup: '#' };
+export const voiceCallHref = ext.voiceCall; // TODO: scheduler URL (voice only, 30 minutes)

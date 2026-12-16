@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { freeReadHref, caseHref } from '../../settings';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort((a, b) => +b.data.published_date - +a.data.published_date);
+---
+<BaseLayout
+  title="Writing · Inherit"
+  description="Long write-ups from real codebases: what we found, what we changed and what we would do differently."
+  current="/writing/"
+  path="/writing/"
+>
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<b>writing</b></p>
+      <h1 data-reveal style="--d: 60ms">Writing</h1>
+      <p class="phead__sub" data-reveal style="--d: 120ms">Long write-ups, each built around one case study or one open-source project.</p>
+    </div>
+  </section>
+  <section class="sec casegrid">
+    <div class="wrap">
+      {posts.length === 0 ? (
+        <div class="caseempty" data-reveal style="margin-top: 0">
+          <p>Nothing here yet. We publish a write-up when a project is finished and the client agrees.</p>
+          <p style="margin-top: 16px"><a class="in-link" href={caseHref}>Read the case studies</a> · <a class="in-link" href={freeReadHref}>Request a free codebase read</a></p>
+        </div>
+      ) : (
+        <ul class="postlist">
+          {posts.map((p) => (
+            <li><a href={`/writing/${p.data.slug}/`}><b>{p.data.title}</b><span>{p.data.description}</span></a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</BaseLayout>

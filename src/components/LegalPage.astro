@@ -1,0 +1,21 @@
+---
+// Shell for the short legal/trust pages. Each is a draft until the legal entity and a lawyer's review exist.
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { slug: string; title: string; description: string; h1: string; lead: string; updated?: string }
+const { slug, title, description, h1, lead } = Astro.props;
+---
+<BaseLayout title={title} description={description} path={`/${slug}/`}>
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<b>{slug}</b></p>
+      <h1 data-reveal style="--d: 60ms">{h1}</h1>
+      <p class="phead__sub" data-reveal style="--d: 120ms">{lead}</p>
+      <p class="draftnote" data-reveal style="--d: 180ms" role="note">Draft — pending review. Not yet checked by a lawyer; bracketed items are still to be filled in.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="legal"><slot /></div>
+    </div>
+  </section>
+</BaseLayout>

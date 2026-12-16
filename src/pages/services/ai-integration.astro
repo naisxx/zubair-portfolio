@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceRange from '../../components/PriceRange.astro';
+import Faq from '../../components/Faq.astro';
+import OfferCases from '../../components/OfferCases.astro';
+import CurrencySwitch from '../../components/CurrencySwitch.astro';
+import { freeReadHref, voiceCallHref } from '../../settings';
+
+const faqs = [
+  { q: 'Do we have to rewrite our product?', a: 'No. The agent layer sits beside the code you already trust and calls it through permissioned tools. Your stack stays as it is.' },
+  { q: 'What is an agent layer?', a: 'A small service that exposes a limited set of actions in your product to AI assistants, for example an MCP server, an API facade or a retrieval layer. Each action has a permission scope, and every call is logged.' },
+  { q: 'Do you need our production data?', a: "No, never. We work from read-only access to the repository and a test environment. We do not copy production data, and no client code goes into third-party AI tools without your written consent." },
+  { q: 'What does "paid when acceptance tests pass" mean?', a: 'Before the build we agree a set of actions and the tests that prove each one works. You pay the fixed price when those tests pass in your environment.' },
+  { q: 'Do I need the assessment before the build?', a: 'It is the usual first step, because it decides which workflows are worth exposing and what the build costs. If you already know your scope, tell us in the free read and we will say whether we can skip it.' },
+  { q: 'Is the assessment a guarantee that agents will work for us?', a: 'No. It is a professional opinion, not a guarantee. It says what we found, what we could not check and what we would do first.' },
+  { q: 'What happens after the build?', a: 'You own the agent layer and the tests. If you want us to keep it working as your product and the agent tools change, the upkeep plan covers that.' },
+];
+---
+<BaseLayout
+  title="AI integration for legacy software · Inherit"
+  description="Let AI agents use your legacy product without rewriting it. An agent-readiness assessment from €2,500 and an agent integration build from €8,000, paid when acceptance tests pass."
+  current="/services/codebase-cleanup/"
+  path="/services/ai-integration/"
+>
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/#services">services</a>/<b>ai-integration</b></p>
+      <div class="hero__grid" style="align-items: start">
+        <div>
+          <p class="in-sechead__path" data-reveal>01 · ai integration</p>
+          <h1 data-reveal style="--d: 80ms">Let AI agents use your product without rewriting it.</h1>
+          <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs and CEOs of software vendors with a product that is ten years old or more. We add an agent layer beside the code you already trust, with permissions and an audit log, starting with an assessment of what is worth exposing.</p>
+          <div class="hero__ctas" data-reveal style="--d: 240ms">
+            <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+            <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="in-facts" data-reveal style="--d: 320ms">
+        <div class="in-facts__item"><span class="in-facts__k">assessment</span><PriceRange lo="ready" hi="readyMax" class="in-facts__v" /></div>
+        <div class="in-facts__item"><span class="in-facts__k">build</span><PriceRange lo="ai" hi="aiMax" class="in-facts__v" /></div>
+        <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">fixed fee; build when tests pass</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo access, under NDA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>who-its-for</b></p><h2>Who it is for</h2></div>
+      <ul class="bullets">
+        <li data-reveal style="--d: 0ms">Your customers ask whether an AI assistant can look things up or act in your product for them.</li>
+        <li data-reveal style="--d: 100ms">A rewrite would take years and put what works at risk, and you do not want to start one.</li>
+        <li data-reveal style="--d: 200ms">You want agents to act through controlled, logged actions, not through screen scraping or direct database access.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="agent-readiness">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>agent-readiness</b> · step 1</p><h2>Agent-readiness assessment</h2></div>
+      <div>
+        <p data-reveal style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">Know which workflows agents should run in your product, how to expose your data safely, and what it takes. A fixed fee of <PriceRange lo="ready" hi="readyMax" />, so you can decide before you commit to a build.</p>
+        <ul class="deliv">
+          <li data-reveal style="--d: 0ms"><i>01</i><b>A shortlist of workflows</b><span>Which tasks users repeat and agents could do safely, and which to leave alone.</span></li>
+          <li data-reveal style="--d: 80ms"><i>02</i><b>How to expose data safely</b><span>Which actions are read-only, which need a write scope, and where the permission checks go.</span></li>
+          <li data-reveal style="--d: 160ms"><i>03</i><b>A risk list</b><span>What could go wrong in your code and data model if an agent calls it, in plain language.</span></li>
+          <li data-reveal style="--d: 240ms"><i>04</i><b>A costed plan</b><span>The scoped set of actions for a build, the tests that prove them and a fixed price for each.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="agent-build">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>agent-build</b> · step 2</p><h2>Agent integration build</h2></div>
+      <div>
+        <p data-reveal style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">A working agent layer for a scoped set of actions, priced at <PriceRange lo="ai" hi="aiMax" /> by scope and paid when the acceptance tests pass.</p>
+        <ul class="deliv">
+          <li data-reveal style="--d: 0ms"><i>01</i><b>The agent layer</b><span>An MCP server, an API facade or a retrieval layer, whichever fits your product.</span></li>
+          <li data-reveal style="--d: 80ms"><i>02</i><b>Permissions</b><span>Each action has a scope. Read is the default; writes need an explicit scope.</span></li>
+          <li data-reveal style="--d: 160ms"><i>03</i><b>An audit log</b><span>Every agent call recorded with who called what and when.</span></li>
+          <li data-reveal style="--d: 240ms"><i>04</i><b>Acceptance tests</b><span>Agreed before the build, run in your environment, kept after we leave.</span></li>
+          <li data-reveal style="--d: 320ms"><i>05</i><b>Documentation</b><span>What each action does and how to add the next one.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b></p><h2>How it works</h2></div>
+      <ol class="tl">
+        <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access, in 5 working days, with an honest yes or no.</span></div></li>
+        <li data-reveal style="--d: 80ms"><span class="tl__when">step 1</span><div><b>Assessment</b><span>Fixed fee. You get the shortlist, the risks and a costed plan.</span></div></li>
+        <li data-reveal style="--d: 160ms"><span class="tl__when">step 2</span><div><b>Agree scope and tests</b><span>The set of actions and the acceptance tests are written down before any build work starts.</span></div></li>
+        <li data-reveal style="--d: 240ms"><span class="tl__when">build</span><div><b>Build, with you watching</b><span>Small steps, run against a test environment, reviewed through your normal process.</span></div></li>
+        <li data-reveal style="--d: 320ms"><span class="tl__when">acceptance</span><div><b>Tests pass, you pay</b><span>The fixed price is due when the agreed tests pass.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
+      <div data-reveal>
+        <table class="price price--stack">
+          <thead><tr><th scope="col">offer</th><th scope="col">price · <span data-c="EUR">€ EUR</span><span data-c="AUD">A$ AUD</span></th><th scope="col">how it is paid</th></tr></thead>
+          <tbody>
+            <tr><td>Agent-readiness assessment</td><td><PriceRange lo="ready" hi="readyMax" class="price__amt" /></td><td class="muted">Fixed fee</td></tr>
+            <tr><td>Agent integration build</td><td><PriceRange lo="ai" hi="aiMax" class="price__amt" /></td><td class="muted">Fixed price per scoped set of actions, paid when acceptance tests pass</td></tr>
+          </tbody>
+        </table>
+        <div class="price__note"><b>Scope sets price</b><span>The price depends on how many actions the agent layer exposes and how deep each one reaches into your product. The assessment gives you that number before you commit to the build.</span></div>
+        <div class="price__cur"><CurrencySwitch /><p class="muted mono" style="font-size: 13px" aria-live="polite"><span data-c="EUR">Prices in EUR, excluding VAT. Switch to AUD in the header.</span><span data-c="AUD">Prices in AUD, converted from EUR at A$1.65 = €1 and rounded. Invoiced in AUD.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <OfferCases offer="ai-integration" />
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
+      <ul class="wont">
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Rewrite your product</s><span>We add a layer beside it. Your code, your stack and your release process stay.</span></div></li>
+        <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Give agents open access to your data</s><span>Every action is scoped, read-only by default, and logged.</span></div></li>
+        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Promise a result we cannot test</s><span>If an action cannot be proven by an acceptance test, it is not in the scope.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · {faqs.length}</p><h2>Questions</h2></div>
+      <div data-reveal>
+        <Faq items={faqs} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

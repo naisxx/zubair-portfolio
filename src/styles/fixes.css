@@ -102,3 +102,35 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 .in-case__tab { white-space: nowrap; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 30px; }
 .in-case__tab::before { display: inline-block; vertical-align: middle; margin-right: 8px; }
 .in-case__go { white-space: nowrap; margin-left: 16px; }
+
+/* Legal pages (privacy, terms, security, legal notice) and writing index */
+.draftnote { display: inline-flex; gap: 10px; align-items: baseline; margin-top: 24px; padding: 10px 14px; border-radius: var(--radius-md); background: var(--paper-sunk); font: 500 13px/1.45 var(--font-mono); color: var(--ink); }
+.draftnote::before { content: "//"; color: var(--accent); }
+.legal { max-width: 46em; }
+.legal section { padding: 32px 0; border-top: 1px solid var(--rule); scroll-margin-top: 96px; }
+.legal h2 { font: 600 24px/1.25 var(--font-sans); letter-spacing: -0.01em; margin-bottom: 12px; }
+.legal p, .legal li { font-size: 17px; line-height: 1.65; }
+.legal p + p, .legal p + ul, .legal ul + p { margin-top: 12px; }
+.legal ul { padding-left: 1.25em; list-style: disc; }
+.legal li + li { margin-top: 6px; }
+.legal a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.legal a:hover { color: var(--accent); }
+.legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; font-size: 17px; line-height: 1.6; }
+.legal dt { font: 500 13px/1.9 var(--font-mono); color: var(--ink-muted); }
+.legal dd { margin: 0; }
+@media (max-width: 640px) { .legal dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .legal dd { margin-bottom: 12px; } }
+.postlist { list-style: none; padding: 0; max-width: 46em; }
+.postlist li { border-top: 1px solid var(--rule); }
+.postlist a { display: block; padding: 24px 0; color: var(--ink); text-decoration: none; }
+.postlist a:hover b { color: var(--accent); }
+.postlist b { display: block; font: 600 24px/1.25 var(--font-sans); margin-bottom: 6px; }
+.postlist span { font-size: 17px; line-height: 1.55; color: var(--ink-muted); }
+.price__amt, .in-facts__v.cur-v { white-space: nowrap; }
+.range.price__amt { font-size: 24px; }
+@media (max-width: 640px) {
+  .price--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .price--stack tr, .price--stack td { display: block; }
+  .price--stack tr { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .price--stack td { padding: 3px 0; border: 0; }
+  .price--stack .price__amt.range { white-space: normal; }
+}

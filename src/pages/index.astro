@@ -5,7 +5,7 @@ import SectionHead from '../components/SectionHead.astro';
 import Price from '../components/Price.astro';
 import FounderPhoto from '../components/FounderPhoto.astro';
 import CaseCard from '../components/CaseCard.astro';
-import { freeReadHref, caseHref } from '../settings';
+import { freeReadHref, caseHref, ext, readinessHref } from '../settings';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
 
 const live = await getLiveCaseStudies();
@@ -21,11 +21,11 @@ const stacks = [
   'VB.NET · SQL Server',
 ];
 const offers = [
-  { n: '01', name: 'AI integration for legacy software', out: 'Let AI agents use your product without rewriting it.', k: 'ai', href: '#' },
+  { n: '01', name: 'AI integration for legacy software', out: 'Let AI agents use your product without rewriting it.', k: 'ai', href: '/services/ai-integration/' },
   { n: '02', name: 'Codebase cleanup', out: 'Make your AI-built codebase smaller and readable again, in one week.', k: 'cleanup', href: '/services/codebase-cleanup/' },
-  { n: '03', name: 'Codebase takeover', out: 'Take over a codebase before you buy it, inherit it, or lose its team.', k: 'takeover', href: '#' },
-  { n: '04', name: 'Agent-readiness assessment', out: 'Know which workflows agents should run, and what it takes.', k: 'ready', href: '#' },
-  { n: '05', name: 'Upkeep plan', out: 'Keep the codebase clean as AI keeps writing code.', k: 'upkeep', href: '#' },
+  { n: '03', name: 'Codebase takeover', out: 'Take over a codebase before you buy it, inherit it, or lose its team.', k: 'takeover', href: '/services/codebase-takeover/' },
+  { n: '04', name: 'Agent-readiness assessment', out: 'Know which workflows agents should run, and what it takes.', k: 'ready', href: readinessHref },
+  { n: '05', name: 'Upkeep plan', out: 'Keep the codebase clean as AI keeps writing code.', k: 'upkeep', href: '/services/upkeep/' },
 ] as const;
 ---
 <BaseLayout
@@ -80,7 +80,7 @@ const offers = [
           <span class="prob__n">01 / legacy</span>
           <h3 class="prob__h">Your product is 15 years old and your customers want AI agents to use it.</h3>
           <p class="prob__p">A rewrite would take years and break what works. We add an agent layer beside the code you already trust.</p>
-          <a class="in-link" href="#">AI integration for legacy software</a>
+          <a class="in-link" href="/services/ai-integration/">AI integration for legacy software</a>
         </div>
         <div class="prob" data-reveal style="--d: 120ms">
           <span class="prob__n">02 / ai-built</span>
@@ -92,7 +92,7 @@ const offers = [
           <span class="prob__n">03 / handover</span>
           <h3 class="prob__h">You are buying, inheriting or losing a codebase and don't know what it costs.</h3>
           <p class="prob__p">A team is leaving or a deal is closing. We read the code, name the risks and key-person gaps, and price what comes next.</p>
-          <a class="in-link" href="#">Codebase takeover</a>
+          <a class="in-link" href="/services/codebase-takeover/">Codebase takeover</a>
         </div>
       </div>
     </div>
@@ -146,7 +146,7 @@ const offers = [
           <h3 class="oss__name">[Project name]</h3>
           <p style="font-size: 18px; line-height: 1.6">An agent layer for <span class="ph">[open-source legacy .NET application]</span>. Lets AI assistants look up orders, update stock and draft reports through permissioned tools, with every call logged.</p>
           <div class="oss__stats"><span><b>[N]</b>tools exposed</span><span><b>[N]</b>tests</span><span><b>[N]</b>stars</span></div>
-          <div class="oss__links"><a class="in-btn in-btn--secondary" href="#"><span class="in-btn__label">View on GitHub</span></a><a class="in-link" href="#">Read the write-up</a></div>
+          <div class="oss__links"><a class="in-btn in-btn--secondary" href={ext.ossRepo} data-placeholder="oss-repo"><span class="in-btn__label">View on GitHub</span></a><a class="in-link" href={ext.ossWriteup} data-placeholder="oss-writeup">Read the write-up</a></div>
         </div>
         <div class="in-code" role="img" aria-label="Code diff: orders.lookup now writes an audit log entry instead of reading the database directly">
           <div class="in-code__bar"><span>src/Agent/Tools/OrderTools.cs</span><span>C#</span></div>
@@ -159,7 +159,7 @@ const offers = [
   <section class="sec" id="about">
     <div class="wrap">
       <SectionHead path="about" meta="founder-led" word="Founder" />
-      <div class="founder">
+      <div class="founder" id="founder">
         <div data-reveal>
           <FounderPhoto />
           <p class="portrait__cap"><span>[Founder name]</span><span>hover: original</span></p>
@@ -171,7 +171,7 @@ const offers = [
           </div>
           <div class="founder__foot">
             <p class="in-note">Read before we touch. It's the one rule we've never broken.<span class="in-note__by">founder</span></p>
-            <a class="in-link" href="#">More about us</a>
+            <a class="in-link" href="#founder">More about us</a>
           </div>
         </div>
       </div>

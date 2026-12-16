@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Price from '../../components/Price.astro';
 import Faq from '../../components/Faq.astro';
 import CurrencySwitch from '../../components/CurrencySwitch.astro';
-import { freeReadHref, caseHref, voiceCallHref } from '../../settings';
+import { freeReadHref, caseHref, voiceCallHref, writingHref } from '../../settings';
 
 const faqs: { q: string; a: string; upkeep?: boolean }[] = [
   { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before we start and once after. You get both reports, so you can run the count yourself.' },
@@ -30,7 +30,7 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
           <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs of startups with paying users and an AI-built codebase. We pin what it does, cut what it doesn't need, and you pay in proportion to the reduction we deliver.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
-            <a class="in-btn in-btn--secondary" href={voiceCallHref}><span class="in-btn__label">Book a 30-minute voice call</span></a>
+            <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
           </div>
         </div>
         <div class="shrink" data-reveal style="--d: 300ms; margin-top: 96px">
@@ -116,10 +116,10 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
             <div class="in-case__foot"><div class="in-case__metric">−[N]%<small>lines, counted with cloc</small></div><span class="in-case__go">Read</span></div>
           </div>
         </a></div>
-        <div data-reveal style="--d: 120ms"><a class="teaser" href="#">
-          <p class="in-sechead__path" style="margin: 0">~/writing/<b>teardown</b> · public</p>
-          <h3>A public teardown: what we would cut from <span class="ph">[an open-source AI-built project]</span>, and why</h3>
-          <span class="in-link">Read the teardown</span>
+        <div data-reveal style="--d: 120ms"><a class="teaser" href={writingHref}>
+          <p class="in-sechead__path" style="margin: 0">~/<b>writing</b> · long write-ups</p>
+          <h3>Long write-ups from real codebases: what we found, what we cut and why</h3>
+          <span class="in-link">See the writing</span>
         </a></div>
       </div>
     </div>

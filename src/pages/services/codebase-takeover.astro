@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceRange from '../../components/PriceRange.astro';
+import Faq from '../../components/Faq.astro';
+import OfferCases from '../../components/OfferCases.astro';
+import CurrencySwitch from '../../components/CurrencySwitch.astro';
+import { freeReadHref, voiceCallHref } from '../../settings';
+
+const faqs = [
+  { q: 'Is the plan an opinion or a guarantee?', a: 'A professional opinion, not a guarantee. It is written from the code, the tests and the history we can read, and it says what we could not check.' },
+  { q: 'Do you need our production data?', a: "No, never. Read-only access to the repository and CI, under NDA, is enough. We do not copy production data." },
+  { q: 'Can you do the plan before a deal closes?', a: 'Yes. That is the main use. We work from read-only access to the repository, so the plan can be ready before signing. Whether the seller grants that access is between you and the seller.' },
+  { q: 'Do we have to take the hands-on takeover after the plan?', a: 'No. The plan stands on its own. You can hand it to your own team, another vendor, or ask us to run the takeover.' },
+  { q: 'How long does a takeover run?', a: 'As long as the plan says it needs to. The monthly fee covers a fixed scope of ownership, and you can end it with notice. The notice period is written in the proposal.' },
+  { q: 'Who does the work?', a: 'Our founder leads every engagement, with three full-time engineers doing the work alongside him. The plan is written by the founder himself.' },
+];
+---
+<BaseLayout
+  title="Codebase takeover · Inherit"
+  description="A takeover plan before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover. Plan from €3,000, takeover from €4,000 a month."
+  current="/services/codebase-cleanup/"
+  path="/services/codebase-takeover/"
+>
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/#services">services</a>/<b>codebase-takeover</b></p>
+      <div class="hero__grid" style="align-items: start">
+        <div>
+          <p class="in-sechead__path" data-reveal>03 · codebase takeover</p>
+          <h1 data-reveal style="--d: 80ms">Take over a codebase before you buy it, inherit it, or lose its team.</h1>
+          <p class="phead__sub" data-reveal style="--d: 160ms">For acquirers and for companies whose vendor or lead developer is leaving. First a plan: the risks, the key-person gaps and the first 90 days. Then, if you want it, we run the codebase for you.</p>
+          <div class="hero__ctas" data-reveal style="--d: 240ms">
+            <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+            <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="in-facts" data-reveal style="--d: 320ms">
+        <div class="in-facts__item"><span class="in-facts__k">plan</span><PriceRange lo="takeover" hi="takeoverMax" class="in-facts__v" /></div>
+        <div class="in-facts__item"><span class="in-facts__k">hands-on takeover</span><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" class="in-facts__v" /></div>
+        <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">fixed fee, then monthly</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo access, under NDA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>who-its-for</b></p><h2>Who it is for</h2></div>
+      <ul class="bullets">
+        <li data-reveal style="--d: 0ms">You are about to buy a software company and want to know what its codebase will cost you after the deal.</li>
+        <li data-reveal style="--d: 100ms">Your software vendor is leaving, or you are ending the contract, and nobody inside can run the code.</li>
+        <li data-reveal style="--d: 200ms">The developer who knows the product is giving notice, and the knowledge is in one head.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>deliverables</b> · 2 offers</p><h2>What you get</h2></div>
+      <div>
+        <p class="in-sechead__path" data-reveal style="margin-bottom: 12px">// the takeover plan</p>
+        <ul class="deliv">
+          <li data-reveal style="--d: 0ms"><i>01</i><b>A risk register</b><span>What is fragile, what is undocumented, and what a buyer or new owner should price in.</span></li>
+          <li data-reveal style="--d: 80ms"><i>02</i><b>A key-person gap list</b><span>What only one or two people know, and how to get it written down before they leave.</span></li>
+          <li data-reveal style="--d: 160ms"><i>03</i><b>A 90-day plan</b><span>The first releases, the access to secure, the tests to add. In the order we would do them.</span></li>
+          <li data-reveal style="--d: 240ms"><i>04</i><b>A cost view</b><span>What keeping the codebase running is likely to take each month, as a range, with the assumptions written out.</span></li>
+        </ul>
+        <p class="in-sechead__path" data-reveal style="margin: 40px 0 12px">// the hands-on takeover (optional)</p>
+        <ul class="deliv">
+          <li data-reveal style="--d: 0ms"><i>05</i><b>Ownership of releases</b><span>Our team builds, tests and ships on your release schedule, through your normal review process.</span></li>
+          <li data-reveal style="--d: 80ms"><i>06</i><b>Written knowledge</b><span>Release steps, customer-specific settings and integrations, written down so no step lives in one person's head.</span></li>
+          <li data-reveal style="--d: 160ms"><i>07</i><b>Defects and small changes</b><span>Triage and fixes within the agreed scope, reported monthly.</span></li>
+          <li data-reveal style="--d: 240ms"><i>08</i><b>A clean handback</b><span>If you later build your own team, we hand over the codebase, the pipeline and the notes.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b></p><h2>How it works</h2></div>
+      <ol class="tl">
+        <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access, in 5 working days. It also tells us whether we are the right people.</span></div></li>
+        <li data-reveal style="--d: 80ms"><span class="tl__when">within days</span><div><b>Fixed proposal</b><span>The scope and the price of the plan, in writing.</span></div></li>
+        <li data-reveal style="--d: 160ms"><span class="tl__when">the plan</span><div><b>Read, test, write up</b><span>We read the code and the history, run what runs, and write the plan. You get a call to walk through it if you want one.</span></div></li>
+        <li data-reveal style="--d: 240ms"><span class="tl__when">optional</span><div><b>Hands-on takeover</b><span>We start with a first release alongside the outgoing team where possible, then take full ownership. Billed monthly.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
+      <div data-reveal>
+        <table class="price price--stack">
+          <thead><tr><th scope="col">offer</th><th scope="col">price · <span data-c="EUR">€ EUR</span><span data-c="AUD">A$ AUD</span></th><th scope="col">how it is paid</th></tr></thead>
+          <tbody>
+            <tr><td>Takeover plan</td><td><PriceRange lo="takeover" hi="takeoverMax" class="price__amt" /></td><td class="muted">Fixed fee, set in the proposal</td></tr>
+            <tr><td>Hands-on takeover</td><td><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" class="price__amt" /></td><td class="muted">Monthly, by agreed scope</td></tr>
+          </tbody>
+        </table>
+        <div class="price__note"><b>Plan first</b><span>The plan is priced on its own and does not commit you to the takeover. Where in the range you land depends on the size and age of the codebase, which the free read tells us.</span></div>
+        <div class="price__cur"><CurrencySwitch /><p class="muted mono" style="font-size: 13px" aria-live="polite"><span data-c="EUR">Prices in EUR, excluding VAT. Switch to AUD in the header.</span><span data-c="AUD">Prices in AUD, converted from EUR at A$1.65 = €1 and rounded. Invoiced in AUD.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <OfferCases offer="codebase-takeover" />
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
+      <ul class="wont">
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Guarantee the outcome</s><span>The plan is a professional opinion. We say what we found and what we could not check.</span></div></li>
+        <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Copy your production data</s><span>We work from the code and the tests, from the read-only access you grant.</span></div></li>
+        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Sign off as your security guarantor</s><span>We note security risks we see. We do not certify that a system is secure.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · {faqs.length}</p><h2>Questions</h2></div>
+      <div data-reveal>
+        <Faq items={faqs} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

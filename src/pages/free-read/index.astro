@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { legal } from '../../settings';
 import Faq from '../../components/Faq.astro';
 import { emptyValues, helpText, roles, countries, needs, sizes, hosts, type Values, type Errors } from '../../lib/free-read';
 // Prerendered. With JS the form validates and shows its states in place; without JS it posts natively to /api/free-read,
@@ -34,7 +35,7 @@ const faqs = [
         <p class="phead__sub" data-reveal style="--d: 160ms">Written by a senior architect. Read-only access under NDA. We take three a month.</p>
         <div class="hero__ctas" data-reveal style="--d: 240ms">
           <a class="in-btn in-btn--primary" href="#form"><span class="in-btn__label">Start the request</span><span class="in-btn__arrow" aria-hidden="true">↓</span></a>
-          <a class="in-link" href="#">How we handle your code</a>
+          <a class="in-link" href={legal.security}>How we handle your code</a>
         </div>
       </div>
       <div class="docstack" data-reveal style="--d: 200ms">
@@ -112,9 +113,9 @@ const faqs = [
             <label class={`${cls('why')} form__full`}><span class="in-field__label">What prompted this now? <span>optional</span></span><textarea class="in-field__input in-field__input--area" name="why" maxlength="300" placeholder="Our lead developer leaves in March…" aria-describedby="h-why">{v.why}</textarea><span class="in-field__help" id="h-why">{help('why')}</span><span class="count" data-count="why" data-max="300">{v.why.length} / 300</span></label>
 
             <p class="form__group"><span>// paperwork</span></p>
-            <label class="check form__full"><input type="checkbox" name="nda" value="yes" checked={v.nda === 'yes'}><span>Send us your NDA, or use ours. <a href="#">Read our standard NDA</a> <span class="muted">(optional)</span></span></label>
+            <label class="check form__full"><input type="checkbox" name="nda" value="yes" checked={v.nda === 'yes'}><span>Send us your NDA, or use ours. <a href={legal.nda}>Read our standard NDA</a> <span class="muted">(optional)</span></span></label>
             <div class="form__full">
-              <label class="check"><input type="checkbox" name="consent" value="yes" aria-required="true" checked={v.consent === 'yes'} aria-invalid={errs.consent ? 'true' : undefined}><span>I agree to the <a href="#">privacy policy</a>, so you can store these details to reply and deliver the read.</span></label>
+              <label class="check"><input type="checkbox" name="consent" value="yes" aria-required="true" checked={v.consent === 'yes'} aria-invalid={errs.consent ? 'true' : undefined}><span>I agree to the <a href={legal.privacy}>privacy policy</a>, so you can store these details to reply and deliver the read.</span></label>
               <p class="in-field in-field--error" style="margin-top: 8px" hidden={!errs.consent} data-consent-err><span class="in-field__help" id="h-consent">{errs.consent}</span></p>
             </div>
 
@@ -141,7 +142,7 @@ const faqs = [
         <p>Access is a read-only invite to a named account. Nothing is copied to personal devices, and everything is deleted within 30 days.</p>
         <span class="in-stamp" style="--tilt: 3deg">Under NDA<small>ours or yours</small></span>
         <p>Use our two-page mutual NDA, or send yours with the request.</p>
-        <a class="in-link" href="#">Security and confidentiality</a>
+        <a class="in-link" href={legal.security}>Security and confidentiality</a>
       </aside>
     </div>
   </section>
