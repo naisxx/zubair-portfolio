@@ -1,0 +1,32 @@
+ok   1440 / 200 {"h1":1,"ox":false} 
+FAIL 1440 /services/ 404 {"h1":0,"ox":false} Failed to load resource: the server responded with a status of 404 (Not Found)
+ok   1440 /services/codebase-cleanup/ 200 {"h1":1,"ox":false} 
+ok   1440 /services/ai-integration/ 200 {"h1":1,"ox":false} 
+ok   1440 /services/codebase-takeover/ 200 {"h1":1,"ox":false} 
+ok   1440 /services/upkeep/ 200 {"h1":1,"ox":false} 
+ok   1440 /case-studies/ 200 {"h1":1,"ox":false} 
+ok   1440 /free-read/ 200 {"h1":1,"ox":false} 
+ok   1440 /writing/ 200 {"h1":1,"ox":false} 
+ok   1440 /privacy/ 200 {"h1":1,"ox":false} 
+ok   1440 /terms/ 200 {"h1":1,"ox":false} 
+ok   1440 /security/ 200 {"h1":1,"ox":false} 
+ok   1440 /legal/ 200 {"h1":1,"ox":false} 
+ok   390 / 200 {"h1":1,"ox":false} 
+FAIL 390 /services/ 404 {"h1":0,"ox":false} Failed to load resource: the server responded with a status of 404 (Not Found)
+ok   390 /services/codebase-cleanup/ 200 {"h1":1,"ox":false} 
+ok   390 /services/ai-integration/ 200 {"h1":1,"ox":false} 
+ok   390 /services/codebase-takeover/ 200 {"h1":1,"ox":false} 
+ok   390 /services/upkeep/ 200 {"h1":1,"ox":false} 
+ok   390 /case-studies/ 200 {"h1":1,"ox":false} 
+ok   390 /free-read/ 200 {"h1":1,"ox":false} 
+ok   390 /writing/ 200 {"h1":1,"ox":false} 
+ok   390 /privacy/ 200 {"h1":1,"ox":false} 
+ok   390 /terms/ 200 {"h1":1,"ox":false} 
+ok   390 /security/ 200 {"h1":1,"ox":false} 
+ok   390 /legal/ 200 {"h1":1,"ox":false} 
+third-party requests: none
+theme toggle found true light -> dark
+motion switch true -> false in-motion-off true
+nav -> http://localhost:4519/case-studies/ errors 0
+back -> http://localhost:4519/ notes after VT back 10 errors 0
+bad pages 2

@@ -1,0 +1,18 @@
+1440 pen#1: parked 88%: data-in=false ink=0 (measured) | at 40%: ink over time 200ms=0 700ms=0 1500ms=616 3000ms=735 7000ms=735 ok
+1440 pen#2: parked 88%: data-in=false ink=0 (measured) | at 40%: ink over time 200ms=0 700ms=313 1500ms=1433 3000ms=1703 7000ms=1703 ok
+1440 pen#3: parked 88%: data-in=false ink=71 (measured) | at 40%: ink over time 200ms=31 700ms=393 1500ms=923 3000ms=923 7000ms=923 CHECK
+1440 pen#4: parked 88%: data-in=false ink=0 (measured) | at 40%: ink over time 200ms=0 700ms=0 1500ms=1436 3000ms=1452 7000ms=1452 ok
+1440 pen#5: parked 88%: data-in=true ink=853 (measured) | at 40%: ink over time 200ms=853 700ms=853 1500ms=853 3000ms=853 7000ms=853 CHECK
+1440 pen#6: parked 88%: data-in=false ink=153 (measured) | at 40%: ink over time 200ms=153 700ms=153 1500ms=808 3000ms=808 7000ms=808 CHECK
+1440 pen#7: parked 88%: data-in=false ink=0 (measured) | at 40%: ink over time 200ms=0 700ms=146 1500ms=579 3000ms=579 7000ms=579 ok
+1440 band parked at 80%: {"din":false,"clip":"inset(100% 0px 0px)","stamp":"0"} ok
+1440 band then moved to 30%: [[300,[true,"inset(2.49826% 0px 0px","0","0px"]],[1000,[true,"inset(0px)","0","86.3906px"]],[2000,[true,"inset(0px)","1","356.391px"]],[3200,[true,"inset(0px)","1","367.188px"]],[5000,[true,"inset(0px)","1","367.188px"]]]
+390 pen#1: parked 88%: data-in=false ink=0 (measured) | at 40%: ink over time 200ms=0 700ms=0 1500ms=615 3000ms=736 7000ms=736 ok
+390 pen#2: parked 88%: data-in=false ink=0 (measured) | at 40%: ink over time 200ms=0 700ms=317 1500ms=1439 3000ms=1693 7000ms=1693 ok
+390 pen#3: parked 88%: data-in=false ink=65 (measured) | at 40%: ink over time 200ms=65 700ms=269 1500ms=917 3000ms=917 7000ms=917 CHECK
+390 pen#4: parked 88%: data-in=false ink=58 (measured) | at 40%: ink over time 200ms=58 700ms=58 1500ms=1508 3000ms=1513 7000ms=1513 CHECK
+390 pen#5: parked 88%: data-in=true ink=913 (measured) | at 40%: ink over time 200ms=913 700ms=913 1500ms=913 3000ms=913 7000ms=913 CHECK
+390 pen#6: parked 88%: data-in=false ink=146 (measured) | at 40%: ink over time 200ms=146 700ms=146 1500ms=803 3000ms=803 7000ms=803 CHECK
+390 pen#7: parked 88%: data-in=false ink=0 (measured) | at 40%: ink over time 200ms=0 700ms=175 1500ms=689 3000ms=689 7000ms=689 ok
+390 band parked at 80%: {"din":false,"clip":"inset(100% 0px 0px)","stamp":"0"} ok
+390 band then moved to 30%: [[300,[true,"inset(3.18028% 0px 0px","0","0px"]],[1000,[true,"inset(0px)","0","67.1875px"]],[2000,[true,"inset(0px)","1","268.797px"]],[3200,[true,"inset(0px)","1","285.594px"]],[5000,[true,"inset(0px)","1","285.594px"]]]

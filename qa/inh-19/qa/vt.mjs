@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.goto('http://localhost:4519/', { waitUntil: 'networkidle' });
+await p.evaluate(() => scrollTo(0, 1200)); await p.waitForTimeout(800);
+const before = await p.evaluate(() => [...document.querySelectorAll('[data-reveal="pen"],[data-reveal="band"]')].map((e) => e.hasAttribute('data-in')));
+await p.click('a[href="/case-studies/"]'); await p.waitForTimeout(1200);
+await p.goBack(); await p.waitForTimeout(1500);
+const after = await p.evaluate(() => ({ y: scrollY, st: [...document.querySelectorAll('[data-reveal="pen"],[data-reveal="band"]')].map((e) => e.hasAttribute('data-in')), stamp: getComputedStyle(document.querySelector('.loud__stamp')).opacity }));
+console.log('before nav (data-in per trigger):', JSON.stringify(before));
+console.log('after back (scrollY ' + after.y + '):', JSON.stringify(after.st), 'band stamp opacity', after.stamp);
+await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(500);
+console.log('scrolled to top, unseen still unplayed:', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('[data-reveal="pen"],[data-reveal="band"]')].map((e) => e.hasAttribute('data-in')))));
+await b.close();

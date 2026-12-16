@@ -1,0 +1,44 @@
+[light 1440] non-hero triggers: 8 (hero: 1)
+  at load (scrollY 0, vh 900): non-hero already data-in: [] running anims in them: 0; hero data-in: true
+  trigger#1 "most of our calls right n" went data-in when top at 0.61 of viewport  [scrollY 960]
+  trigger#2 "Not sure? Most teams star" went data-in when top at 0.64 of viewport  [scrollY 1560]
+  trigger#3 "from €3,500" went data-in when top at 0.55 of viewport  [scrollY 1920]
+  trigger#4 "Free codebase read" went data-in when top at 0.56 of viewport  [scrollY 5160]
+  trigger#5 "You can stop after this o" went data-in when top at 0.54 of viewport  [scrollY 5280]
+  trigger#6 "without stopping" went data-in when top at 0.56 of viewport  [scrollY 6000]
+  trigger#7 "Zubair" went data-in when top at 0.6 of viewport  [scrollY 8160]
+  trigger#8 "Read before we touch.$ gi" went data-in when top at 0.4 of viewport (sentinel at 0.55)  [scrollY 8520]
+  animationstart events: before replay-scroll 33, after 33 ok
+[light 390] non-hero triggers: 8 (hero: 1)
+  at load (scrollY 0, vh 844): non-hero already data-in: [] running anims in them: 0; hero data-in: true
+  trigger#1 "most of our calls right n" went data-in when top at 0.65 of viewport  [scrollY 1680]
+  trigger#2 "Not sure? Most teams star" went data-in when top at 0.59 of viewport  [scrollY 2640]
+  trigger#3 "from €3,500" went data-in when top at 0.52 of viewport  [scrollY 3240]
+  trigger#4 "Free codebase read" went data-in when top at 0.65 of viewport  [scrollY 5400]
+  trigger#5 "You can stop after this o" went data-in when top at 0.6 of viewport  [scrollY 5520]
+  trigger#6 "without stopping" went data-in when top at 0.65 of viewport  [scrollY 6720]
+  trigger#7 "Zubair" went data-in when top at 0.53 of viewport  [scrollY 10080]
+  trigger#8 "Read before we touch.$ gi" went data-in when top at 0.39 of viewport (sentinel at 0.57)  [scrollY 10680]
+  animationstart events: before replay-scroll 34, after 34 ok
+[dark 1440] non-hero triggers: 8 (hero: 1)
+  at load (scrollY 0, vh 900): non-hero already data-in: [] running anims in them: 0; hero data-in: true
+  trigger#1 "most of our calls right n" went data-in when top at 0.61 of viewport  [scrollY 960]
+  trigger#2 "Not sure? Most teams star" went data-in when top at 0.64 of viewport  [scrollY 1560]
+  trigger#3 "from €3,500" went data-in when top at 0.55 of viewport  [scrollY 1920]
+  trigger#4 "Free codebase read" went data-in when top at 0.56 of viewport  [scrollY 5160]
+  trigger#5 "You can stop after this o" went data-in when top at 0.54 of viewport  [scrollY 5280]
+  trigger#6 "without stopping" went data-in when top at 0.56 of viewport  [scrollY 6000]
+  trigger#7 "Zubair" went data-in when top at 0.6 of viewport  [scrollY 8160]
+  trigger#8 "Read before we touch.$ gi" went data-in when top at 0.4 of viewport (sentinel at 0.55)  [scrollY 8520]
+  animationstart events: before replay-scroll 33, after 33 ok
+[dark 390] non-hero triggers: 8 (hero: 1)
+  at load (scrollY 0, vh 844): non-hero already data-in: [] running anims in them: 0; hero data-in: true
+  trigger#1 "most of our calls right n" went data-in when top at 0.65 of viewport  [scrollY 1680]
+  trigger#2 "Not sure? Most teams star" went data-in when top at 0.59 of viewport  [scrollY 2640]
+  trigger#3 "from €3,500" went data-in when top at 0.52 of viewport  [scrollY 3240]
+  trigger#4 "Free codebase read" went data-in when top at 0.65 of viewport  [scrollY 5400]
+  trigger#5 "You can stop after this o" went data-in when top at 0.6 of viewport  [scrollY 5520]
+  trigger#6 "without stopping" went data-in when top at 0.65 of viewport  [scrollY 6720]
+  trigger#7 "Zubair" went data-in when top at 0.53 of viewport  [scrollY 10080]
+  trigger#8 "Read before we touch.$ gi" went data-in when top at 0.39 of viewport (sentinel at 0.57)  [scrollY 10680]
+  animationstart events: before replay-scroll 34, after 34 ok

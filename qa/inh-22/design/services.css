@@ -1,0 +1,49 @@
+/* INH-22 Services section. New file src/styles/services.css, import after site.css. Tokens only, no gradients, no new colours. */
+.svc-entry { display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-top: 64px; padding: 28px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.svc-entry__n { font: 500 13px/1 var(--font-mono); color: var(--accent); }
+.svc-entry__name { font: 600 26px/1.15 var(--font-display); letter-spacing: -0.01em; }
+.svc-entry__tag { display: block; font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--accent); margin-bottom: 10px; }
+.svc-entry__out { font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+.svc-entry__cta { white-space: nowrap; min-height: 44px; }
+
+.svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; border-bottom: 1px solid var(--rule); }
+.svc { position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; padding: 32px 40px 36px 0; border-top: 1px solid var(--rule); }
+.svc:nth-child(even) { padding: 32px 0 36px 40px; border-left: 1px solid var(--rule); }
+.svc:hover { background: var(--paper-raised); }
+.svc__n { font: 500 13px/1 var(--font-mono); color: var(--ink-muted); margin-bottom: 14px; }
+.svc__name { font: 600 28px/1.15 var(--font-display); letter-spacing: -0.01em; margin-bottom: 12px; }
+.svc__link { color: inherit; text-decoration: none; }
+.svc__link::after { content: ""; position: absolute; inset: 0; }               /* whole card is one tap target */
+.svc__link:focus-visible { outline: none; }
+.svc:has(.svc__link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+.svc:hover .svc__name { color: var(--accent); }
+.svc__out { font: 600 18px/1.4 var(--font-sans); margin-bottom: 10px; }
+.svc__who { font-size: 16px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 10px; }
+.svc__body { font-size: 16px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 22px; }
+.svc__prices { margin: 0; align-self: end; border-top: 1px dashed var(--rule); padding-top: 14px; }
+.svc__price { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0; }
+.svc__price dt { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.04em; color: var(--ink-muted); }
+.svc__price dd { margin: 0; font: 400 17px/1.3 var(--font-mono); text-align: right; }
+.svc__terms { font: 400 13px/1.4 var(--font-mono); color: var(--ink-muted); margin: 4px 0 18px; }
+.svc__more { font: 600 15px/1 var(--font-sans); color: var(--accent); }
+.svc__more::after { content: "  →"; }
+.svc .mark { padding: 0 2px; }
+
+@media (max-width: 1023px) {
+  .svc__name { font-size: 26px; }
+  .svc-entry { grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 10px; }
+  .svc-entry__out { grid-column: 2 / -1; grid-row: 2; }
+  .svc-entry__cta { grid-column: 3; grid-row: 1; }
+}
+@media (max-width: 899px) { .svc { padding-right: 28px; } .svc:nth-child(even) { padding-left: 28px; } }
+@media (max-width: 767px) {
+  .svc-entry { grid-template-columns: 32px minmax(0, 1fr); gap: 12px 16px; margin-top: 40px; align-items: start; }
+  .svc-entry__name { font-size: 24px; }
+  .svc-entry__out, .svc-entry__cta { grid-column: 2; grid-row: auto; }
+  .svc-entry__cta { justify-self: start; }
+  .svc-grid { grid-template-columns: minmax(0, 1fr); }
+  .svc, .svc:nth-child(even) { grid-row: auto; grid-template-rows: none; padding: 28px 0 32px; border-left: 0; }
+  .svc__prices { margin-top: 4px; }
+}
+/* No subgrid: flex column, price block pinned to the bottom of the stretched card. */
+@supports not (grid-template-rows: subgrid) { .svc { display: flex; flex-direction: column; grid-row: auto; } .svc__prices { margin-top: auto; } }
