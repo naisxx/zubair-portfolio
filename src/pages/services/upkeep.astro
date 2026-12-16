@@ -3,12 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import CurrencySwitch from '../../components/CurrencySwitch.astro';
 import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
 
 const faqs = [
   { q: 'Who is it for?', a: 'Teams we have already worked with, after a cleanup, a takeover or an integration. It keeps what we put in place working. It is not a general maintenance contract for any codebase.' },
-  { q: 'What is included each month?', a: 'The guardrails we installed (CI checks, lint rules, agent instruction files) kept current, a regression check against your behaviour checklist or acceptance tests, and a short written note on what we found.' },
+  { q: 'What is included each month?', a: 'The guardrails we installed (CI checks, lint rules, agent instruction files) kept current, a regression check against your behaviour checklist or acceptance tests, with failures investigated.' },
   { q: 'What decides the price?', a: 'The size of the codebase and how many checks and guardrails there are to keep up. The price is set in the proposal at the end of the project.' },
   { q: 'Can I stop at any time?', a: 'Yes, with the notice period written in the plan. You keep everything we installed.' },
   { q: 'Do you need production data?', a: 'No, never. Read-only access to the repository and CI, under NDA.' },
@@ -61,8 +60,6 @@ const faqs = [
       <ul class="deliv">
         <li data-reveal style="--d: 0ms"><i>01</i><b>Guardrails kept current</b><span>CI checks, lint rules and agent instruction files updated as your code and tools change.</span></li>
         <li data-reveal style="--d: 80ms"><i>02</i><b>Regression checks</b><span>Your behaviour checklist or acceptance tests run, and failures investigated.</span></li>
-        <li data-reveal style="--d: 160ms"><i>03</i><b>A monthly note</b><span>One short page: what we checked, what changed and what to watch.</span></li>
-        <li data-reveal style="--d: 240ms"><i>04</i><b>A named contact</b><span>You reach the people who did the project, not a queue.</span></li>
       </ul>
     </div>
   </section>
@@ -72,13 +69,13 @@ const faqs = [
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
       <div data-reveal>
         <table class="price price--stack">
-          <thead><tr><th scope="col">plan</th><th scope="col">price · <span data-c="EUR">€ EUR</span><span data-c="AUD">A$ AUD</span></th><th scope="col">how it is paid</th></tr></thead>
+          <thead><tr><th scope="col">plan</th><th scope="col">price · € EUR</th><th scope="col">how it is paid</th></tr></thead>
           <tbody>
             <tr><td>Upkeep plan</td><td><PriceRange lo="upkeep" hi="upkeepMax" class="price__amt" /></td><td class="muted">Monthly, with a notice period</td></tr>
           </tbody>
         </table>
         <div class="price__note"><b>Size sets price</b><span>Where you sit in the range depends on the size of the codebase and how many checks there are to keep running. It is written into the proposal at the end of the project.</span></div>
-        <div class="price__cur"><CurrencySwitch /><p class="muted mono" style="font-size: 13px" aria-live="polite"><span data-c="EUR">Prices in EUR, excluding VAT. Switch to AUD in the header.</span><span data-c="AUD">Prices in AUD, converted from EUR at A$1.65 = €1 and rounded. Invoiced in AUD.</span></p></div>
+        <div class="price__cur"><p class="muted mono" style="font-size: 13px">Prices in EUR, excluding VAT.</p></div>
       </div>
     </div>
   </section>

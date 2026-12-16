@@ -6,16 +6,6 @@ export const studio = {
   year: 2027,
 };
 
-// AUD price list is derived from the EUR list: AUD = EUR x 1.65, rounded
-// (to the nearest 50 below 1,000, nearest 100 above). EUR 3,500 -> A$5,800; EUR 8,000 -> A$13,200.
-export const audRate = 1.65;
-
-export function toAud(eur: number): number {
-  const raw = eur * audRate;
-  const step = raw >= 1000 ? 100 : 50;
-  return Math.round(raw / step) * step;
-}
-
 export type Price = { eur: number; per?: string };
 export const prices = {
   ai: { eur: 8000 },
@@ -34,15 +24,13 @@ export const prices = {
   upkeepLong: { eur: 500, per: ' a month' },
 } satisfies Record<string, Price>;
 
-// Range: both ends converted separately, shown as one amount (e.g. €3,000–6,000 / A$5,000–9,900). The unit shows once, after the top end.
+// Range shown as one amount (e.g. €3,000–6,000). The unit shows once, after the top end.
 export const range = {
   eur: (lo: Price, hi: Price) => '€' + lo.eur.toLocaleString('en-GB') + '–' + hi.eur.toLocaleString('en-GB') + (hi.per ?? ''),
-  aud: (lo: Price, hi: Price) => 'A$' + toAud(lo.eur).toLocaleString('en-AU') + '–' + toAud(hi.eur).toLocaleString('en-AU') + (hi.per ?? ''),
 };
 
 export const fmt = {
   eur: (p: Price) => '€' + p.eur.toLocaleString('en-GB') + (p.per ?? ''),
-  aud: (p: Price) => 'A$' + toAud(p.eur).toLocaleString('en-AU') + (p.per ?? ''),
 };
 
 export const nav = [

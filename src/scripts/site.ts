@@ -1,4 +1,4 @@
-// Inherit site behaviour: theme, currency, motion, header, reveals, phone menu. Vanilla, no dependencies.
+// Inherit site behaviour: theme, motion, header, reveals, phone menu. Vanilla, no dependencies.
 const root = document.documentElement;
 const $$ = <T extends HTMLElement = HTMLElement>(s: string) => Array.from(document.querySelectorAll<T>(s));
 const store = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
@@ -33,21 +33,6 @@ function toggleTheme(ev: Event) {
 }
 $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', toggleTheme));
 syncTheme();
-
-/* ---- Currency ---- */
-function syncCur() {
-  const c = root.getAttribute('data-currency') || 'EUR';
-  $$('[data-cur]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === c)));
-}
-function setCur(c: string) {
-  if (root.getAttribute('data-currency') === c) return;
-  root.setAttribute('data-currency', c);
-  store('inherit-currency', c);
-  syncCur();
-  if (motionOn()) $$('.cur-v').forEach((e) => { e.classList.remove('flip-a'); void e.offsetWidth; e.classList.add('flip-a'); });
-}
-$$('[data-cur]').forEach((b) => b.addEventListener('click', () => setCur(b.dataset.cur!)));
-syncCur();
 
 /* ---- Motion switch ---- */
 function syncMotion() {
@@ -157,5 +142,3 @@ if (menu && btn) {
   addEventListener('pageshow', (e) => { if (e.persisted) close(false); });
 }
 
-/* Other scripts can ask for a currency change (free-read country select) */
-document.addEventListener('inherit:currency', (e) => setCur((e as CustomEvent<string>).detail));

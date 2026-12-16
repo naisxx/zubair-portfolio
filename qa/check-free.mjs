@@ -12,7 +12,6 @@ let c = await b.newContext({ viewport: { width: 1440, height: 900 } }); let p = 
 await p.click('[data-submit]'); console.log('JS empty submit summary:', await p.locator('[data-summary-text]').innerText(), '| name err:', await p.locator('#h-name').innerText());
 await fill(p, { email: 'ada@gmail.com' }); await p.click('[data-submit]'); console.log('free-mail:', await p.locator('#h-email').innerText());
 await p.fill('[name=email]', 'ada@acme.io'); await p.fill('[name=why]', 'x'.repeat(40)); console.log('counter:', await p.locator('[data-count=why]').innerText());
-await p.selectOption('[name=country]', 'Australia'); console.log('AU -> currency attr:', await p.evaluate(() => document.documentElement.dataset.currency), '| note:', await p.locator('[data-cur-note]').innerText());
 const reqP = p.waitForResponse((r) => r.url().includes('/api/free-read'));
 await p.click('[data-submit]'); await p.waitForTimeout(100); console.log('sending state label:', await p.locator('[data-submit-label]').innerText().catch(() => '?'));
 const r = await reqP; console.log('API status:', r.status(), await r.text());

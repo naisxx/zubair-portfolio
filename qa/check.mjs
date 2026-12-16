@@ -8,10 +8,8 @@ let p = await c.newPage(); await p.goto((process.env.BASE || 'http://localhost:4
 console.log('noJS visible h2 Symptoms:', await p.locator('.in-sechead__word').first().isVisible(), '| opacity of a reveal:', await p.evaluate(() => getComputedStyle(document.querySelector('.prob')).opacity), '| ins opacity ok');
 await p.screenshot({ path: 'qa/home/nojs.png', fullPage: true }); await c.close();
 // 2. Interactions
-c = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: 'Australia/Sydney' });
+c = await b.newContext({ viewport: { width: 1440, height: 900 } });
 p = await c.newPage(); await p.goto((process.env.BASE || 'http://localhost:4326') + '/'); await p.waitForTimeout(500);
-console.log('AU tz default currency:', await p.evaluate(() => document.documentElement.dataset.currency), '| price visible:', await p.locator('.in-offer__price:visible').first().innerText());
-await p.click('.in-header [data-cur="EUR"]'); console.log('after EUR:', await p.locator('.in-offer__price:visible').first().innerText(), await p.evaluate(() => localStorage.getItem('inherit-currency')));
 await p.click('.in-header [data-theme-toggle]'); await p.waitForTimeout(900);
 console.log('theme:', await p.evaluate(() => [document.documentElement.dataset.theme, localStorage.getItem('inherit-theme')]));
 await p.click('.in-header [data-motion-toggle]'); console.log('motion:', await p.evaluate(() => [document.documentElement.className, localStorage.getItem('inherit-motion')]));

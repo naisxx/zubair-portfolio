@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Price from '../../components/Price.astro';
 import Faq from '../../components/Faq.astro';
-import CurrencySwitch from '../../components/CurrencySwitch.astro';
 import { freeReadHref, caseHref, voiceCallHref, writingHref, prices, fmt } from '../../settings';
 
 const faqs: { q: string; a: string; upkeep?: boolean }[] = [
@@ -91,7 +90,7 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
       <div data-reveal>
         <table class="price">
-          <thead><tr><th scope="col">codebase size (non-blank, non-comment lines)</th><th scope="col">price for one week · <span data-c="EUR">€ EUR</span><span data-c="AUD">A$ AUD</span></th><th scope="col">reduction target</th></tr></thead>
+          <thead><tr><th scope="col">codebase size (non-blank, non-comment lines)</th><th scope="col">price for one week · € EUR</th><th scope="col">reduction target</th></tr></thead>
           <tbody>
             <tr><td>20,000–50,000</td><td><Price k="cleanup" class="price__amt" /></td><td class="muted">Agreed after the free read</td></tr>
             <tr><td>50,000–100,000</td><td><Price k="cleanupM" class="price__amt" /></td><td class="muted">Agreed after the free read</td></tr>
@@ -99,7 +98,7 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
           </tbody>
         </table>
         <div class="price__note"><b>60% → 60%</b><span>If we hit 60% of the agreed target, you pay 60% of the price. Lines are counted with an open-source counter, before and after.</span></div>
-        <div class="price__cur"><CurrencySwitch /><p class="muted mono" style="font-size: 13px" aria-live="polite"><span data-c="EUR">Prices in EUR, excluding VAT. Switch to AUD in the header.</span><span data-c="AUD">Prices in AUD, converted from EUR at A$1.65 = €1 and rounded. Invoiced in AUD.</span></p></div>
+        <div class="price__cur"><p class="muted mono" style="font-size: 13px">Prices in EUR, excluding VAT.</p></div>
       </div>
     </div>
   </section>

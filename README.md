@@ -1,6 +1,6 @@
 # Inherit website
 
-Astro, pure static output (`dist/` is HTML and assets only; no adapter, no server runtime). Hostable on Cloudflare Pages, Netlify or Vercel. Client JS is about 5 KB raw.
+Astro, pure static output (`dist/` is HTML and assets only; no adapter, no server runtime). Hostable on Cloudflare Pages, Netlify or Vercel. Client JS is under 5 KB raw.
 The one server-side piece, the free-read form endpoint, is a serverless function kept in `functions/` (see `functions/README.md`).
 
 ```
@@ -12,7 +12,7 @@ npm run preview                  # serves dist/ at http://127.0.0.1:4321 (PORT=,
 npx playwright install chromium  # once, for QA
 node qa/shoot.mjs home 1 / http://127.0.0.1:4321   # screenshots into qa/home/ (needs the preview server running)
 python qa/compare.py 1 0 1695 3405 5114   # side-by-side vs reference tiles
-BASE=http://127.0.0.1:4321 node qa/check.mjs   # behaviour checks (no-JS, currency, theme, motion, menu, JS size)
+BASE=http://127.0.0.1:4321 node qa/check.mjs   # behaviour checks (no-JS, theme, motion, menu, JS size)
 ```
 
 ## Deploy
@@ -25,7 +25,7 @@ BASE=http://127.0.0.1:4321 node qa/check.mjs   # behaviour checks (no-JS, curren
    (copy-paste snippets in `functions/README.md`). Until it is wired, the form's `POST /api/free-read` returns 404/405 on the live site.
    The endpoint stores and sends nothing yet (`TODO(INH-1)`).
 
-- Prices and AUD rate: `src/settings.ts` (single source).
+- Prices (EUR only): `src/settings.ts` (single source). There is no currency switch.
 - Design CSS (`tokens.css`, `bundle.css`, `site.css`, `menu.css`) is as delivered; production additions are in `src/styles/fixes.css`.
 - Placeholders: `PLACEHOLDERS.md`.
 

@@ -7,10 +7,6 @@ await p.locator('details.faq__item summary').nth(2).click(); await p.waitForTime
 console.log('noJS: after click, #3 open:', await p.locator('details.faq__item').nth(2).evaluate((e) => e.open), '#1 open (exclusive):', await p.locator('details.faq__item').first().evaluate((e) => e.open));
 console.log('noJS: reveal opacity', await p.evaluate(() => getComputedStyle(document.querySelector('.bullets li')).opacity)); await c.close();
 c = await b.newContext({ viewport: { width: 1440, height: 900 } }); p = await c.newPage(); await p.goto(url);
-await p.click('.price__cur [data-cur="AUD"]'); await p.waitForTimeout(600);
-console.log('AUD table:', await p.locator('.price__amt:visible').allInnerTexts(), '| facts:', await p.locator('.in-facts__v.cur-v:visible').innerText(), '| header:', (await p.locator('.price thead th:visible').nth(1).innerText()).replace(/\n/g, ' '));
-console.log('FAQ upkeep AUD:', await p.locator('.faq__a p:has(.cur-v) .cur-v [data-c]:visible').first().innerText().catch(() => 'n/a'));
-console.log('header AUD pressed:', await p.getAttribute('.in-header [data-cur="AUD"]', 'aria-pressed'), '| footer:', await p.getAttribute('.foot__bar [data-cur="AUD"]', 'aria-pressed'));
 await p.locator('details.faq__item summary').nth(5).click(); await p.waitForTimeout(500);
 console.log('upkeep answer:', (await p.locator('details.faq__item').nth(5).innerText()).replace(/\n/g, ' '));
 console.log('fill transform:', await p.evaluate(() => getComputedStyle(document.querySelector('.shrink__fill')).transform));

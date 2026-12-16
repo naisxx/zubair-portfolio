@@ -4,4 +4,4 @@ interface Props { k: keyof typeof prices; prefix?: string; class?: string; }
 const { k, prefix = '', class: cls = '' } = Astro.props;
 const p = prices[k];
 ---
-<span class:list={['cur-v', cls]}>{prefix}<span data-c="EUR">{fmt.eur(p)}</span><span data-c="AUD">{fmt.aud(p)}</span></span>
+<span class={cls || undefined}>{prefix}{fmt.eur(p)}</span>

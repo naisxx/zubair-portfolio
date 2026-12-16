@@ -43,7 +43,7 @@ export function validate(v: Partial<Values>): Errors {
   // http(s) only: "javascript:alert(1).x" and other schemes are rejected
   else if ((hasScheme && !/^https?:\/\//i.test(site)) || !/^(https?:\/\/)?[^\s.:/]+\.[^\s]{2,}$/i.test(site)) e.website = "That doesn't look like a web address.";
   if (!roles.includes(get('role'))) e.role = 'Choose the closest role.';
-  if (!countries.includes(get('country'))) e.country = 'Choose a country, so we quote in the right currency.';
+  if (!countries.includes(get('country'))) e.country = 'Choose a country.';
   if (!needs.includes(get('need'))) e.need = 'Pick one, or "Not sure".';
   if (get('size') && !sizes.includes(get('size'))) e.size = 'Choose one of the listed sizes.';
   if (get('host') && !hosts.includes(get('host'))) e.host = 'Choose one of the listed hosts.';

@@ -1,5 +1,0 @@
----
-interface Props { small?: boolean }
-const { small = false } = Astro.props;
----
-<div class:list={['seg', small && 'seg--sm']} role="group" aria-label="Currency"><button type="button" data-cur="EUR" aria-pressed="true">EUR</button><button type="button" data-cur="AUD" aria-pressed="false">AUD</button></div>

@@ -1,5 +1,5 @@
 // Free-read form: client-side validation (same rules as the server), counters, sending state, thank-you state,
-// and "Australia" switches the site to AUD. Without JS the form posts natively to /api/free-read (serverless function, see functions/): 303 to the thanks page, or a plain error page.
+//. Without JS the form posts natively to /api/free-read (serverless function, see functions/): 303 to the thanks page, or a plain error page.
 import { validate, helpText, summary, fieldNames, type Values, type Errors } from '../lib/free-read';
 
 const form = document.querySelector<HTMLFormElement>('form[data-free-read]');
@@ -67,17 +67,6 @@ if (form) {
     const t = e.target as HTMLInputElement;
     if (t.name === 'consent' && t.checked) setError('consent', '');
     if (t.name === 'need') setError('need', '');
-  });
-
-  // country: Australia -> AUD (anything else -> EUR), with a note
-  const country = $<HTMLSelectElement>('[name="country"]')!;
-  const note = $('[data-cur-note]')!;
-  country.addEventListener('change', () => {
-    if (!country.value) { note.textContent = ''; return; }
-    document.dispatchEvent(new CustomEvent('inherit:currency', { detail: country.value === 'Australia' ? 'AUD' : 'EUR' }));
-    note.textContent = document.documentElement.getAttribute('data-currency') === 'AUD'
-      ? 'We will quote you in AUD. The site now shows AUD too.'
-      : 'We will quote you in EUR.';
   });
 
   const reset = () => {

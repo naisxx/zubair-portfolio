@@ -41,7 +41,7 @@ const canonical = new URL(path, Astro.site).href;
   <link rel="preload" as="font" type="font/woff2" href={fontMono} crossorigin>
   <link rel="preload" as="font" type="font/woff2" href={fontMono5} crossorigin>
   <script is:inline>
-    // No-flash init: theme, motion, currency. Runs before first paint.
+    // No-flash init: theme, motion. Runs before first paint.
     (function () {
       var d = document.documentElement, ls = {};
       try { ls = window.localStorage; } catch (e) {}
@@ -53,12 +53,6 @@ const canonical = new URL(path, Astro.site).href;
       var m = get('inherit-motion');
       var off = m ? m === 'off' : !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (off) d.classList.add('in-motion-off');
-      var c = get('inherit-currency');
-      if (c !== 'EUR' && c !== 'AUD') {
-        var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-        c = tz.indexOf('Australia/') === 0 ? 'AUD' : 'EUR';
-      }
-      d.setAttribute('data-currency', c);
     })();
   </script>
   <slot name="head" />

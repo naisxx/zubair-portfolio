@@ -22,9 +22,6 @@ html.in-motion-off ::view-transition-group(*), html.in-motion-off ::view-transit
 /* Theme icon / label swap (CSS only, so the server HTML is valid before JS runs) */
 html:not([data-theme="dark"]) .when-dark, html[data-theme="dark"] .when-light { display: none; }
 
-/* Currency: both strings are in the HTML; CSS picks one (works before JS paints) */
-html:not([data-currency="AUD"]) [data-c="AUD"], html[data-currency="AUD"] [data-c="EUR"] { display: none; }
-
 /* Skip link + visually hidden */
 .skip { position: absolute; left: 16px; top: -64px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: var(--radius-pill); text-decoration: none; font: 500 14px/1 var(--font-sans); }
 .skip:focus { top: 12px; color: var(--paper); }
@@ -58,7 +55,7 @@ html.in-motion-off *, html.in-motion-off *::before, html.in-motion-off *::after 
 /* ---------- Offer page additions ---------- */
 .shrink__fill { }
 html:not(.js) .shrink__fill { transform: scaleX(0.62); }
-.price__amt, .in-facts__v.cur-v { font-variant-numeric: tabular-nums; }
+.price__amt, .in-facts__v { font-variant-numeric: tabular-nums; }
 
 /* FAQ as <details name="faq">: works with no JS; height animates where ::details-content is supported */
 :root { interpolate-size: allow-keywords; }
@@ -125,7 +122,7 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 .postlist a:hover b { color: var(--accent); }
 .postlist b { display: block; font: 600 24px/1.25 var(--font-sans); margin-bottom: 6px; }
 .postlist span { font-size: 17px; line-height: 1.55; color: var(--ink-muted); }
-.price__amt, .in-facts__v.cur-v { white-space: nowrap; }
+.price__amt, .in-facts__v { white-space: nowrap; }
 .range.price__amt { font-size: 24px; }
 @media (max-width: 640px) {
   .price--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

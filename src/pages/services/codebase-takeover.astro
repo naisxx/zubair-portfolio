@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import CurrencySwitch from '../../components/CurrencySwitch.astro';
 import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
 
 const faqs = [
@@ -64,14 +63,13 @@ const faqs = [
           <li data-reveal style="--d: 0ms"><i>01</i><b>A risk register</b><span>What is fragile, what is undocumented, and what a buyer or new owner should price in.</span></li>
           <li data-reveal style="--d: 80ms"><i>02</i><b>A key-person gap list</b><span>What only one or two people know, and how to get it written down before they leave.</span></li>
           <li data-reveal style="--d: 160ms"><i>03</i><b>A 90-day plan</b><span>The first releases, the access to secure, the tests to add. In the order we would do them.</span></li>
-          <li data-reveal style="--d: 240ms"><i>04</i><b>A cost view</b><span>What keeping the codebase running is likely to take each month, as a range, with the assumptions written out.</span></li>
         </ul>
         <p class="in-sechead__path" data-reveal style="margin: 40px 0 12px">// the hands-on takeover (optional)</p>
         <ul class="deliv">
-          <li data-reveal style="--d: 0ms"><i>05</i><b>Ownership of releases</b><span>Our team builds, tests and ships on your release schedule, through your normal review process.</span></li>
-          <li data-reveal style="--d: 80ms"><i>06</i><b>Written knowledge</b><span>Release steps, customer-specific settings and integrations, written down so no step lives in one person's head.</span></li>
-          <li data-reveal style="--d: 160ms"><i>07</i><b>Defects and small changes</b><span>Triage and fixes within the agreed scope, reported monthly.</span></li>
-          <li data-reveal style="--d: 240ms"><i>08</i><b>A clean handback</b><span>If you later build your own team, we hand over the codebase, the pipeline and the notes.</span></li>
+          <li data-reveal style="--d: 0ms"><i>04</i><b>Ownership of releases</b><span>Our team builds, tests and ships on your release schedule, through your normal review process.</span></li>
+          <li data-reveal style="--d: 80ms"><i>05</i><b>Written knowledge</b><span>Release steps, customer-specific settings and integrations, written down so no step lives in one person's head.</span></li>
+          <li data-reveal style="--d: 160ms"><i>06</i><b>Defects and small changes</b><span>Triage and fixes within the agreed scope, reported monthly.</span></li>
+          <li data-reveal style="--d: 240ms"><i>07</i><b>A clean handback</b><span>If you later build your own team, we hand over the codebase, the pipeline and the notes.</span></li>
         </ul>
       </div>
     </div>
@@ -94,14 +92,14 @@ const faqs = [
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
       <div data-reveal>
         <table class="price price--stack">
-          <thead><tr><th scope="col">offer</th><th scope="col">price · <span data-c="EUR">€ EUR</span><span data-c="AUD">A$ AUD</span></th><th scope="col">how it is paid</th></tr></thead>
+          <thead><tr><th scope="col">offer</th><th scope="col">price · € EUR</th><th scope="col">how it is paid</th></tr></thead>
           <tbody>
             <tr><td>Takeover plan</td><td><PriceRange lo="takeover" hi="takeoverMax" class="price__amt" /></td><td class="muted">Fixed fee, set in the proposal</td></tr>
             <tr><td>Hands-on takeover</td><td><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" class="price__amt" /></td><td class="muted">Monthly, by agreed scope</td></tr>
           </tbody>
         </table>
         <div class="price__note"><b>Plan first</b><span>The plan is priced on its own and does not commit you to the takeover. Where in the range you land depends on the size and age of the codebase, which the free read tells us.</span></div>
-        <div class="price__cur"><CurrencySwitch /><p class="muted mono" style="font-size: 13px" aria-live="polite"><span data-c="EUR">Prices in EUR, excluding VAT. Switch to AUD in the header.</span><span data-c="AUD">Prices in AUD, converted from EUR at A$1.65 = €1 and rounded. Invoiced in AUD.</span></p></div>
+        <div class="price__cur"><p class="muted mono" style="font-size: 13px">Prices in EUR, excluding VAT.</p></div>
       </div>
     </div>
   </section>

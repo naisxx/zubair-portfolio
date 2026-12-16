@@ -60,7 +60,7 @@ const faqs = [
       <ul class="deliv">
         <li data-reveal style="--d: 0ms"><i>01</i><b>What the codebase does well</b><span>So you know what to protect, not only what to fix.</span></li>
         <li data-reveal style="--d: 80ms"><i>02</i><b>The three biggest risks</b><span>Ranked, with where in the code each one lives.</span></li>
-        <li data-reveal style="--d: 160ms"><i>03</i><b>What a fix would cost and take</b><span>A price range and a timeframe, in EUR or AUD.</span></li>
+        <li data-reveal style="--d: 160ms"><i>03</i><b>What a fix would cost and take</b><span>A price range and a timeframe, in EUR.</span></li>
         <li data-reveal style="--d: 240ms"><i>04</i><b>An honest "we can help" or "we can't"</b><span>If we're not the right team, the read says so.</span></li>
       </ul>
     </div>
@@ -99,7 +99,7 @@ const faqs = [
               <span class="in-field__help" id="h-role">{help('role')}</span></label>
             <label class={cls('country')}><span class="in-field__label">Country</span>
               <select class="in-field__input" name="country" aria-required="true" {...d('country')}><option value="">Choose…</option>{countries.map((c) => <option selected={v.country === c}>{c}</option>)}</select>
-              <span class="in-field__help" id="h-country">{help('country')}</span><span class="cur" data-cur-note aria-live="polite"></span></label>
+              <span class="in-field__help" id="h-country">{help('country')}</span></label>
 
             <p class="form__group"><span>// the codebase</span></p>
             <div class={`${cls('need')} form__full`} role="radiogroup" aria-labelledby="l-need"><span class="in-field__label" id="l-need">What do you need?</span>

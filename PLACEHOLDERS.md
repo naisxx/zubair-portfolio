@@ -164,7 +164,7 @@ Each renders `href="#"` with `data-placeholder="<key>"` (values in `ext` in `src
 
 ## New pages (INH-5)
 
-Offer pages (`codebase-takeover`, `ai-integration`, `upkeep`) contain no placeholders. Prices come from `src/settings.ts` (EUR list, AUD derived at x1.65; there is no separate fixed AUD list in the repo). Home "More about us" links to the in-page `#founder`. `/writing/` has no posts and shows an empty state.
+Offer pages (`codebase-takeover`, `ai-integration`, `upkeep`) contain no placeholders. Prices come from `src/settings.ts` (EUR only; the site has no currency switch). Home "More about us" links to the in-page `#founder`. `/writing/` has no posts and shows an empty state.
 
 ### Legal pages (`/privacy/`, `/terms/`, `/security/`, `/legal/`): all carry a visible "Draft — pending review" note; placeholders use `.ph`
 

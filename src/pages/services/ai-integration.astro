@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import CurrencySwitch from '../../components/CurrencySwitch.astro';
 import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
 
 const faqs = [
@@ -81,7 +80,6 @@ const faqs = [
           <li data-reveal style="--d: 80ms"><i>02</i><b>Permissions</b><span>Each action has a scope. Read is the default; writes need an explicit scope.</span></li>
           <li data-reveal style="--d: 160ms"><i>03</i><b>An audit log</b><span>Every agent call recorded with who called what and when.</span></li>
           <li data-reveal style="--d: 240ms"><i>04</i><b>Acceptance tests</b><span>Agreed before the build, run in your environment, kept after we leave.</span></li>
-          <li data-reveal style="--d: 320ms"><i>05</i><b>Documentation</b><span>What each action does and how to add the next one.</span></li>
         </ul>
       </div>
     </div>
@@ -105,14 +103,14 @@ const faqs = [
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
       <div data-reveal>
         <table class="price price--stack">
-          <thead><tr><th scope="col">offer</th><th scope="col">price · <span data-c="EUR">€ EUR</span><span data-c="AUD">A$ AUD</span></th><th scope="col">how it is paid</th></tr></thead>
+          <thead><tr><th scope="col">offer</th><th scope="col">price · € EUR</th><th scope="col">how it is paid</th></tr></thead>
           <tbody>
             <tr><td>Agent-readiness assessment</td><td><PriceRange lo="ready" hi="readyMax" class="price__amt" /></td><td class="muted">Fixed fee</td></tr>
             <tr><td>Agent integration build</td><td><PriceRange lo="ai" hi="aiMax" class="price__amt" /></td><td class="muted">Fixed price per scoped set of actions, paid when acceptance tests pass</td></tr>
           </tbody>
         </table>
         <div class="price__note"><b>Scope sets price</b><span>The price depends on how many actions the agent layer exposes and how deep each one reaches into your product. The assessment gives you that number before you commit to the build.</span></div>
-        <div class="price__cur"><CurrencySwitch /><p class="muted mono" style="font-size: 13px" aria-live="polite"><span data-c="EUR">Prices in EUR, excluding VAT. Switch to AUD in the header.</span><span data-c="AUD">Prices in AUD, converted from EUR at A$1.65 = €1 and rounded. Invoiced in AUD.</span></p></div>
+        <div class="price__cur"><p class="muted mono" style="font-size: 13px">Prices in EUR, excluding VAT.</p></div>
       </div>
     </div>
   </section>

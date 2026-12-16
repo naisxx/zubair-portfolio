@@ -1,6 +1,5 @@
 ---
 import { studio, freeReadHref, ext, legal, readinessHref, writingHref } from '../settings';
-import CurrencySwitch from './CurrencySwitch.astro';
 interface Props { band?: boolean }
 const { band = true } = Astro.props;
 ---
@@ -33,6 +32,6 @@ const { band = true } = Astro.props;
         <li><a href={ext.email} data-placeholder="email">{studio.email}</a></li><li><a href={ext.linkedin} data-placeholder="linkedin">Founder on LinkedIn</a></li><li><a href={ext.voiceCall} data-placeholder="voice-call">Book a voice call</a></li><li><a href={legal.privacy}>Privacy</a> · <a href={legal.terms}>Terms</a></li><li><a href={legal.notice}>Legal notice</a> · <a href={legal.security}>Security</a></li>
         <li><button class="foot__theme" type="button" data-theme-toggle><span class="when-light">Switch to dark mode</span><span class="when-dark">Switch to light mode</span></button></li></ul></div>
     </div>
-    <div class="foot__bar"><span>© {studio.year} {studio.legalEntity}</span><div class="foot__cur">Prices in <CurrencySwitch small /></div></div>
+    <div class="foot__bar"><span>© {studio.year} {studio.legalEntity}</span></div>
   </footer>
 </div>

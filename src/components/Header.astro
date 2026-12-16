@@ -1,6 +1,5 @@
 ---
 import { nav, freeReadHref } from '../settings';
-import CurrencySwitch from './CurrencySwitch.astro';
 import ThemeIcons from './ThemeIcons.astro';
 interface Props { current?: string }
 const { current = '' } = Astro.props;
@@ -12,7 +11,6 @@ const { current = '' } = Astro.props;
   </nav>
   <div class="in-header__end">
     <div class="prefs">
-      <CurrencySwitch />
       <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><ThemeIcons /></button>
       <button class="in-switch" type="button" role="switch" aria-checked="true" data-motion-toggle><span class="in-switch__track"></span><span class="in-switch__txt" data-motion-label aria-hidden="true">motion: on</span><span class="sr">Motion</span></button>
     </div>

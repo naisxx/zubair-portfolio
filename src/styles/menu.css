@@ -15,7 +15,7 @@
   }
   .site .in-header__menu:hover, .in-menu__close:hover { border-color: var(--ink); background: var(--paper-raised); }
   .site .in-header__menu:focus-visible, .in-menu__close:focus-visible,
-  .in-menu__nav a:focus-visible, .in-menu__theme:focus-visible, .in-menu .seg button:focus-visible,
+  .in-menu__nav a:focus-visible, .in-menu__theme:focus-visible,
   .in-menu .in-switch:focus-visible, .in-menu .in-btn:focus-visible, .in-menu .in-link:focus-visible {
     outline: 2px solid var(--focus); outline-offset: 2px;
   }
@@ -88,7 +88,6 @@ html.in-menu-lock { overscroll-behavior: none; }
   font: 400 16px/1.4 var(--font-sans); text-align: left; cursor: pointer;
 }
 .in-menu__theme svg { flex: none; }
-.in-menu .seg button { min-height: 44px; min-width: 60px; padding: 0 14px; font-size: 13px; }
 .site .in-menu .in-switch { display: inline-flex; min-height: 44px; padding: 0; font-size: 13px; }
 .site .in-menu .in-switch__txt { display: inline; }
 

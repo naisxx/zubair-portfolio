@@ -3,4 +3,4 @@ import { prices, range } from '../settings';
 interface Props { lo: keyof typeof prices; hi: keyof typeof prices; prefix?: string; class?: string; }
 const { lo, hi, prefix = '', class: cls = '' } = Astro.props;
 ---
-<span class:list={['cur-v', 'range', cls]}>{prefix}<span data-c="EUR">{range.eur(prices[lo], prices[hi])}</span><span data-c="AUD">{range.aud(prices[lo], prices[hi])}</span></span>
+<span class={cls || undefined}>{prefix}{range.eur(prices[lo], prices[hi])}</span>
