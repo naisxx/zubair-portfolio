@@ -131,3 +131,9 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
   .price--stack td { padding: 3px 0; border: 0; }
   .price--stack .price__amt.range { white-space: normal; }
 }
+/* INH-7: three-item deliverables list (takeover plan) as one row of three equal cards.
+   Right column of .split is too narrow between 1025 and 1199px, so those widths (and phones) stack to one column. */
+.deliv--3 { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) and (max-width: 1024px), (min-width: 1200px) {
+  .deliv--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+}
