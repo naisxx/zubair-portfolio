@@ -14,7 +14,7 @@ const chips = [
 ---
 <BaseLayout
   title="Codebases we have taken over · Inherit"
-  description="Case studies from legacy and AI-built codebases our founder has taken over inside UK, Australian and US software companies. Company names are withheld; scale, stack and results are real."
+  description="Case studies from codebases our founder has taken over. Company names are withheld; scale, stack and results are real."
   current="/case-studies/"
   path="/case-studies/"
 >
@@ -32,6 +32,7 @@ const chips = [
         {chips.map((c) => <button type="button" class="chip" data-filter={c.id} aria-pressed={c.id === 'all' ? 'true' : 'false'}>{c.label}</button>)}
       </div>
       <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+      <h2 class="sr-only">Case studies</h2>
       <div class="cards3" data-cases>
         {studies.map((c, i) => <CaseCard study={c} delay={i * 120} />)}
       </div>
@@ -56,7 +57,7 @@ const chips = [
     chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
     if (empty) empty.hidden = shown > 0;
     if (root) root.hidden = shown === 0;
-    const label = chips.find((b) => b.dataset.filter === id)?.textContent ?? '';
+    const label = (chips.find((b) => b.dataset.filter === id)?.textContent ?? '').toLowerCase();
     if (status) status.textContent = shown ? `Showing ${shown} ${label} case ${shown === 1 ? 'study' : 'studies'}` : `No ${label} case studies yet`;
   };
   chips.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
