@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 const b = await chromium.launch();
 const dir = 'C:/inherit-hq/projects/website/qa/inh-18/qa/shots4/';
-for (const w of [390, 1440]) for (const theme of ['light', 'dark']) {
+for (const w of [360, 390, 1440]) for (const theme of ['light', 'dark']) {
   const p = await (await b.newContext({ viewport: { width: w, height: 844 } })).newPage();
   await p.addInitScript((t) => localStorage.setItem('inherit-theme', t), theme);
   await p.goto('http://localhost:4518/free-read/', { waitUntil: 'networkidle' });

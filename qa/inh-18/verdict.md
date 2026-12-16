@@ -1,5 +1,11 @@
 # INH-18 QA verdict
 
+**FINAL: PASS at HEAD 9980e1e** (re-test after fix 6). D1-D3 below are fixed and verified; the original FAIL verdict at 3c31489 is kept underneath for the record.
+
+Re-test evidence (fresh build + check-build OK, port 4518 stopped by PID): OSS removed line is now grey, line-through, no red (text 4.8:1 on its tint, both themes; `t3.mjs`, `shots3/oss-*.png`); OSS line numbers opacity 1, 5.46-5.48 light, >=4.5 dark (`t3b.mjs`); every token still >=4.5 (no LOW rows); free-read docstack Read-only stamp at 390 and 360 now inside the viewport (glyphs from x=28-35, box left 8.9 px; `t4b.mjs`, `t4c-360.mjs`, `shots4/free-docstack-360.png`); stamps all contrast ok and no overflow (`t4.mjs`); modes18 8/8 PASS; JS 10,995 B; zero third-party requests; other pages, theme, motion switch, navigation OK; Lighthouse mobile / perf 99 and 98, a11y 100; 0 em dashes added since 3c31489; nothing pushed. Fixes 1, 2 and 5 unchanged and re-run via modes18 (final states). Note: commit 9980e1e also tracks my qa/inh-18/qa evidence files; later script runs rewrote some PNGs there (harmless).
+
+---
+
 **FAIL** at HEAD 3c31489 (0989334, 16cbab8, b38739a, 73a3606, 3c31489 on eaac125). 3 defects, none High, but two are literal misses of the brief and one is a visible clip. Everything else passes.
 
 Method: fresh `npm run build` (incl. `scripts/check-build.mjs`: OK), served by `scripts/preview.mjs` on port 4518 (started and stopped by PID). No site code edited. Scripts and evidence: `qa/inh-18/qa/` (`t1*.mjs` notes, `t2.mjs` cards, `t3*.mjs` syntax, `t4*.mjs` stamps, `t5*.mjs` / `t6.mjs` circles and final states, `t7*.mjs` regression, `modes18.mjs` copy of inh-17-modes with its own output dir), screenshots in `qa/inh-18/qa/shots1..6/`, Lighthouse JSON in `qa/inh-18/lh/`.
