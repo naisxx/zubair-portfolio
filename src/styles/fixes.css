@@ -100,3 +100,6 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 .casegrid .cards3[data-filtered] { grid-auto-flow: row; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .cards3[hidden], [data-case-card][hidden] { display: none; }
+.in-case__tab { white-space: nowrap; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 30px; }
+.in-case__tab::before { display: inline-block; vertical-align: middle; margin-right: 8px; }
+.in-case__go { white-space: nowrap; margin-left: 16px; }
