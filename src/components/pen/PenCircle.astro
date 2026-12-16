@@ -1,11 +1,24 @@
 ---
-// Circles a phrase with a loop that overshoots its start, plus a short second pass at the top right.
-// Each pass is its own SVG with a left-to-right clip-path wipe: stroke-dasharray + non-scaling-stroke leaves the left half
-// of the loop undrawn in Chrome, so the circle must not use dash drawing.
+// Circles a phrase the way a pen does: starts at one point, travels around the oval and ends back past the start (slight
+// overshoot), then a short second pass at the top right.
+// How it is drawn: the VISIBLE stroke is the complete path (non-scaling-stroke, so its width matches the other marks) and is
+// never dashed. Dashing it is what broke the loop in Chrome (pathLength + non-scaling-stroke). Instead each pass sits inside an
+// SVG <mask> holding the same path with a thick, scaled stroke (no vector-effect), and only the mask is dash-animated.
 // padX / padY: how far the loop sits outside the text box, in px.
 import '../../styles/pen.css';
 interface Props { at?: number; padX?: number; padY?: number; reveal?: boolean; class?: string; style?: string }
 const { at = 0, padX = 14, padY = 10, reveal = true, class: cls = '', style } = Astro.props;
 const box = `left: -${padX}px; top: -${padY}px; width: calc(100% + ${padX * 2}px); height: calc(100% + ${padY * 2}px); filter: url(#rough)`;
+globalThis.__penCircle = (globalThis.__penCircle ?? 0) + 1;
+const id = `pc${globalThis.__penCircle}`;
+const D1 = 'M18 8 C55 -4 97 2 99 42 C101 80 70 99 40 96 C10 93 -2 72 2 46 C5 18 30 2 64 6 C74 7 82 10 88 16';
+const D2 = 'M58 3 C88 6 101 28 98 54';
 ---
-<span class:list={['mark', cls]} data-reveal={reveal ? 'pen' : undefined} style={style}><slot /><svg class="pen-svg" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" data-wipe="" style={`${box}; --pk: ${at}ms; --pd: 700ms`}><path class="w1" d="M18 8 C55 -4 97 2 99 42 C101 80 70 99 40 96 C10 93 -2 72 2 46 C5 18 30 2 64 6 C74 7 82 10 88 16"></path></svg><svg class="pen-svg" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" data-wipe="" style={`${box}; --pk: ${at + 500}ms; --pd: 300ms`}><path class="w2" d="M58 3 C88 6 101 28 98 54"></path></svg></span>
+<span class:list={['mark', cls]} data-reveal={reveal ? 'pen' : undefined} style={style}><slot /><svg class="pen-svg pen-svg--circle" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" style={box}>
+  <defs>
+    <mask id={`${id}a`} maskUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" style="mask-type: alpha"><path pathLength="1" d={D1} stroke-width="34" style={`--pk: ${at}ms; --pd: 700ms`}></path></mask>
+    <mask id={`${id}b`} maskUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" style="mask-type: alpha"><path pathLength="1" d={D2} stroke-width="34" style={`--pk: ${at + 500}ms; --pd: 300ms`}></path></mask>
+  </defs>
+  <path class="w1 vis" d={D1} mask={`url(#${id}a)`}></path>
+  <path class="w2 vis" d={D2} mask={`url(#${id}b)`}></path>
+</svg></span>

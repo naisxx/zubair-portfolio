@@ -75,3 +75,7 @@ html:not(.js) .pen-note { clip-path: none !important; animation: none !important
 .pen-note[data-done] { -webkit-mask-image: none !important; mask-image: none !important; }
 .in-motion-off .pen-note[data-w] { -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .pen-note[data-w] { -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; } }
+
+/* Circles: the visible loop is always complete; only its mask is drawn (dashoffset), see PenCircle.astro */
+.pen-svg--circle path.vis { stroke-dasharray: none; stroke-dashoffset: 0; animation: none !important; }
+.pen-svg--circle mask path { vector-effect: none; stroke: #000; fill: none; stroke-linecap: butt; }
