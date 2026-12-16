@@ -276,7 +276,7 @@ select.in-field__input { appearance: none; background-image: linear-gradient(45d
 .fr-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
 .fr-hero h1 { max-width: 14ch; }
 .docstack { position: relative; max-width: 440px; margin-left: auto; }
-.docstack .in-stamp { position: absolute; z-index: 2; background: var(--paper); }
+.docstack .in-stamp { position: absolute; z-index: 2; }
 .fr-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
 .fr-side { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 28px; }
 .fr-side .in-stamp { align-self: start; }

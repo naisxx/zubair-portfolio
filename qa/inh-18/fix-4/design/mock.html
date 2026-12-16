@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INH-18 fix 4 - sticker mock</title>
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url("../../../../src/styles/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"IBM Plex Mono";src:url("../../../../src/styles/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400}
+:root{--font-mono:"IBM Plex Mono",ui-monospace,monospace;--radius-sm:6px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#ddd}
+h2.lab{margin:0;padding:14px 24px;font:500 14px var(--font-mono);background:#222;color:#fff}
+.sec{padding:40px 24px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.light{background:#F4F2EC;color:#141714}
+.dark{background:#0F1311;color:#ECEAE3}
+.band{background:#0B6B59;color:#F4F2EC;padding:48px 24px 56px;overflow:hidden}
+.band p{margin:0 0 6px;max-width:44ch;color:#D3EBE2}
+.band .slot{margin-top:40px}
+.note{font:400 12px var(--font-mono);opacity:.8;flex-basis:100%}
+
+/* ===== SHARED STICKER BASE (this block is the spec) ===== */
+.in-stamp,.loud__stamp{
+  --st-body:#5CD6B2; --st-ink:#06261F; --st-cut:#F4F2EC; --st-w:4px; --st-r:14px;
+  position:relative; box-sizing:border-box;
+  border:var(--st-w) solid var(--st-cut); border-radius:var(--st-r);
+  background:
+    linear-gradient(112deg,rgba(255,255,255,0) 0 30%,rgba(255,255,255,.34) 36% 41%,rgba(255,255,255,0) 47% 100%),
+    linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .15 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--st-body);
+  background-clip:padding-box;
+  color:var(--st-ink); outline:0;
+  box-shadow:0 0 0 1px rgba(6,38,31,.30), inset 0 0 0 1px rgba(6,38,31,.34), inset 0 -3px 0 rgba(6,38,31,.10);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.28)) drop-shadow(0 9px 10px rgba(0,0,0,.30));
+}
+.in-stamp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:9px 14px;font:500 13px/1.1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;transform:rotate(var(--tilt,-4deg))}
+.in-stamp small{font-size:10px;letter-spacing:.04em;text-transform:none;opacity:1}
+.loud__stamp{--st-w:7px;--st-r:22px;display:inline-block;padding:12px 24px;font:500 28px/1 var(--font-mono);letter-spacing:.12em;transform:rotate(-8deg)}
+
+/* ===== OPTION B: stitched badge (modifier on top of the base) ===== */
+.opt-b .in-stamp,.opt-b .loud__stamp{
+  --st-body:#06261F; --st-ink:#5CD6B2;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,0) 0 30%,rgba(255,255,255,.10) 36% 41%,rgba(255,255,255,0) 47% 100%),
+    linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--st-body);
+  background-clip:padding-box;
+  box-shadow:0 0 0 1px rgba(6,38,31,.45), inset 0 0 0 1px rgba(92,214,178,.25);
+}
+.opt-b .in-stamp::before,.opt-b .loud__stamp::before{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(92,214,178,.85);border-radius:calc(var(--st-r) - 6px);pointer-events:none}
+.opt-b .loud__stamp::before{inset:5px;border-width:2px}
+.opt-b .in-stamp{padding:11px 17px}
+.opt-b .loud__stamp{padding:15px 28px}
+</style></head>
+<body>
+<div class="opt-a">
+  <h2 class="lab">OPTION A - die-cut vinyl sticker (recommended): mint body, paper outline, drop shadow, sheen + grain</h2>
+  <div class="band"><p>teal band (fixed teal in light and dark)</p><div class="slot"><span class="loud__stamp">READ-ONLY</span></div></div>
+  <div class="sec light" data-theme="light"><span class="in-stamp" style="--tilt:-4deg">Read-only</span><span class="in-stamp" style="--tilt:3deg">Under NDA</span><span class="in-stamp" style="--tilt:-8deg">Read-only<small>access only</small></span><span class="in-stamp" style="--tilt:-3deg">No prod data<small>ever</small></span><span class="note">light page</span></div>
+  <div class="sec dark" data-theme="dark"><span class="in-stamp" style="--tilt:-4deg">Read-only</span><span class="in-stamp" style="--tilt:3deg">Under NDA</span><span class="in-stamp" style="--tilt:-8deg">Read-only<small>access only</small></span><span class="in-stamp" style="--tilt:3deg">Under NDA<small>ours or yours</small></span><span class="note">dark page / footer</span></div>
+</div>
+<div class="opt-b">
+  <h2 class="lab">OPTION B - stitched badge: dark body, mint text, dashed stitch, paper outline, shadow</h2>
+  <div class="band"><p>teal band (fixed teal in light and dark)</p><div class="slot"><span class="loud__stamp">READ-ONLY</span></div></div>
+  <div class="sec light" data-theme="light"><span class="in-stamp" style="--tilt:-4deg">Read-only</span><span class="in-stamp" style="--tilt:3deg">Under NDA</span><span class="in-stamp" style="--tilt:-8deg">Read-only<small>access only</small></span><span class="in-stamp" style="--tilt:-3deg">No prod data<small>ever</small></span><span class="note">light page</span></div>
+  <div class="sec dark" data-theme="dark"><span class="in-stamp" style="--tilt:-4deg">Read-only</span><span class="in-stamp" style="--tilt:3deg">Under NDA</span><span class="in-stamp" style="--tilt:-8deg">Read-only<small>access only</small></span><span class="in-stamp" style="--tilt:3deg">Under NDA<small>ours or yours</small></span><span class="note">dark page / footer</span></div>
+</div>
+</body></html>

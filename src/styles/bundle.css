@@ -109,8 +109,23 @@ a:hover { color: var(--accent-hover); }
 @keyframes in-type { from { opacity: 0; clip-path: inset(0 100% 0 0); } }
 
 /* ---------- Stamp ---------- */
-.in-stamp { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 16px; border: 2px solid var(--accent); border-radius: var(--radius-sm); color: var(--accent); font: 500 13px/1.1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(var(--tilt, -4deg)); outline: 1px solid var(--accent); outline-offset: 3px; }
-.in-stamp small { font-size: 10px; letter-spacing: 0.04em; opacity: 0.85; text-transform: none; }
+/* ---------- Stamp: die-cut vinyl sticker (shared by .in-stamp and .loud__stamp) ---------- */
+.in-stamp, .loud__stamp {
+  --st-body: #5CD6B2; --st-ink: #06261F; --st-cut: #F4F2EC; --st-w: 4px; --st-r: 14px;
+  position: relative; box-sizing: border-box;
+  border: var(--st-w) solid var(--st-cut); border-radius: var(--st-r);
+  background:
+    linear-gradient(112deg, rgba(255,255,255,0) 0 30%, rgba(255,255,255,.34) 36% 41%, rgba(255,255,255,0) 47% 100%),
+    linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,0) 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .15 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--st-body);
+  background-clip: padding-box;
+  color: var(--st-ink); outline: 0;
+  box-shadow: 0 0 0 1px rgba(6,38,31,.30), inset 0 0 0 1px rgba(6,38,31,.34), inset 0 -3px 0 rgba(6,38,31,.10);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.28)) drop-shadow(0 9px 10px rgba(0,0,0,.30));
+}
+.in-stamp { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 9px 14px; font: 500 13px/1.1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(var(--tilt, -4deg)); }
+.in-stamp small { font-size: 10px; letter-spacing: 0.04em; text-transform: none; opacity: 1; }
 
 /* ---------- Margin note ---------- */
 .in-note { font: italic 400 19px/1.45 var(--font-serif); color: var(--ink); max-width: 30ch; padding-left: 16px; border-left: 1px solid var(--accent); margin: 0; }
