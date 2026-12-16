@@ -40,3 +40,8 @@ html:not(.js) .cl__ln--gone, .cl[data-final] .cl__ln--gone { display: none; }
   .cl__count { font-size: 48px; }
   .cl__h { font-size: clamp(44px, 14vw, 64px); }
 }
+
+/* Final state only (no JS, motion off): no 2300px pin with nothing to scrub */
+html:not(.js) .cl, .cl[data-final] { height: auto; }
+html:not(.js) .cl__stage, .cl[data-final] .cl__stage { position: static; height: auto; padding: 96px 0; }
+html:not(.js) .cl__panel, .cl[data-final] .cl__panel { height: auto; min-height: 0; }

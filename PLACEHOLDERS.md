@@ -205,7 +205,7 @@ The v1 hero commit log (with its two `[N]` placeholders) was replaced by the red
 | Item | Where | Note |
 |---|---|---|
 | Handwritten signature | Hero margin (bottom note) and Founder section | Both render `Zubair` as live text in Caveat 600 (`<PenNote>`). No handwriting SVG exists. Optional later upgrade: a scan or trace of Zubair's real signature as an SVG, swapped in for the text. |
-| Cleanup numbers (step 4) | Cleanup section | 400,212 to 141,880 lines stay labelled "illustrative". Real figures could replace them if a published cleanup case study has them (none of the case studies in `src/content/case-studies/` is a cleanup case today). |
+| Cleanup numbers | Cleanup section (`src/components/CleanupScrub.astro`, `src/scripts/cleanup.ts`) | 400,212 to 141,880 lines stay labelled "illustrative", and the C# file is the design's illustrative code. Checked `src/content/case-studies/`: none of the five studies is a cleanup case (offer tags: AI integration, Takeover x2, Modernisation x2), so there are no real cleanup figures to compare or swap in. Option: once a cleanup case exists, replace FROM/TO in `cleanup.ts` and the static numbers in the component with its figures and drop the "illustrative" label. |
 | Case-card underline | Home Cases, first card | The design underlined "zero downtime" in a made-up takeover title. That phrase is not in any case study, so the underline sits on "without stopping" (from the leisure-membership title). Change via the `underline` prop in `index.astro`. |
 | Fonts | `src/styles/fonts/caveat-latin-{600,700}-normal.woff2`, licence `caveat-OFL-LICENSE.txt` | Self-hosted from the @fontsource/caveat devDependency (SIL OFL 1.1). Only 600 is used so far. |
 
