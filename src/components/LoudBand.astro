@@ -6,6 +6,7 @@ interface Props { href: string }
 const { href } = Astro.props;
 ---
 <section class="loud" data-reveal="band" aria-label="Send us your repo">
+  <span class="loud__sentinel" aria-hidden="true" data-sentinel></span>
   <div class="loud__panel">
     <div class="wrap loud__grid">
       <h2 class="loud__words"><span>Read</span> <span>before</span> <span>we</span> <span>touch.</span></h2>

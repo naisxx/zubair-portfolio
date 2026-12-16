@@ -76,14 +76,15 @@ const stamps = $$('.in-stamp');
 if (!('IntersectionObserver' in window)) { els.forEach((e) => e.setAttribute('data-in', '')); stamps.forEach((e) => e.setAttribute('data-in', '')); }
 else {
   const reveal = (en: IntersectionObserverEntry[], o: IntersectionObserver) => en.forEach((x) => {
-    if (x.isIntersecting) { x.target.setAttribute('data-in', ''); o.unobserve(x.target); }
+    if (x.isIntersecting) { (x.target.hasAttribute('data-sentinel') ? x.target.parentElement! : x.target).setAttribute('data-in', ''); o.unobserve(x.target); }
   });
   // Timed sequences (pen marks and notes, the teal band) start only when their trigger is well inside the screen: with the generic
   // zone (bottom 8%) they played out while barely visible and were finished before the reader got there (INH-19).
   const timed = (e: HTMLElement) => e.dataset.reveal === 'pen' || e.dataset.reveal === 'band';
   const io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
   const ioTimed = new IntersectionObserver(reveal, { rootMargin: '0px 0px -35% 0px', threshold: 0 });
-  rest.forEach((e) => (timed(e) ? ioTimed : io).observe(e));
+  // the band is 950 px tall and its panel is clipped until it plays, so a sentinel near its top is observed instead
+  rest.forEach((e) => { if (e.dataset.reveal === 'band') ioTimed.observe(e.querySelector('[data-sentinel]') || e); else (timed(e) ? ioTimed : io).observe(e); });
   // Stickers (every .in-stamp, any page) peel on when scrolled into view; siblings stagger a little
   const ioStamp = new IntersectionObserver(reveal, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
   stamps.forEach((e) => { e.style.setProperty('--sd', Array.from(e.parentElement!.children).filter((c) => c.classList.contains('in-stamp')).indexOf(e) * 140 + 'ms'); ioStamp.observe(e); });

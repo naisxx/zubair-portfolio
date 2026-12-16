@@ -115,19 +115,13 @@ a:hover { color: var(--accent-hover); }
   --st-shadow: var(--ink, #06261F); /* adapts: dark ink on light pages, light ink on the dark theme */
   position: relative; box-sizing: border-box; margin: 3px 7px 7px 3px;
   border: var(--st-b) solid var(--st-line); border-radius: var(--st-r);
-  background: var(--st-body); color: var(--st-ink); outline: 0;
+  background: linear-gradient(var(--st-hl), var(--st-hl)) var(--st-hx, 8px) var(--st-hy, 3px) / var(--st-hw, 12px) var(--st-hh, 3px) no-repeat, linear-gradient(var(--st-hl), var(--st-hl)) calc(var(--st-hx, 8px) + var(--st-hw, 12px) + 5px) var(--st-hy, 3px) / var(--st-hh, 3px) var(--st-hh, 3px) no-repeat, var(--st-body); color: var(--st-ink); outline: 0; /* flat white shine as two solid fills, no gradient */
   box-shadow:
     0 0 0 var(--st-w) var(--st-cut),
     0 0 0 calc(var(--st-w) + var(--st-o)) var(--st-line),
     var(--st-d) var(--st-d) 0 calc(var(--st-w) + var(--st-o)) var(--st-shadow);
   transform: rotate(var(--tilt));
 }
-/* flat shine: one short stroke and one dot, solid white, no gradient */
-.in-stamp::before, .loud__stamp::before, .in-stamp::after, .loud__stamp::after {
-  content: ""; position: absolute; top: var(--st-hy, 3px); background: var(--st-hl); border-radius: 3px; pointer-events: none;
-}
-.in-stamp::before, .loud__stamp::before { left: var(--st-hx, 8px); width: var(--st-hw, 12px); height: var(--st-hh, 3px); }
-.in-stamp::after, .loud__stamp::after { left: calc(var(--st-hx, 8px) + var(--st-hw, 12px) + 5px); width: var(--st-hh, 3px); height: var(--st-hh, 3px); border-radius: 50%; }
 .loud__stamp { --st-b: 4px; --st-w: 8px; --st-o: 3px; --st-d: 6px; --st-r: 20px; --tilt: -8deg; --st-shadow: #06261F; --st-hy: 6px; --st-hx: 14px; --st-hw: 24px; --st-hh: 5px; margin: 40px 17px 17px 11px; }
 .in-stamp { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 9px 14px; font: 500 13px/1.1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .in-stamp small { font-size: 10px; letter-spacing: 0.04em; text-transform: none; opacity: 1; }
