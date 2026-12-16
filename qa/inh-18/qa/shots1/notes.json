@@ -1,0 +1,450 @@
+{
+ "390": [
+  {
+   "i": 0,
+   "text": "take over",
+   "full": "take over",
+   "lines": 1,
+   "w": true,
+   "ah": "true",
+   "mi": 1,
+   "pk": "1100ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 1,
+   "text": "Nobody rewrites a 15-year-old system and keeps the",
+   "full": "Nobody rewrites a 15-year-old system and keeps their weekends.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "1500ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 2,
+   "text": "the whole business, in two words",
+   "full": "the whole business, in two words",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "2700ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 3,
+   "text": "In writing, before we start. Miss the target, pay ",
+   "full": "In writing, before we start. Miss the target, pay less.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "3900ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 4,
+   "text": "We read before we touch. Always.",
+   "full": "We read before we touch. Always.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "5000ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 5,
+   "text": "Zubair",
+   "full": "Zubair",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "5700ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 6,
+   "text": "most of our calls right now",
+   "full": "most of our calls right now",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "700ms",
+   "cs": "none"
+  },
+  {
+   "i": 7,
+   "text": "Not sure? Most teams start with the cleanup",
+   "full": "Not sure? Most teams start with the cleanup",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "400ms",
+   "cs": "none"
+  },
+  {
+   "i": 8,
+   "text": "You can stop after this one. Really.",
+   "full": "You can stop after this one. Really.",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "1500ms",
+   "cs": "none"
+  },
+  {
+   "i": 9,
+   "text": "Zubair",
+   "full": "Zubair",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "300ms",
+   "cs": "none"
+  }
+ ],
+ "768": [
+  {
+   "i": 0,
+   "text": "take over",
+   "full": "take over",
+   "lines": 1,
+   "w": true,
+   "ah": "true",
+   "mi": 1,
+   "pk": "1100ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 1,
+   "text": "Nobody rewrites a 15-year-old system and keeps the",
+   "full": "Nobody rewrites a 15-year-old system and keeps their weekends.",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "1500ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 2,
+   "text": "the whole business, in two words",
+   "full": "the whole business, in two words",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "2700ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 3,
+   "text": "In writing, before we start. Miss the target, pay ",
+   "full": "In writing, before we start. Miss the target, pay less.",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "3900ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 4,
+   "text": "We read before we touch. Always.",
+   "full": "We read before we touch. Always.",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "5000ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 5,
+   "text": "Zubair",
+   "full": "Zubair",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "5700ms",
+   "cs": "pen-line"
+  },
+  {
+   "i": 6,
+   "text": "most of our calls right now",
+   "full": "most of our calls right now",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "700ms",
+   "cs": "none"
+  },
+  {
+   "i": 7,
+   "text": "Not sure? Most teams start with the cleanup",
+   "full": "Not sure? Most teams start with the cleanup",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "400ms",
+   "cs": "none"
+  },
+  {
+   "i": 8,
+   "text": "You can stop after this one. Really.",
+   "full": "You can stop after this one. Really.",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 3,
+   "pk": "1500ms",
+   "cs": "none"
+  },
+  {
+   "i": 9,
+   "text": "Zubair",
+   "full": "Zubair",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "300ms",
+   "cs": "none"
+  }
+ ],
+ "1024": [
+  {
+   "i": 0,
+   "text": "take over",
+   "full": "take over",
+   "lines": 1,
+   "w": true,
+   "ah": "true",
+   "mi": 1,
+   "pk": "1100ms",
+   "cs": "none"
+  },
+  {
+   "i": 1,
+   "text": "Nobody rewrites a 15-year-old system and keeps the",
+   "full": "Nobody rewrites a 15-year-old system and keeps their weekends.",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 3,
+   "pk": "1500ms",
+   "cs": "none"
+  },
+  {
+   "i": 2,
+   "text": "the whole business, in two words",
+   "full": "the whole business, in two words",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "2700ms",
+   "cs": "none"
+  },
+  {
+   "i": 3,
+   "text": "In writing, before we start. Miss the target, pay ",
+   "full": "In writing, before we start. Miss the target, pay less.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "3900ms",
+   "cs": "none"
+  },
+  {
+   "i": 4,
+   "text": "We read before we touch. Always.",
+   "full": "We read before we touch. Always.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "5000ms",
+   "cs": "none"
+  },
+  {
+   "i": 5,
+   "text": "Zubair",
+   "full": "Zubair",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "5700ms",
+   "cs": "none"
+  },
+  {
+   "i": 6,
+   "text": "most of our calls right now",
+   "full": "most of our calls right now",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "700ms",
+   "cs": "none"
+  },
+  {
+   "i": 7,
+   "text": "Not sure? Most teams start with the cleanup",
+   "full": "Not sure? Most teams start with the cleanup",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "400ms",
+   "cs": "none"
+  },
+  {
+   "i": 8,
+   "text": "You can stop after this one. Really.",
+   "full": "You can stop after this one. Really.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "1500ms",
+   "cs": "none"
+  },
+  {
+   "i": 9,
+   "text": "Zubair",
+   "full": "Zubair",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "300ms",
+   "cs": "none"
+  }
+ ],
+ "1440": [
+  {
+   "i": 0,
+   "text": "take over",
+   "full": "take over",
+   "lines": 1,
+   "w": true,
+   "ah": "true",
+   "mi": 1,
+   "pk": "1100ms",
+   "cs": "none"
+  },
+  {
+   "i": 1,
+   "text": "Nobody rewrites a 15-year-old system and keeps the",
+   "full": "Nobody rewrites a 15-year-old system and keeps their weekends.",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 3,
+   "pk": "1500ms",
+   "cs": "none"
+  },
+  {
+   "i": 2,
+   "text": "the whole business, in two words",
+   "full": "the whole business, in two words",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "2700ms",
+   "cs": "none"
+  },
+  {
+   "i": 3,
+   "text": "In writing, before we start. Miss the target, pay ",
+   "full": "In writing, before we start. Miss the target, pay less.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "3900ms",
+   "cs": "none"
+  },
+  {
+   "i": 4,
+   "text": "We read before we touch. Always.",
+   "full": "We read before we touch. Always.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "5000ms",
+   "cs": "none"
+  },
+  {
+   "i": 5,
+   "text": "Zubair",
+   "full": "Zubair",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "5700ms",
+   "cs": "none"
+  },
+  {
+   "i": 6,
+   "text": "most of our calls right now",
+   "full": "most of our calls right now",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "700ms",
+   "cs": "none"
+  },
+  {
+   "i": 7,
+   "text": "Not sure? Most teams start with the cleanup",
+   "full": "Not sure? Most teams start with the cleanup",
+   "lines": 3,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "400ms",
+   "cs": "none"
+  },
+  {
+   "i": 8,
+   "text": "You can stop after this one. Really.",
+   "full": "You can stop after this one. Really.",
+   "lines": 2,
+   "w": true,
+   "ah": null,
+   "mi": 2,
+   "pk": "1500ms",
+   "cs": "none"
+  },
+  {
+   "i": 9,
+   "text": "Zubair",
+   "full": "Zubair",
+   "lines": 1,
+   "w": true,
+   "ah": null,
+   "mi": 1,
+   "pk": "300ms",
+   "cs": "none"
+  }
+ ]
+}

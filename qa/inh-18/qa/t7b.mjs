@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+await p.goto('http://localhost:4518/case-studies/', { waitUntil: 'networkidle' });
+await p.evaluate(() => { window.__marker = 1; });
+await p.click('a[href="/"]'); await p.waitForTimeout(1500);
+const same = await p.evaluate(() => window.__marker === 1);
+console.log('client-side swap (no full reload):', same);
+const st = await p.evaluate(() => [...document.querySelectorAll('.pen-note')].map((e) => [e.hasAttribute('data-w'), e.hasAttribute('data-done'), getComputedStyle(e).maskImage.slice(0, 30), getComputedStyle(e).opacity]));
+console.log('after nav to home notes (w,done,mask,opacity):', JSON.stringify(st));
+await p.waitForTimeout(6000);
+const st2 = await p.evaluate(() => [...document.querySelectorAll('.pen-note')].map((e) => [e.hasAttribute('data-w'), e.hasAttribute('data-done'), getComputedStyle(e).maskImage === 'none']));
+console.log('6s later:', JSON.stringify(st2.slice(0, 4)), 'errs', errs.length);
+await p.screenshot({ path: 'C:/inherit-hq/projects/website/qa/inh-18/qa/shots1/after-vt-nav-home.png' });
+await b.close();

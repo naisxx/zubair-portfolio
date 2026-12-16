@@ -1,0 +1,62 @@
+light time ms | opacity | angle deg | m23 (rotateX) | m22 | xscale | filter
+  0 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  196 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  516 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  798 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1090 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1344 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1545 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1745 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1951 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  2151 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  2345 | 1 | -8.5 | 0.071 | 1 | 1.013 | drop-shadow(rgba(0, 0, 0, 0.275) 0px 1.18231px 1.18231px) dr
+  2549 | 1 | -8 | 0.002 | 0.976 | 0.986 | drop-shadow(rgba(0, 0, 0, 0.3) 0px 1.00558px 1.00558px) drop
+  2748 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  2951 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3153 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3347 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3548 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3749 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3953 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  4145 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  max x-scale 1.14 (slam would be 2.4)
+  first visible @2229ms angle -10.6, final angle -8 opacity 1
+dark time ms | opacity | angle deg | m23 (rotateX) | m22 | xscale | filter
+  0 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  194 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  462 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  758 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1059 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1345 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1551 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1747 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  1951 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  2147 | 0 | -11 | 0.427 | 1.038 | 1.14 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  2351 | 1 | -8.5 | 0.071 | 1 | 1.013 | drop-shadow(rgba(0, 0, 0, 0.275) 0px 1.18221px 1.18221px) dr
+  2545 | 1 | -8 | 0.002 | 0.976 | 0.986 | drop-shadow(rgba(0, 0, 0, 0.3) 0px 1.00557px 1.00557px) drop
+  2749 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  2946 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3150 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3344 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3546 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3746 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  3944 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  4148 | 1 | -8 | 0 | 0.99 | 1 | drop-shadow(rgba(0, 0, 0, 0.28) 0px 1px 1px) drop-shadow(rgb
+  max x-scale 1.14 (slam would be 2.4)
+  first visible @2227ms angle -10.6, final angle -8 opacity 1
+PASS js-off 1440 light {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":831,"r":1082,"ox":false}
+PASS js-off 1440 dark {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":831,"r":1082,"ox":false}
+PASS js-off 390 light {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":17,"r":267,"ox":false}
+PASS js-off 390 dark {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":17,"r":267,"ox":false}
+PASS motion-off 1440 light {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":831,"r":1082,"ox":false}
+PASS motion-off 1440 dark {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":831,"r":1082,"ox":false}
+PASS motion-off 390 light {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":17,"r":267,"ox":false}
+PASS motion-off 390 dark {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":17,"r":267,"ox":false}
+PASS reduced 1440 light {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":831,"r":1082,"ox":false}
+PASS reduced 1440 dark {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":831,"r":1082,"ox":false}
+PASS reduced 390 light {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":17,"r":267,"ox":false}
+PASS reduced 390 dark {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"none","l":17,"r":267,"ox":false}
+PASS motion-on 1440 light {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"loud-stick","l":831,"r":1082,"ox":false}
+PASS motion-on 1440 dark {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"loud-stick","l":831,"r":1082,"ox":false}
+PASS motion-on 390 light {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"loud-stick","l":17,"r":267,"ox":false}
+PASS motion-on 390 dark {"op":"1","ang":-8,"m23":0,"scale":1,"anim":"loud-stick","l":17,"r":267,"ox":false}

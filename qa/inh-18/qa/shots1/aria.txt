@@ -1,0 +1,230 @@
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - link "Inherit":
+    - /url: /
+  - navigation "Main":
+    - link "Services":
+      - /url: /services/codebase-cleanup/
+    - link "Case studies":
+      - /url: /case-studies/
+    - link "Open source":
+      - /url: /#open-source
+    - link "Writing":
+      - /url: /writing/
+    - link "About":
+      - /url: /#about
+  - button "Switch to dark mode"
+  - switch "Motion" [checked]
+  - link "Free codebase read":
+    - /url: /free-read/
+- main:
+  - paragraph: ~/index.md · draft 3 · reviewed by the founder
+  - heading "We take over the codebases other teams left behind." [level=1]
+  - paragraph: A senior architect and three full-time engineers who make legacy and AI-built software clean, agent-ready, or correctly valued. Fixed prices. Paid on results.
+  - list "How we work":
+    - listitem: read-only access
+    - listitem: under NDA
+    - listitem: no production data
+  - link "Request a free codebase read":
+    - /url: /free-read/
+  - link "See the case studies →":
+    - /url: "#cases"
+  - complementary "Notes from the founder":
+    - paragraph: // review notes
+    - text: Nobody rewrites a 15-year-old system and keeps their weekends. the whole business, in two words In writing, before we start. Miss the target, pay less. We read before we touch. Always. Zubair
+  - group "Stacks we work with": // C# · SQL Server // Java · Oracle // .NET Framework · WebForms // PHP · MySQL // TypeScript · Postgres · AI-built // Python · Django // VB.NET · SQL Server
+  - paragraph: ~/symptoms · 3 files
+  - heading "Symptoms" [level=2]
+  - paragraph: Three situations we're built for. If one of them is yours, the free read is the fastest way to find out what it costs.
+  - text: 01 / legacy
+  - heading "Your product is 15 years old and your customers want AI agents to use it." [level=3]
+  - paragraph: A rewrite would take years and break what works. We add an agent layer beside the code you already trust.
+  - link "AI integration for legacy software →":
+    - /url: /services/ai-integration/
+  - text: 02 / ai-built most of our calls right now
+  - heading "Your AI-built codebase grew faster than anyone can read it." [level=3]
+  - paragraph: Features shipped, but every change now breaks something. We shrink it, pin its behaviour with checks, and hand it back readable.
+  - link "Codebase cleanup →":
+    - /url: /services/codebase-cleanup/
+  - text: 03 / handover
+  - heading "You are buying, inheriting or losing a codebase and don't know what it costs." [level=3]
+  - paragraph: A team is leaving or a deal is closing. We read the code, name the risks and key-person gaps, and price what comes next.
+  - link "Codebase takeover →":
+    - /url: /services/codebase-takeover/
+  - paragraph: ~/services · 5 offers
+  - heading "Services" [level=2]
+  - paragraph: Fixed scope, fixed price, and payment tied to the result we commit to.
+  - text: Not sure? Most teams start with the cleanup
+  - link "01 AI integration for legacy software Let AI agents use your product without rewriting it. from €8,000 →":
+    - /url: /services/ai-integration/
+  - link "02 Codebase cleanup Make your AI-built codebase smaller and readable again, in one week. from €3,500 →":
+    - /url: /services/codebase-cleanup/
+  - link "03 Codebase takeover Take over a codebase before you buy it, inherit it, or lose its team. from €3,000 →":
+    - /url: /services/codebase-takeover/
+  - link "04 Agent-readiness assessment Know which workflows agents should run, and what it takes. from €2,500 →":
+    - /url: /services/ai-integration/#agent-readiness
+  - link "05 Upkeep plan Keep the codebase clean as AI keeps writing code. from €500/mo →":
+    - /url: /services/upkeep/
+  - region "How a cleanup works":
+    - paragraph: ~/cleanup · one file, five days
+    - heading "Watch one file get smaller." [level=2]
+    - paragraph: Keep scrolling. Dead code goes, duplicates merge, and every change is pinned by a check that still passes.
+    - text: lines in the codebase · illustrative 400,212 cleanup · day 1 of 5
+    - link "How a cleanup works, day by day →":
+      - /url: /services/codebase-cleanup/
+    - text: src/Booking/BookingManager.cs 0 lines removed · checks green
+    - region "Illustrative C# file after the cleanup": "1 using System; using System.Data.SqlClient; 2 // TODO: remove after the 2014 migration 3 public class BookingManager : BaseManager2 { 4 private static BookingManager _instance; // singleton?? 5 public Booking Get(int id) { 6 var conn = new SqlConnection(Config.Conn); 7 // var conn2 = new SqlConnection(Config.ConnOld); 8 return BookingRepo.Get(conn, id); 9 } 10 public Booking GetBooking(int id) { return Get(id); } 11 public Booking GetBookingById(int id) { return Get(id); } 12 public Booking GetBookingV2(int id) { 13 var b = Get(id); if (b == null) return null; return b; 14 } 15 public void Save(Booking b) { 16 Validate(b); Validate(b); // just in case Validate(b); 17 BookingRepo.Save(b); 18 } 19 [Obsolete] public void SaveOld(Booking b) { SaveV1(b); } 20 private bool Validate(Booking b) => b?.Guests > 0; 21 // public void Export() { 22 // ExcelExporter.Run(this); 23 // } 24 public decimal Price(Booking b) => Pricing.For(b); 25 public decimal PriceLegacy(Booking b) => Pricing.Old(b); 26 }"
+  - paragraph: ~/process · 4 steps
+  - heading "Process" [level=2]
+  - list:
+    - listitem:
+      - text: 01 week 0 · free
+      - heading "Free codebase read" [level=3]
+      - paragraph: Read-only access. A 2-page written read.
+      - text: You can stop after this one. Really.
+    - listitem:
+      - text: 02 within days
+      - heading "Fixed proposal" [level=3]
+      - paragraph: A scope, a price and a result we commit to.
+    - listitem:
+      - text: 03 1–8 weeks
+      - heading "Delivery" [level=3]
+      - paragraph: One senior architect accountable; three engineers doing the work.
+    - listitem:
+      - text: 04 on acceptance
+      - heading "Pay on results" [level=3]
+      - paragraph: Acceptance tests pass or reduction targets are met, or you pay less.
+  - paragraph: ~/case-studies · 3 files
+  - heading "Cases" [level=2]
+  - link "All case studies":
+    - /url: /case-studies/
+  - link "leisure-membership-modernisation.md Health and leisure software · 350k lines · 12 yrs Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one 300 leisure operators on the platform Read →":
+    - /url: /case-studies/leisure-membership-modernisation/
+    - text: leisure-membership-modernisation.md
+    - paragraph: Health and leisure software · 350k lines · 12 yrs
+    - heading "Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one" [level=3]
+    - text: 300 leisure operators on the platform Read →
+  - link "attractions-venue-takeover.md Venue management software · 250k lines · 10 yrs Took over an attractions-software codebase from another team, and kept venues selling tickets 45 days to first release from the new team Read →":
+    - /url: /case-studies/attractions-venue-takeover/
+    - text: attractions-venue-takeover.md
+    - paragraph: Venue management software · 250k lines · 10 yrs
+    - heading "Took over an attractions-software codebase from another team, and kept venues selling tickets" [level=3]
+    - text: 45 days to first release from the new team Read →
+  - link "public-sector-erp-longevity.md Public sector · 600k lines · 12 yrs Kept government ERP systems running and changing for over a decade 12 years of continuous support Read →":
+    - /url: /case-studies/public-sector-erp-longevity/
+    - text: public-sector-erp-longevity.md
+    - paragraph: Public sector · 600k lines · 12 yrs
+    - heading "Kept government ERP systems running and changing for over a decade" [level=3]
+    - text: 12 years of continuous support Read →
+  - paragraph: ~/open-source · built in public
+  - heading "Proof" [level=2]
+  - paragraph: github.com/[org]/[project] · [licence]
+  - heading "[Project name]" [level=3]
+  - paragraph: An agent layer for [open-source legacy .NET application]. Lets AI assistants look up orders, update stock and draft reports through permissioned tools, with every call logged.
+  - text: "[N] tools exposed [N] tests [N] stars"
+  - link "View on GitHub":
+    - /url: "#"
+  - link "Read the write-up →":
+    - /url: "#"
+  - 'img "Code diff: orders.lookup now writes an audit log entry instead of reading the database directly"': src/Agent/Tools/OrderTools.cs C#
+  - paragraph: ~/about · founder-led
+  - heading "Founder" [level=2]
+  - paragraph: I'm Zubair Noor, the founder of Inherit. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.
+  - paragraph: "I have worked in software for more than 16 years: nearly nine inside a group of established vertical-software businesses, where I led distributed teams of up to 30, and twelve years designing public-sector systems. I also build AI automations, workflows and agents that are in production use."
+  - paragraph: Inherit is founder-led. I lead every engagement myself, with a senior architect and three full-time engineers behind me. We are a small studio, not an agency.
+  - paragraph: Read before we touch. It's the one rule we've never broken. — founder
+  - link "Zubair on LinkedIn →":
+    - /url: "#"
+  - text: Zubair
+  - term: Based in
+  - definition: Karachi (PKT, UTC+5)
+  - term: Clients in
+  - definition: Europe
+  - term: In software
+  - definition: 16+ years
+  - term: Led
+  - definition: Distributed teams of up to 30
+  - term: Public sector
+  - definition: 12 years designing systems
+  - term: Team
+  - definition: Senior architect and three full-time engineers
+  - region "Send us your repo":
+    - heading "Read before we touch." [level=2]
+    - paragraph: Send us your repo. You get a 2-page written read in 5 working days. Read-only access to a named account, under NDA, deleted within 30 days. No call needed unless you want one.
+    - link "Request a free codebase read":
+      - /url: /free-read/
+    - text: READ-ONLY
+    - list:
+      - listitem: read-only access
+      - listitem: under NDA
+      - listitem: no production data, ever
+      - listitem: paid on results
+- contentinfo:
+  - link "Inherit":
+    - /url: /
+  - paragraph: We take over the codebases other teams left behind. Founder-led. A senior architect and three full-time engineers.
+  - paragraph: Working with teams in Europe
+  - paragraph: // services
+  - list:
+    - listitem:
+      - link "AI integration for legacy software":
+        - /url: /services/ai-integration/
+    - listitem:
+      - link "Codebase cleanup":
+        - /url: /services/codebase-cleanup/
+    - listitem:
+      - link "Codebase takeover":
+        - /url: /services/codebase-takeover/
+    - listitem:
+      - link "Agent-readiness assessment":
+        - /url: /services/ai-integration/#agent-readiness
+    - listitem:
+      - link "Upkeep plan":
+        - /url: /services/upkeep/
+  - paragraph: // proof
+  - list:
+    - listitem:
+      - link "Case studies":
+        - /url: /case-studies/
+    - listitem:
+      - link "Open source":
+        - /url: /#open-source
+    - listitem:
+      - link "Writing":
+        - /url: /writing/
+    - listitem:
+      - link "About":
+        - /url: /#about
+    - listitem:
+      - link "GitHub organisation":
+        - /url: "#"
+    - listitem:
+      - link "Clutch profile":
+        - /url: "#"
+  - paragraph: // contact
+  - list:
+    - listitem:
+      - link "hello@[domain]":
+        - /url: "#"
+    - listitem:
+      - link "Founder on LinkedIn":
+        - /url: "#"
+    - listitem:
+      - link "Book a voice call":
+        - /url: "#"
+    - listitem:
+      - link "Privacy":
+        - /url: /privacy/
+      - text: ·
+      - link "Terms":
+        - /url: /terms/
+    - listitem:
+      - link "Legal notice":
+        - /url: /legal/
+      - text: ·
+      - link "Security":
+        - /url: /security/
+    - listitem:
+      - button "Switch to dark mode"
+  - text: © 2027 [Legal entity name]

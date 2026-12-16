@@ -1,0 +1,94 @@
+light p=0 pen=#bf3418
+light p=0.3 pen=#bf3418
+light p=0.5 pen=#bf3418
+light p=0.7 pen=#bf3418
+light p=1 pen=#bf3418
+--- light (min contrast per token/row type; flags <4.5)
+ok   cleanup cl__n [cl__ln] "1" fg=87,92,86,1 bg=251,250,246,1 CR=6.55 hue=110 deco=none normal
+ok   cleanup cl__n [cl__ln cl__ln--gone] "2" fg=87,92,86,1 bg=251,250,246,1 CR=6.55 hue=110 deco=none normal
+ok   cleanup cl__n [cl__ln cl__ln--gone is-struck] "7" fg=87,92,86,1 bg=233,230,220,1 CR=5.48 hue=110 deco=none normal
+ok   cleanup cl__n [cl__ln cl__ln--add] "8" fg=87,92,86,1 bg=211,235,226,1 CR=5.46 hue=110 deco=none normal
+ok   cleanup cl__t [cl__ln] "using System; usin" fg=20,23,20,1 bg=251,250,246,1 CR=17.3 hue=120 deco=none normal
+ok   cleanup cl__t [cl__ln cl__ln--gone] "  private static B" fg=20,23,20,1 bg=251,250,246,1 CR=17.3 hue=120 deco=none normal
+ok   cleanup cl__t [cl__ln cl__ln--gone is-struck] "  public Booking G" fg=87,92,86,1 bg=233,230,220,1 CR=5.48 hue=110 deco=line-through normal
+ok   cleanup cl__t [cl__ln cl__ln--add] "    Validate(b);" fg=20,23,20,1 bg=211,235,226,1 CR=14.41 hue=120 deco=none normal
+ok   cleanup tk-c [cl__ln cl__ln--gone] "// TODO: remove af" fg=91,103,94,1 bg=251,250,246,1 CR=5.67 hue=135 deco=none italic
+ok   cleanup tk-c [cl__ln cl__ln--gone is-struck] "// just in case" fg=87,92,86,1 bg=233,230,220,1 CR=5.48 hue=110 deco=none normal
+ok   cleanup tk-f [cl__ln] "Get" fg=107,90,0,1 bg=251,250,246,1 CR=6.51 hue=50 deco=none normal
+ok   cleanup tk-f [cl__ln cl__ln--gone] "GetBooking" fg=107,90,0,1 bg=251,250,246,1 CR=6.51 hue=50 deco=none normal
+ok   cleanup tk-f [cl__ln cl__ln--gone is-struck] "GetBooking" fg=87,92,86,1 bg=233,230,220,1 CR=5.48 hue=110 deco=none normal
+ok   cleanup tk-f [cl__ln cl__ln--add] "Validate" fg=107,90,0,1 bg=211,235,226,1 CR=5.43 hue=50 deco=none normal
+ok   cleanup tk-k [cl__ln] "using" fg=10,61,196,1 bg=251,250,246,1 CR=8.12 hue=224 deco=none normal
+ok   cleanup tk-k [cl__ln cl__ln--gone] "private" fg=10,61,196,1 bg=251,250,246,1 CR=8.12 hue=224 deco=none normal
+ok   cleanup tk-k [cl__ln cl__ln--gone is-struck] "public" fg=87,92,86,1 bg=233,230,220,1 CR=5.48 hue=110 deco=none normal
+ok   cleanup tk-n [cl__ln] "0" fg=122,63,168,1 bg=251,250,246,1 CR=6.48 hue=274 deco=none normal
+ok   cleanup tk-p [cl__ln] ";" fg=79,86,81,1 bg=251,250,246,1 CR=7.23 hue=137 deco=none normal
+ok   cleanup tk-p [cl__ln cl__ln--gone] ";" fg=79,86,81,1 bg=251,250,246,1 CR=7.23 hue=137 deco=none normal
+ok   cleanup tk-p [cl__ln cl__ln--gone is-struck] "(" fg=87,92,86,1 bg=233,230,220,1 CR=5.48 hue=110 deco=none normal
+ok   cleanup tk-p [cl__ln cl__ln--add] "(" fg=79,86,81,1 bg=211,235,226,1 CR=6.02 hue=137 deco=none normal
+ok   cleanup tk-t [cl__ln] "System" fg=15,106,127,1 bg=251,250,246,1 CR=5.93 hue=191 deco=none normal
+ok   cleanup tk-t [cl__ln cl__ln--gone] "BookingManager" fg=15,106,127,1 bg=251,250,246,1 CR=5.93 hue=191 deco=none normal
+ok   cleanup tk-t [cl__ln cl__ln--gone is-struck] "Booking" fg=87,92,86,1 bg=233,230,220,1 CR=5.48 hue=110 deco=none normal
+ok   oss B [in-code__ln in-code__ln--del] "−" fg=162,56,31,1 bg=245,222,214,1 CR=5.22 hue=11 deco=none normal
+ok   oss B [in-code__ln in-code__ln--add] "+" fg=11,107,89,1 bg=211,235,226,1 CR=5.14 hue=169 deco=none normal
+ok   oss SPAN [in-code__ln] "[Tool("orders.look" fg=20,23,20,1 bg=233,230,220,1 CR=14.47 hue=120 deco=none normal
+ok   oss SPAN [in-code__ln in-code__ln--del] "    _db.Orders.Fin" fg=20,23,20,1 bg=245,222,214,1 CR=14.02 hue=120 deco=none normal
+ok   oss SPAN [in-code__ln in-code__ln--add] "    _audit.Log(Cal" fg=20,23,20,1 bg=211,235,226,1 CR=14.41 hue=120 deco=none normal
+ok   oss tk-c [in-code__ln] "// read-only by de" fg=91,103,94,1 bg=233,230,220,1 CR=4.74 hue=135 deco=none italic
+ok   oss tk-f [in-code__ln] "Tool" fg=107,90,0,1 bg=233,230,220,1 CR=5.45 hue=50 deco=none normal
+ok   oss tk-f [in-code__ln in-code__ln--del] "Find" fg=107,90,0,1 bg=245,222,214,1 CR=5.28 hue=50 deco=none normal
+ok   oss tk-f [in-code__ln in-code__ln--add] "Log" fg=107,90,0,1 bg=211,235,226,1 CR=5.43 hue=50 deco=none normal
+ok   oss tk-k [in-code__ln] "public" fg=10,61,196,1 bg=233,230,220,1 CR=6.79 hue=224 deco=none normal
+ok   oss tk-p [in-code__ln] "[" fg=79,86,81,1 bg=233,230,220,1 CR=6.04 hue=137 deco=none normal
+ok   oss tk-p [in-code__ln in-code__ln--del] "." fg=79,86,81,1 bg=245,222,214,1 CR=5.86 hue=137 deco=none normal
+ok   oss tk-p [in-code__ln in-code__ln--add] "." fg=79,86,81,1 bg=211,235,226,1 CR=6.02 hue=137 deco=none normal
+ok   oss tk-s [in-code__ln] ""orders.lookup"" fg=30,107,46,1 bg=233,230,220,1 CR=5.26 hue=132 deco=none normal
+ok   oss tk-t [in-code__ln] "Scope" fg=15,106,127,1 bg=233,230,220,1 CR=4.96 hue=191 deco=none normal
+ok   oss tk-t [in-code__ln in-code__ln--add] "Caller" fg=15,106,127,1 bg=211,235,226,1 CR=4.94 hue=191 deco=none normal
+dark p=0 pen=#ff8a6b
+dark p=0.3 pen=#ff8a6b
+dark p=0.5 pen=#ff8a6b
+dark p=0.7 pen=#ff8a6b
+dark p=1 pen=#ff8a6b
+--- dark (min contrast per token/row type; flags <4.5)
+ok   cleanup cl__n [cl__ln] "1" fg=162,167,159,1 bg=22,27,24,1 CR=7.11 hue=98 deco=none normal
+ok   cleanup cl__n [cl__ln cl__ln--gone] "2" fg=162,167,159,1 bg=22,27,24,1 CR=7.11 hue=98 deco=none normal
+ok   cleanup cl__n [cl__ln cl__ln--gone is-struck] "7" fg=162,167,159,1 bg=28,34,31,1 CR=6.6 hue=98 deco=none normal
+ok   cleanup cl__n [cl__ln cl__ln--add] "8" fg=162,167,159,1 bg=21,53,45,1 CR=5.42 hue=98 deco=none normal
+ok   cleanup cl__t [cl__ln] "using System; usin" fg=236,234,227,1 bg=22,27,24,1 CR=14.49 hue=47 deco=none normal
+ok   cleanup cl__t [cl__ln cl__ln--gone] "  private static B" fg=236,234,227,1 bg=22,27,24,1 CR=14.49 hue=47 deco=none normal
+ok   cleanup cl__t [cl__ln cl__ln--gone is-struck] "  public Booking G" fg=162,167,159,1 bg=28,34,31,1 CR=6.6 hue=98 deco=line-through normal
+ok   cleanup cl__t [cl__ln cl__ln--add] "    Validate(b);" fg=236,234,227,1 bg=21,53,45,1 CR=11.05 hue=47 deco=none normal
+ok   cleanup tk-c [cl__ln cl__ln--gone] "// TODO: remove af" fg=146,162,150,1 bg=22,27,24,1 CR=6.5 hue=135 deco=none italic
+ok   cleanup tk-c [cl__ln cl__ln--gone is-struck] "// just in case" fg=162,167,159,1 bg=28,34,31,1 CR=6.6 hue=98 deco=none normal
+ok   cleanup tk-f [cl__ln] "Get" fg=226,213,143,1 bg=22,27,24,1 CR=11.75 hue=51 deco=none normal
+ok   cleanup tk-f [cl__ln cl__ln--gone] "GetBooking" fg=226,213,143,1 bg=22,27,24,1 CR=11.75 hue=51 deco=none normal
+ok   cleanup tk-f [cl__ln cl__ln--gone is-struck] "GetBooking" fg=162,167,159,1 bg=28,34,31,1 CR=6.6 hue=98 deco=none normal
+ok   cleanup tk-f [cl__ln cl__ln--add] "Validate" fg=226,213,143,1 bg=21,53,45,1 CR=8.96 hue=51 deco=none normal
+ok   cleanup tk-k [cl__ln] "using" fg=127,178,255,1 bg=22,27,24,1 CR=8.07 hue=216 deco=none normal
+ok   cleanup tk-k [cl__ln cl__ln--gone] "private" fg=127,178,255,1 bg=22,27,24,1 CR=8.07 hue=216 deco=none normal
+ok   cleanup tk-k [cl__ln cl__ln--gone is-struck] "public" fg=162,167,159,1 bg=28,34,31,1 CR=6.6 hue=98 deco=none normal
+ok   cleanup tk-n [cl__ln] "0" fg=203,166,247,1 bg=22,27,24,1 CR=8.58 hue=267 deco=none normal
+ok   cleanup tk-p [cl__ln] ";" fg=180,186,177,1 bg=22,27,24,1 CR=8.8 hue=100 deco=none normal
+ok   cleanup tk-p [cl__ln cl__ln--gone] ";" fg=180,186,177,1 bg=22,27,24,1 CR=8.8 hue=100 deco=none normal
+ok   cleanup tk-p [cl__ln cl__ln--gone is-struck] "(" fg=162,167,159,1 bg=28,34,31,1 CR=6.6 hue=98 deco=none normal
+ok   cleanup tk-p [cl__ln cl__ln--add] "(" fg=180,186,177,1 bg=21,53,45,1 CR=6.71 hue=100 deco=none normal
+ok   cleanup tk-t [cl__ln] "System" fg=95,211,192,1 bg=22,27,24,1 CR=9.61 hue=170 deco=none normal
+ok   cleanup tk-t [cl__ln cl__ln--gone] "BookingManager" fg=95,211,192,1 bg=22,27,24,1 CR=9.61 hue=170 deco=none normal
+ok   cleanup tk-t [cl__ln cl__ln--gone is-struck] "Booking" fg=162,167,159,1 bg=28,34,31,1 CR=6.6 hue=98 deco=none normal
+ok   oss B [in-code__ln in-code__ln--del] "−" fg=242,147,124,1 bg=58,32,26,1 CR=6.59 hue=12 deco=none normal
+ok   oss B [in-code__ln in-code__ln--add] "+" fg=111,224,190,1 bg=21,53,45,1 CR=8.28 hue=162 deco=none normal
+ok   oss SPAN [in-code__ln] "[Tool("orders.look" fg=236,234,227,1 bg=28,34,31,1 CR=13.44 hue=47 deco=none normal
+ok   oss SPAN [in-code__ln in-code__ln--del] "    _db.Orders.Fin" fg=236,234,227,1 bg=58,32,26,1 CR=12.45 hue=47 deco=none normal
+ok   oss SPAN [in-code__ln in-code__ln--add] "    _audit.Log(Cal" fg=236,234,227,1 bg=21,53,45,1 CR=11.05 hue=47 deco=none normal
+ok   oss tk-c [in-code__ln] "// read-only by de" fg=146,162,150,1 bg=28,34,31,1 CR=6.03 hue=135 deco=none italic
+ok   oss tk-f [in-code__ln] "Tool" fg=226,213,143,1 bg=28,34,31,1 CR=10.9 hue=51 deco=none normal
+ok   oss tk-f [in-code__ln in-code__ln--del] "Find" fg=226,213,143,1 bg=58,32,26,1 CR=10.1 hue=51 deco=none normal
+ok   oss tk-f [in-code__ln in-code__ln--add] "Log" fg=226,213,143,1 bg=21,53,45,1 CR=8.96 hue=51 deco=none normal
+ok   oss tk-k [in-code__ln] "public" fg=127,178,255,1 bg=28,34,31,1 CR=7.48 hue=216 deco=none normal
+ok   oss tk-p [in-code__ln] "[" fg=180,186,177,1 bg=28,34,31,1 CR=8.17 hue=100 deco=none normal
+ok   oss tk-p [in-code__ln in-code__ln--del] "." fg=180,186,177,1 bg=58,32,26,1 CR=7.56 hue=100 deco=none normal
+ok   oss tk-p [in-code__ln in-code__ln--add] "." fg=180,186,177,1 bg=21,53,45,1 CR=6.71 hue=100 deco=none normal
+ok   oss tk-s [in-code__ln] ""orders.lookup"" fg=165,214,138,1 bg=28,34,31,1 CR=9.7 hue=99 deco=none normal
+ok   oss tk-t [in-code__ln] "Scope" fg=95,211,192,1 bg=28,34,31,1 CR=8.91 hue=170 deco=none normal
+ok   oss tk-t [in-code__ln in-code__ln--add] "Caller" fg=95,211,192,1 bg=21,53,45,1 CR=7.32 hue=170 deco=none normal

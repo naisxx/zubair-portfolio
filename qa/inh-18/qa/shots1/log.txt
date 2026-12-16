@@ -1,0 +1,23 @@
+[light 1440] note1 delay=1.5s dur=1.44s pk=1500ms tot=1440ms lines=3 firstInk@3120ms t=1@4537ms done@4537ms
+  monotonic --t: true
+  final: all done=true all mask none=true; not done: 
+  pixel diff after-anim vs motion-off note 1: 0
+  pixel diff after-anim vs motion-off note 3: 0
+[light 390] note1 delay=1.5s dur=1.17s pk=1500ms tot=1170ms lines=2 firstInk@1532ms t=1@2682ms done@2682ms
+  monotonic --t: true
+  final: all done=true all mask none=true; not done: 
+  pixel diff after-anim vs motion-off note 1: 0
+  pixel diff after-anim vs motion-off note 3: 0
+[dark 1440] note1 delay=1.5s dur=1.44s pk=1500ms tot=1440ms lines=3 firstInk@1538ms t=1@2954ms done@2954ms
+  monotonic --t: true
+  final: all done=true all mask none=true; not done: 
+[dark 390] note1 delay=1.5s dur=1.17s pk=1500ms tot=1170ms lines=2 firstInk@1542ms t=1@2695ms done@2695ms
+  monotonic --t: true
+  final: all done=true all mask none=true; not done: 
+resize 1024: undone notes 10, mismatches: []
+resize 768: undone notes 10, mismatches: []
+resize 390: undone notes 10, mismatches: []
+resize 1440: undone notes 9, mismatches: []
+aria has intact sentence "Nobody rewrites a 15-year-old ...": true
+aria has intact sentence "In writing, before we start. M...": true
+note extra spans: [[0,"true"],[0,null],[0,null],[0,null],[0,null],[0,null],[0,null],[0,null],[0,null],[0,null]]

@@ -1,0 +1,32 @@
+light-1440 home stamp#0 "READ-ONLY" ink=rgb(6, 38, 31) smallInk=null angle=-8 opacity=1 worstBgContrast=7.83 ok x=[831,1082]
+  light 1440 / scrollWidth=1440 innerWidth=1440 overflow=false
+light-1440 free stamp#0 "Read-onlyaccess only" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-8 opacity=1 worstBgContrast=7.90 ok x=[887,1009]
+light-1440 free stamp#1 "Under NDA" ink=rgb(6, 38, 31) smallInk=null angle=6 opacity=1 worstBgContrast=6.84 ok x=[1187,1306]
+light-1440 free stamp#2 "No prod dataever" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-3 opacity=1 worstBgContrast=7.83 ok x=[515,659]
+light-1440 free stamp#3 "Read-onlyaccess only" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-4 opacity=1 worstBgContrast=7.83 ok x=[986,1105]
+light-1440 free stamp#4 "Under NDAours or yours" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=3 opacity=1 worstBgContrast=7.91 ok x=[987,1109]
+  light 1440 /free-read/ scrollWidth=1440 innerWidth=1440 overflow=false
+light-390 home stamp#0 "READ-ONLY" ink=rgb(6, 38, 31) smallInk=null angle=-8 opacity=1 worstBgContrast=7.83 ok x=[17,267]
+  light 390 / scrollWidth=390 innerWidth=390 overflow=false
+light-390 free stamp#0 "Read-onlyaccess only" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-8 opacity=1 worstBgContrast=10.87 ok x=[-19,103]
+light-390 free stamp#1 "Under NDA" ink=rgb(6, 38, 31) smallInk=null angle=6 opacity=1 worstBgContrast=6.84 ok x=[269,388]
+light-390 free stamp#2 "No prod dataever" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-3 opacity=1 worstBgContrast=7.83 ok x=[18,131]
+light-390 free stamp#3 "Read-onlyaccess only" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-4 opacity=1 worstBgContrast=7.83 ok x=[18,137]
+light-390 free stamp#4 "Under NDAours or yours" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=3 opacity=1 worstBgContrast=7.91 ok x=[19,141]
+  light 390 /free-read/ scrollWidth=390 innerWidth=390 overflow=false
+dark-1440 home stamp#0 "READ-ONLY" ink=rgb(6, 38, 31) smallInk=null angle=-8 opacity=1 worstBgContrast=7.83 ok x=[831,1082]
+  dark 1440 / scrollWidth=1440 innerWidth=1440 overflow=false
+dark-1440 free stamp#0 "Read-onlyaccess only" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-8 opacity=1 worstBgContrast=7.90 ok x=[887,1009]
+dark-1440 free stamp#1 "Under NDA" ink=rgb(6, 38, 31) smallInk=null angle=6 opacity=1 worstBgContrast=6.84 ok x=[1187,1306]
+dark-1440 free stamp#2 "No prod dataever" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-3 opacity=1 worstBgContrast=7.83 ok x=[515,659]
+dark-1440 free stamp#3 "Read-onlyaccess only" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-4 opacity=1 worstBgContrast=7.83 ok x=[986,1105]
+dark-1440 free stamp#4 "Under NDAours or yours" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=3 opacity=1 worstBgContrast=7.91 ok x=[987,1109]
+  dark 1440 /free-read/ scrollWidth=1440 innerWidth=1440 overflow=false
+dark-390 home stamp#0 "READ-ONLY" ink=rgb(6, 38, 31) smallInk=null angle=-8 opacity=1 worstBgContrast=7.83 ok x=[17,267]
+  dark 390 / scrollWidth=390 innerWidth=390 overflow=false
+dark-390 free stamp#0 "Read-onlyaccess only" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-8 opacity=1 worstBgContrast=1.00 LOW x=[-19,103]
+dark-390 free stamp#1 "Under NDA" ink=rgb(6, 38, 31) smallInk=null angle=6 opacity=1 worstBgContrast=6.84 ok x=[269,388]
+dark-390 free stamp#2 "No prod dataever" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-3 opacity=1 worstBgContrast=7.83 ok x=[18,131]
+dark-390 free stamp#3 "Read-onlyaccess only" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=-4 opacity=1 worstBgContrast=7.83 ok x=[18,137]
+dark-390 free stamp#4 "Under NDAours or yours" ink=rgb(6, 38, 31) smallInk=rgb(6, 38, 31) angle=3 opacity=1 worstBgContrast=7.91 ok x=[19,141]
+  dark 390 /free-read/ scrollWidth=390 innerWidth=390 overflow=false
