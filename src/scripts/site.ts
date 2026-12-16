@@ -72,7 +72,8 @@ hdr?.addEventListener('focusin', () => hdr.classList.remove('is-hidden'));
 const els = $$('[data-reveal]:not([data-in])');
 const words = els.filter((e) => e.dataset.reveal === 'word');
 const rest = els.filter((e) => e.dataset.reveal !== 'word');
-if (!('IntersectionObserver' in window)) els.forEach((e) => e.setAttribute('data-in', ''));
+const stamps = $$('.in-stamp');
+if (!('IntersectionObserver' in window)) { els.forEach((e) => e.setAttribute('data-in', '')); stamps.forEach((e) => e.setAttribute('data-in', '')); }
 else {
   const reveal = (en: IntersectionObserverEntry[], o: IntersectionObserver) => en.forEach((x) => {
     if (x.isIntersecting) { x.target.setAttribute('data-in', ''); o.unobserve(x.target); }
@@ -83,6 +84,9 @@ else {
   const io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
   const ioTimed = new IntersectionObserver(reveal, { rootMargin: '0px 0px -35% 0px', threshold: 0 });
   rest.forEach((e) => (timed(e) ? ioTimed : io).observe(e));
+  // Stickers (every .in-stamp, any page) peel on when scrolled into view; siblings stagger a little
+  const ioStamp = new IntersectionObserver(reveal, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+  stamps.forEach((e) => { e.style.setProperty('--sd', Array.from(e.parentElement!.children).filter((c) => c.classList.contains('in-stamp')).indexOf(e) * 140 + 'ms'); ioStamp.observe(e); });
   let pending = words.slice();
   let wtick = false;
   const checkWords = () => {
