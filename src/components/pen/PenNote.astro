@@ -1,0 +1,11 @@
+---
+// A handwritten note in Caveat, written in left to right. Real text (screen readers read it).
+// size in px, rot in degrees, at / dur in ms. reveal=true wraps it in its own data-reveal="pen" trigger (use false inside an existing one).
+import '../../styles/pen.css';
+interface Props { size?: number; rot?: number; at?: number; dur?: number; align?: 'left' | 'right'; reveal?: boolean; style?: string; class?: string }
+const { size = 28, rot = 0, at = 0, dur = 900, align, reveal = false, style = '', class: cls = '' } = Astro.props;
+const css = `font-size: ${size}px; --pk: ${at}ms; --pd: ${dur}ms; transform: rotate(${rot}deg);${align ? ` text-align: ${align};` : ''} ${style}`;
+---
+{reveal
+  ? <span data-reveal="pen"><span class:list={['pen', 'pen-note', 'pen-note--block', cls]} style={css}><slot /></span></span>
+  : <span class:list={['pen', 'pen-note', 'pen-note--block', cls]} style={css}><slot /></span>}

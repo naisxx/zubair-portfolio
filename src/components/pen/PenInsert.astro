@@ -1,0 +1,7 @@
+---
+// Handwritten insertion above a struck word. Place inside <PenStrike> (which is position: relative).
+import '../../styles/pen.css';
+interface Props { text: string; at?: number; dur?: number }
+const { text, at = 0, dur = 700 } = Astro.props;
+---
+<span class="pen pen-note h2x__ins" style={`--pk: ${at}ms; --pd: ${dur}ms`} aria-hidden="true">{text}</span>

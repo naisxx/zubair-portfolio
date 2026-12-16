@@ -1,0 +1,8 @@
+---
+// Underlines a phrase with two uneven strokes (the second shorter and offset). Wipes in left to right.
+// No rough filter here: displacement chops a 2px stroke into dashes at 1x, which is the "broken underline" bug in the first render.
+import '../../styles/pen.css';
+interface Props { at?: number; double?: boolean; reveal?: boolean }
+const { at = 0, double = true, reveal = true } = Astro.props;
+---
+<span class="mark" data-reveal={reveal ? 'pen' : undefined}><slot /><svg class="pen-svg" aria-hidden="true" focusable="false" viewBox="0 0 100 24" preserveAspectRatio="none" data-wipe="" style={`left: -2%; bottom: -0.16em; width: 104%; height: 0.3em; --pk: ${at}ms; --pd: 650ms`}><path class="w1" d="M0 6 C25 9 55 2 101 7"></path>{double && <path class="w2" d="M9 19 C40 22 70 15 93 20"></path>}</svg></span>

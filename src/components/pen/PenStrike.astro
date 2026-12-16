@@ -1,0 +1,7 @@
+---
+// Strikes a word: two near-horizontal strokes (3.4px, then 1.8px) plus an insertion caret. Put <PenInsert> inside to write the replacement above.
+import '../../styles/pen.css';
+interface Props { at?: number; reveal?: boolean }
+const { at = 0, reveal = true } = Astro.props;
+---
+<span class="mark" data-reveal={reveal ? 'pen' : undefined}><slot /><svg class="pen-svg" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" style="left: -5%; top: 18%; width: 110%; height: 70%; filter: url(#rough)"><path class="w1" pathLength="1" d="M0 58 C30 50 64 52 100 40" style={`--pk: ${at}ms; --pd: 360ms`}></path><path class="w2" pathLength="1" d="M2 70 C34 62 70 62 98 52" style={`--pk: ${at + 320}ms; --pd: 300ms`}></path><path class="w1" pathLength="1" d="M-4 118 L3 98 L10 118" style={`--pk: ${at + 600}ms; --pd: 220ms`}></path></svg></span>

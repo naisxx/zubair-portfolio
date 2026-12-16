@@ -1,0 +1,63 @@
+/* Home v2: the founder's red-pen layer. Ported from the approved design (reference/home.css), with the two fixes in HOME-V2-SPEC.md:
+   underlines and strikes wipe left to right (clip-path), circles/ticks/arrows draw with stroke-dashoffset. */
+@font-face{font-family:"Caveat";src:url("fonts/caveat-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Caveat";src:url("fonts/caveat-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root, [data-theme="light"] { --pen: #BF3418; }
+[data-theme="dark"] { --pen: #FF8A6B; }
+
+.pen { font-family: "Caveat", "IBM Plex Serif", cursive; color: var(--pen); font-weight: 600; line-height: 1.02; }
+.pen-svg { position: absolute; overflow: visible; pointer-events: none; }
+.pen-svg--inline { position: relative; display: inline-block; vertical-align: middle; }
+.pen-svg path { fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pen-svg .w1 { stroke-width: 3.4; }
+.pen-svg .w2 { stroke-width: 1.8; opacity: 0.85; }
+.mark { position: relative; display: inline-block; }
+
+[data-reveal="pen"] { opacity: 1; transform: none; }
+[data-reveal="pen"][data-in] .pen-svg path { animation: pen-draw var(--pd, 520ms) cubic-bezier(0.55, 0.1, 0.35, 1) forwards; animation-delay: var(--pk, 0ms); }
+.pen-note { clip-path: inset(-30% 100% -30% -6%); }
+[data-reveal="pen"][data-in] .pen-note { animation: pen-write var(--pd, 900ms) steps(18, end) forwards; animation-delay: var(--pk, 0ms); }
+@keyframes pen-draw { to { stroke-dashoffset: 0; } }
+@keyframes pen-write { to { clip-path: inset(-30% -6% -30% -6%); } }
+
+/* Underlines and strikes: a left-to-right wipe. pathLength + non-scaling-stroke breaks these into pieces in Chrome. */
+.pen-svg[data-wipe] path { stroke-dasharray: none; stroke-dashoffset: 0; animation: none !important; }
+.pen-svg[data-wipe] { clip-path: inset(-60% 100% -60% -4%); }
+[data-reveal="pen"][data-in] .pen-svg[data-wipe] { animation: pen-wipe var(--pd, 600ms) cubic-bezier(0.55, 0.1, 0.35, 1) forwards; animation-delay: var(--pk, 0ms); }
+@keyframes pen-wipe { to { clip-path: inset(-60% -4% -60% -4%); } }
+
+/* Final state: motion switch off, reduced motion, no JavaScript. Every mark visible, nothing animated. */
+.in-motion-off .pen-svg[data-wipe] { clip-path: none !important; animation: none !important; }
+.in-motion-off .pen-svg path { stroke-dashoffset: 0 !important; animation: none !important; }
+.in-motion-off .pen-note { clip-path: none !important; animation: none !important; }
+html:not(.js) .pen-svg[data-wipe] { clip-path: none !important; animation: none !important; }
+html:not(.js) .pen-svg path { stroke-dashoffset: 0 !important; animation: none !important; }
+html:not(.js) .pen-note { clip-path: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pen-svg path { stroke-dashoffset: 0; animation: none !important; }
+  .pen-svg[data-wipe] { clip-path: none; animation: none !important; }
+  .pen-note { clip-path: none; animation: none !important; }
+}
+
+/* hero */
+.h2x { padding: 72px 0 112px; }
+.h2x__grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; }
+.h2x__draft { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+.h2x__path { margin: 0; font: 400 13px/1.4 var(--font-mono); color: var(--ink-muted); }
+.h2x__h { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(56px, 7.4vw, 108px); line-height: 1.2; letter-spacing: -0.03em; }
+.h2x__ins { position: absolute; left: 6%; top: -0.5em; font-size: 0.62em; white-space: nowrap; transform: rotate(-4deg); letter-spacing: 0; }
+.h2x__sub { margin: 0; font-size: 20px; line-height: 1.6; color: var(--ink-muted); max-width: 640px; }
+.h2x__promise { color: var(--ink); font-weight: 600; white-space: nowrap; line-height: 1.25; }
+.h2x__facts { display: flex; gap: 22px; flex-wrap: wrap; font: 400 14px/1 var(--font-mono); margin: 0; padding: 0; list-style: none; }
+.h2x__facts li { position: relative; padding: 12px 18px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper-raised); }
+.h2x__ctas { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.h2x__margin { border-left: 1.5px dashed var(--rule); padding: 8px 0 0 28px; display: flex; flex-direction: column; gap: 56px; min-width: 0; }
+.h2x__margin .pen { font-size: 31px; }
+.h2x__label { font: 400 12px/1 var(--font-mono); color: var(--ink-muted); margin: 0 0 -24px; }
+.pen-note--block { display: block; }
+
+@media (max-width: 900px) {
+  .h2x { padding: 48px 0 72px; }
+  .h2x__grid { grid-template-columns: minmax(0, 1fr); }
+  .h2x__margin { border-left: 0; border-top: 1.5px dashed var(--rule); padding: 24px 0 0; gap: 28px; }
+}

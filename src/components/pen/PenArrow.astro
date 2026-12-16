@@ -1,0 +1,9 @@
+---
+// A curved stroke with a two-stroke arrowhead. Sits inline, so put it inside a <PenNote> next to the words it belongs to.
+import '../../styles/pen.css';
+interface Props { dir?: 'left' | 'down'; at?: number }
+const { dir = 'left', at = 0 } = Astro.props;
+---
+{dir === 'left'
+  ? <svg class="pen-svg pen-svg--inline" aria-hidden="true" focusable="false" viewBox="0 0 100 60" style="width: 64px; height: 38px; margin-right: 6px; filter: url(#rough)"><path class="w1" pathLength="1" d="M98 42 C70 52 38 50 8 24" style={`--pk: ${at}ms; --pd: 380ms`}></path><path class="w1" pathLength="1" d="M8 24 L30 22 M8 24 L17 44" style={`--pk: ${at + 360}ms; --pd: 200ms`}></path></svg>
+  : <svg class="pen-svg pen-svg--inline" aria-hidden="true" focusable="false" viewBox="0 0 60 100" style="width: 34px; height: 58px; vertical-align: top; margin-left: 4px; filter: url(#rough)"><path class="w1" pathLength="1" d="M10 4 C40 20 46 52 30 94" style={`--pk: ${at}ms; --pd: 380ms`}></path><path class="w1" pathLength="1" d="M30 94 L14 76 M30 94 L44 74" style={`--pk: ${at + 360}ms; --pd: 200ms`}></path></svg>}

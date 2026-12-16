@@ -1,0 +1,7 @@
+---
+// One quick check stroke at the top-right corner of its (position: relative) parent, e.g. a pill.
+import '../../styles/pen.css';
+interface Props { at?: number }
+const { at = 0 } = Astro.props;
+---
+<svg class="pen-svg" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" style="right: -12px; top: -18px; width: 28px; height: 28px; filter: url(#rough)"><path class="w1" pathLength="1" d="M6 58 L36 88 L96 8" style={`--pk: ${at}ms; --pd: 300ms`}></path></svg>
