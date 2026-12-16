@@ -13,8 +13,6 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | `[Project name]` | Open-source card heading (unmarked) | project name |
 | `[open-source legacy .NET application]` | Open-source card description | target application |
 | `[N]` x3 | Open-source card stats (unmarked) | tools exposed, tests, stars |
-| `[Founder name]` | Founder photo caption (unmarked) | caption |
-| `[Founder first name]` | Founder paragraph 1 | "I'm [Founder first name]." |
 | Founder photo | Founder section | grey "Founder photo" slot; no asset supplied. Replace the `[data-picture-slot]` div with a 1-bit dithered image + original (hover). |
 | `hello@[domain]` | Footer, contact column (unmarked) | email (settings.ts `studio.email`) |
 | `[Legal entity name]` | Footer bottom bar (unmarked) | "© 2027 [Legal entity name]" (settings.ts) |
@@ -42,7 +40,6 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 | Placeholder | Context |
 |---|---|
 | `[company]` | Sample document header (unmarked as in the design) |
-| `[Founder name]` | Sample document signature (unmarked) |
 | ~~`[Founder first name]`~~ | Removed from the form footer, thank-you text and step 02 (INH-5 QA): the copy now says "we reply by personal email", with no time promise |
 | Links | Now point to `/security/`, `/security/#nda` and `/privacy/` (real draft pages). The standard NDA full text does not exist yet (see Legal pages) |
 | Submission handling | `functions/_lib/free-read-handler.ts` stores/sends nothing (TODO); no confirmation email, no NDA attachment. The function is not wired to a host yet (`functions/README.md`) |
@@ -54,9 +51,9 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 | og:image | Not set; needs a 1200 x 627 image per page |
 | Founder photo | Add `src/assets/founder.jpg` (or .png/.webp); until then the grey "Founder photo" slot shows |
 
-## Confirmed by Musayyib 2026-12-16
+## Confirmed by Zubair 2026-12-16
 
-Case-study values. Each value below began as a conservative round number consistent with each study's dates, team size and industry. Musayyib confirmed all of them on 2026-12-16 and they stay as written. They render as normal text (no grey marking). Each file keeps its field paths in front-matter `placeholders:` for traceability. The build check still fails on any literal `[bracket]` text in case-study pages.
+Case-study values. Each value below began as a conservative round number consistent with each study's dates, team size and industry. Zubair confirmed all of them on 2026-12-16 and they stay as written. They render as normal text (no grey marking). Each file keeps its field paths in front-matter `placeholders:` for traceability. The build check still fails on any literal `[bracket]` text in case-study pages.
 
 ### ai-agents-data-software.md (published; written permission granted, no company, product or customer named)
 
@@ -148,6 +145,10 @@ Case-study values. Each value below began as a conservative round number consist
 | `decisions[1].text` | Operating notes for each system, so department staff can run it without the build team. |
 | `metrics[1].value` | 8 |
 
+## Resolved: founder name (INH-8)
+
+Founder is Zubair Noor. Filled with "Zubair Noor" / "Zubair": Home founder photo caption, Home founder paragraph 1 ("I'm Zubair."), free-read sample-document signature, legal page responsible person. No founder-name placeholders remain.
+
 ## Remaining `#` links (external profiles, not yet known)
 
 Each renders `href="#"` with `data-placeholder="<key>"` (values in `ext` in `src/settings.ts`). `qa/links.mjs` accepts only these keys and fails on any other bare `#`.
@@ -178,7 +179,7 @@ Offer pages (`codebase-takeover`, `ai-integration`, `upkeep`) contain no placeho
 | `[IP ownership terms to confirm]` | terms |
 | `[Governing law and venue]` | terms |
 | `[NDA term]`, `[standard NDA text pending review]` | security (#nda) |
-| `[Registered address]`, `[Registration number]`, `[VAT ID, if any]`, `[Founder name]` | legal |
+| `[Registered address]`, `[Registration number]`, `[VAT ID, if any]` | legal |
 
 Statements to confirm with a lawyer: 30-day deletion after the read (taken from the existing free-read FAQ), 2-week fix warranty, liability capped at fee, cookieless analytics (none installed yet; the privacy page says the provider will be named before any is added).
 
