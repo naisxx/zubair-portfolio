@@ -3,10 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Price from '../components/Price.astro';
 import FounderPhoto from '../components/FounderPhoto.astro';
+import CaseCard from '../components/CaseCard.astro';
 import { freeReadHref, caseHref } from '../settings';
+import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
+
+const live = await getLiveCaseStudies();
+const featured = featuredSlugs.map((slug) => live.find((c) => c.data.slug === slug)).filter((c) => !!c);
 
 const stacks = [
-  'C# · SQL Server · 400k lines · 12 yrs',
+  'C# · SQL Server',
   'Java · Oracle',
   '.NET Framework · WebForms',
   'PHP · MySQL',
@@ -121,34 +126,11 @@ const offers = [
   <section class="sec" id="cases">
     <div class="wrap">
       <div class="sechead-row">
-        <SectionHead path="case-studies" meta="4 files" word="Takeovers" />
+        <SectionHead path="case-studies" meta={`${featured.length} files`} word="Cases" />
         <a class="in-btn in-btn--secondary" href={caseHref} data-reveal><span class="in-btn__label">All case studies</span></a>
       </div>
       <div class="cards3">
-        <div data-reveal style="--d: 0ms"><a class="in-case" href={caseHref} style="view-transition-name: case-leisure">
-          <span class="in-case__tab">takeover / leisure-booking.md</span>
-          <div class="in-case__body">
-            <p class="in-case__meta">European leisure-booking platform · 400k lines · 12 yrs</p>
-            <h3 class="in-case__title">Took over from a departing vendor in 30 days with zero downtime</h3>
-            <div class="in-case__foot"><div class="in-case__metric">6→2<small>weeks per release</small></div><span class="in-case__go">Read</span></div>
-          </div>
-        </a></div>
-        <div data-reveal style="--d: 120ms"><a class="in-case" href={caseHref}>
-          <span class="in-case__tab">cleanup / [slug].md</span>
-          <div class="in-case__body">
-            <p class="in-case__meta"><span class="ph">[Industry]</span> · <span class="ph">[N]k</span> lines · AI-built</p>
-            <h3 class="in-case__title"><span class="ph">[Outcome: what got smaller, in how long, with what unchanged]</span></h3>
-            <div class="in-case__foot"><div class="in-case__metric">−[N]%<small>lines, counted with cloc</small></div><span class="in-case__go">Read</span></div>
-          </div>
-        </a></div>
-        <div data-reveal style="--d: 240ms"><a class="in-case" href={caseHref}>
-          <span class="in-case__tab">ai-integration / [slug].md</span>
-          <div class="in-case__body">
-            <p class="in-case__meta"><span class="ph">[Industry]</span> · <span class="ph">[N]k</span> lines · <span class="ph">[N]</span> yrs</p>
-            <h3 class="in-case__title"><span class="ph">[Outcome: what agents can now do, without a rewrite]</span></h3>
-            <div class="in-case__foot"><div class="in-case__metric">[N]<small>tools exposed to agents</small></div><span class="in-case__go">Read</span></div>
-          </div>
-        </a></div>
+        {featured.map((c, i) => <CaseCard study={c} delay={i * 120} />)}
       </div>
     </div>
   </section>

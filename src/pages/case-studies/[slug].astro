@@ -1,0 +1,121 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Price from '../../components/Price.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { freeReadHref, offers, offerHref, type OfferSlug } from '../../settings';
+import { getLiveCaseStudies, getRoutableCaseStudies } from '../../lib/case-studies';
+
+export async function getStaticPaths() {
+  const studies = await getRoutableCaseStudies();
+  return studies.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+const marker = { kept: '· kept as is', added: '+ added', deferred: '− deferred' } as const;
+const offer = offers[d.related_offer as OfferSlug];
+const offerLink = offerHref(d.related_offer);
+
+// Related: the offer, plus one other published study (same offer tag first). Drafts are never offered.
+const live = (await getLiveCaseStudies()).filter((c) => c.data.slug !== d.slug);
+const related = live.find((c) => c.data.offer_tag === d.offer_tag) ?? live[0];
+
+const industry = d.industry.replace(/\s*\(.*\)$/, '');
+---
+<BaseLayout
+  title={`${d.title} · Inherit`}
+  description={`Case study: ${industry.toLowerCase()}, ${d.region}. ${d.card_metric.value} ${d.card_metric.label}. Led by our founder; company name withheld.`}
+  current="/case-studies/"
+  path={`/case-studies/${d.slug}/`}
+  progress
+>
+  <section class="phead casehead" style={`view-transition-name: case-${d.slug}`}>
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/case-studies/">case-studies</a>/<b>{d.slug}.md</b></p>
+      <span class="tag" data-reveal style="--d: 60ms">{d.offer_tag.toLowerCase()}</span>
+      <h1 data-reveal style="--d: 120ms">{d.title}</h1>
+      <div class="in-facts" data-reveal style="--d: 220ms">
+        <div class="in-facts__item"><span class="in-facts__k">industry</span><span class="in-facts__v">{industry} · {d.region}</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">codebase</span><span class="in-facts__v">{d.loc}</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">age</span><span class="in-facts__v">{d.age_years} yrs</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">stack</span><span class="in-facts__v">{d.stack.join(' · ')}</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">team</span><span class="in-facts__v">{d.team_size}</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">duration</span><span class="in-facts__v">{d.duration}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">01 · <b>situation</b></p><h2>The situation</h2></div>
+      <div class="prose" data-reveal><Content /></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">02 · <b>what-we-did</b></p><h2>What our founder did</h2></div>
+      <div>
+        <ol class="tl">
+          {d.steps.map((s, i) => (
+            <li data-reveal style={`--d: ${i * 80}ms`}><span class="tl__when">{s.when}</span><div><b>{s.title}</b><span>{s.text}</span></div></li>
+          ))}
+        </ol>
+        <div class="decisions" data-n={d.decisions.length}>
+          {d.decisions.map((x, i) => (
+            <div class:list={['decision', { 'decision--keep': x.type === 'kept' }]} data-reveal style={`--d: ${i * 100}ms`}><i>{marker[x.type]}</i><b>{x.title}</b><span>{x.text}</span></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="in-sechead" data-reveal="word">
+        <div class="in-sechead__gutter" aria-hidden="true">01<br>02<br>03<br>04<br>05<br>06</div>
+        <p class="in-sechead__path">03 · <b>results</b> · measured</p>
+        <h2 class="in-sechead__word">Results</h2>
+      </div>
+      <div class="metrics" style="margin-top: 72px" data-n={d.metrics.length}>
+        {d.metrics.map((m, i) => (
+          <div class:list={['in-metric', { 'in-metric--key': i === 0 }]} data-reveal style={`--d: ${i * 120}ms`}><span class="in-metric__v">{m.value}</span><span class="in-metric__l">{m.label}</span><span class="in-metric__n">{m.note}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="takeaway" data-reveal>
+        <div>
+          <p class="in-sechead__path">04 · <b>for-you</b></p>
+          <p>{d.takeaway}</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px; align-items: start">
+          <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+          <a class="in-link" href={offerLink}>See the {offer?.short ?? d.related_offer} offer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">05 · <b>related</b></p><h2>Related</h2></div>
+      <div class="cards2">
+        {offer && (
+          <div data-reveal style="--d: 0ms"><a class="teaser" href={offerLink}>
+            <p class="in-sechead__path" style="margin: 0">~/services/<b>{d.related_offer}</b></p>
+            <h3>{offer.out}</h3>
+            <span class="in-link">{offer.name} from <Price k={offer.price} /></span>
+          </a></div>
+        )}
+        {related && <CaseCard study={related} delay={120} vt={false} />}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

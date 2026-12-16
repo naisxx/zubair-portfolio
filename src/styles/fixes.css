@@ -18,7 +18,7 @@ html.in-motion-off ::view-transition-group(*), html.in-motion-off ::view-transit
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 .in-header { view-transition-name: site-header; }
-::view-transition-group(case-leisure) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+::view-transition-group(case-leisure-membership-modernisation), ::view-transition-group(case-attractions-venue-takeover), ::view-transition-group(case-legal-software-handover), ::view-transition-group(case-public-sector-erp-longevity), ::view-transition-group(case-ai-agents-data-software) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
 
 /* Theme icon / label swap (CSS only, so the server HTML is valid before JS runs) */
 html:not([data-theme="dark"]) .when-dark, html[data-theme="dark"] .when-light { display: none; }
@@ -85,3 +85,18 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 /* Sample document labels are paragraphs (not headings) so the heading outline stays valid; same look as .doc h4 */
 .doc .doc__h { font: 600 15px/1.3 var(--font-sans); margin: 18px 0 6px; }
 .in-stamp small { opacity: 1; } /* AA contrast for the 10px stamp caption */
+
+/* Case studies: dynamic counts (2 decisions / 2 metrics fill the row instead of leaving an empty column) */
+@media (min-width: 768px) {
+  .decisions[data-n="2"], .metrics[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.casefilter { display: none; }
+.js .casefilter { display: flex; }
+.casefilter .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.caseempty { margin-top: 56px; padding: 32px; border-radius: var(--radius-md); background: var(--paper-sunk); font: 400 16px/1.5 var(--font-mono); color: var(--ink-muted); }
+.caseempty[hidden] { display: none; }
+.casegrid .cards3 { margin-top: 48px; }
+.casegrid .cards3[data-filtered] { grid-auto-flow: row; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cards3[hidden], [data-case-card][hidden] { display: none; }

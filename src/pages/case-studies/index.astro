@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { getLiveCaseStudies } from '../../lib/case-studies';
+
+const studies = await getLiveCaseStudies();
+const chips = [
+  { id: 'all', label: 'All' },
+  { id: 'takeover', label: 'Takeover' },
+  { id: 'cleanup', label: 'Cleanup' },
+  { id: 'ai-integration', label: 'AI integration' },
+  { id: 'modernisation', label: 'Modernisation' },
+];
+---
+<BaseLayout
+  title="Codebases we have taken over · Inherit"
+  description="Case studies from legacy and AI-built codebases our founder has taken over inside UK, Australian and US software companies. Company names are withheld; scale, stack and results are real."
+  current="/case-studies/"
+  path="/case-studies/"
+>
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<b>case-studies</b></p>
+      <h1 data-reveal style="--d: 60ms">Codebases we have taken over</h1>
+      <p class="phead__sub" data-reveal style="--d: 120ms">Led by our founder inside UK, Australian and US software companies. Company names are withheld; scale, stack and results are real.</p>
+    </div>
+  </section>
+
+  <section class="sec casegrid">
+    <div class="wrap">
+      <div class="chips casefilter" role="group" aria-label="Filter case studies by offer" data-reveal>
+        {chips.map((c) => <button type="button" class="chip" data-filter={c.id} aria-pressed={c.id === 'all' ? 'true' : 'false'}>{c.label}</button>)}
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+      <div class="cards3" data-cases>
+        {studies.map((c, i) => <CaseCard study={c} delay={i * 120} />)}
+      </div>
+      <p class="caseempty" data-empty hidden>Nothing here yet. We add a study when a project of this kind is finished and the client agrees.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cases]');
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  const cards = root ? Array.from(root.querySelectorAll<HTMLElement>('[data-case-card]')) : [];
+  const apply = (id: string) => {
+    let shown = 0;
+    cards.forEach((c) => {
+      const on = id === 'all' || c.dataset.offer === id;
+      c.hidden = !on;
+      if (on) { shown++; c.setAttribute('data-in', ''); }
+    });
+    chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    if (empty) empty.hidden = shown > 0;
+    if (root) root.hidden = shown === 0;
+    const label = chips.find((b) => b.dataset.filter === id)?.textContent ?? '';
+    if (status) status.textContent = shown ? `Showing ${shown} ${label} case ${shown === 1 ? 'study' : 'studies'}` : `No ${label} case studies yet`;
+  };
+  chips.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
+</script>
