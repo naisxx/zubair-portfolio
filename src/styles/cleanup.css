@@ -45,3 +45,7 @@ html:not(.js) .cl__ln--gone, .cl[data-final] .cl__ln--gone { display: none; }
 html:not(.js) .cl, .cl[data-final] { height: auto; }
 html:not(.js) .cl__stage, .cl[data-final] .cl__stage { position: static; height: auto; padding: 96px 0; }
 html:not(.js) .cl__panel, .cl[data-final] .cl__panel { height: auto; min-height: 0; }
+
+/* Syntax colours stay on kept and added lines; removed lines go grey and struck through (token colours overridden) */
+.cl__ln--add .cl__t { color: var(--ink); }
+.cl__ln.is-struck .cl__t [class^="tk-"] { color: inherit; font-style: normal; }

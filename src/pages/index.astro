@@ -16,11 +16,23 @@ import PenArrow from '../components/pen/PenArrow.astro';
 import PenNote from '../components/pen/PenNote.astro';
 import caveat6 from '../styles/fonts/caveat-latin-600-normal.woff2?url';
 import { freeReadHref, caseHref, ext, readinessHref, prices, fmt } from '../settings';
+import '../styles/syntax.css';
+import { highlightCs } from '../lib/csharp';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
 
 const live = await getLiveCaseStudies();
 const featured = featuredSlugs.map((slug) => live.find((c) => c.data.slug === slug)).filter((c) => !!c);
 
+const ossLines: [string, string, string, string][] = [
+  ['21', '', '', '// read-only by default; writes need a scope'],
+  ['22', '', '', '[Tool("orders.lookup", Scope.Read)]'],
+  ['23', '', '', 'public Task<Order> Lookup(string id) =>'],
+  ['24', '−', 'del', '    _db.Orders.Find(id);'],
+  ['24', '+', 'add', '    _audit.Log(Caller, id,'],
+  ['25', '+', 'add', '      () => _orders.Get(id));'],
+  ['26', '', '', ''],
+];
+const ossHtml = ossLines.map(([n, sign, kind, code]) => `<span class="in-code__ln${kind ? ' in-code__ln--' + kind : ''}"><i>${n}</i><b>${sign}</b><span>${highlightCs(code)}</span></span>`).join('');
 const stacks = [
   'C# · SQL Server',
   'Java · Oracle',
@@ -174,7 +186,7 @@ const offers = [
         </div>
         <div class="in-code" role="img" aria-label="Code diff: orders.lookup now writes an audit log entry instead of reading the database directly">
           <div class="in-code__bar"><span>src/Agent/Tools/OrderTools.cs</span><span>C#</span></div>
-          <pre aria-hidden="true"><span class="in-code__ln"><i>21</i><b></b><span><span class="c">// read-only by default; writes need a scope</span></span></span><span class="in-code__ln"><i>22</i><b></b><span><span class="k">[Tool</span>(<span class="k">"orders.lookup"</span>, Scope.Read)]</span></span><span class="in-code__ln"><i>23</i><b></b><span><span class="k">public</span> Task&lt;Order&gt; Lookup(string id) =&gt;</span></span><span class="in-code__ln in-code__ln--del"><i>24</i><b>−</b><span>    _db.Orders.Find(id);</span></span><span class="in-code__ln in-code__ln--add"><i>24</i><b>+</b><span>    _audit.Log(Caller, id,</span></span><span class="in-code__ln in-code__ln--add"><i>25</i><b>+</b><span>      () =&gt; _orders.Get(id));</span></span><span class="in-code__ln"><i>26</i><b></b><span></span></span></pre>
+          <pre aria-hidden="true"><Fragment set:html={ossHtml} /></pre>
         </div>
       </div>
     </div>

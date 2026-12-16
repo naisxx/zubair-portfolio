@@ -1,0 +1,11 @@
+/* Syntax colours for the static C# panels on Home (src/lib/csharp.ts emits the tk-* spans at build time).
+   VS Code style. No reds or oranges: the pen red is reserved for the founder's marks. Contrast table: qa/inh-18/fix-3/contrast.md */
+:root, [data-theme="light"] { --syn-keyword:#0A3DC4; --syn-type:#0F6A7F; --syn-string:#1E6B2E; --syn-comment:#5B675E; --syn-number:#7A3FA8; --syn-method:#6B5A00; --syn-punct:#4F5651; }
+[data-theme="dark"] { --syn-keyword:#7FB2FF; --syn-type:#5FD3C0; --syn-string:#A5D68A; --syn-comment:#92A296; --syn-number:#CBA6F7; --syn-method:#E2D58F; --syn-punct:#B4BAB1; }
+.tk-k { color: var(--syn-keyword); }
+.tk-t { color: var(--syn-type); }
+.tk-s { color: var(--syn-string); }
+.tk-c { color: var(--syn-comment); font-style: italic; }
+.tk-n { color: var(--syn-number); }
+.tk-f { color: var(--syn-method); }
+.tk-p { color: var(--syn-punct); }

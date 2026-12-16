@@ -3,6 +3,8 @@
 // completely with JavaScript off, with motion off, and on phones. src/scripts/cleanup.ts scrubs it from scroll
 // progress on desktop when motion is on. The C# is illustrative, from the approved design; it is not any client's code.
 import '../styles/cleanup.css';
+import '../styles/syntax.css';
+import { highlightCs } from '../lib/csharp';
 const SRC: [string, number][] = [
   ['using System; using System.Data.SqlClient;', 0], ['// TODO: remove after the 2014 migration', 0.06],
   ['public class BookingManager : BaseManager2 {', 0], ['  private static BookingManager _instance; // singleton??', 0.12],
@@ -43,7 +45,7 @@ const removed = rows.filter((r) => r.gone).length;
           <div class="cl__bar"><span>src/Booking/BookingManager.cs</span><span><span data-cl="removed">{removed}</span> lines removed · checks green</span></div>
           <div class="cl__code" tabindex="0" role="region" aria-label="Illustrative C# file after the cleanup">
             {rows.map((r) => (
-              <div class:list={['cl__ln', r.at < 0 && 'cl__ln--add', r.gone && 'cl__ln--gone']} data-at={r.at}><span class="cl__n">{r.n}</span><span class="cl__t">{r.code}</span></div>
+              <div class:list={['cl__ln', r.at < 0 && 'cl__ln--add', r.gone && 'cl__ln--gone']} data-at={r.at}><span class="cl__n">{r.n}</span><span class="cl__t" set:html={highlightCs(r.code)} /></div>
             ))}
           </div>
         </div>
