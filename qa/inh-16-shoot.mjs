@@ -1,7 +1,7 @@
-// INH-15: About/founder section at 375/768/1280, light and dark.
+// INH-16: About/founder section at 375/768/1280, light and dark.
 import { chromium } from 'playwright';
 const base = process.env.BASE || 'http://127.0.0.1:4321';
-const out = new URL('./inh-15/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const out = new URL('./inh-16/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const b = await chromium.launch();
 const css='[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}';
 for (const theme of ['light','dark']) for (const w of [375,768,1280]) {

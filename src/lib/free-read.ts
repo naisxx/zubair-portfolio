@@ -3,7 +3,7 @@
 export const FREE_MAIL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de', 'web.de', 'mail.com', 'yandex.com'];
 
 export const roles = ['CTO', 'CEO', 'Head of Engineering', 'Investor or acquirer', 'Other'];
-export const countries = ['Germany', 'Netherlands', 'United Kingdom', 'France', 'Austria', 'Switzerland', 'Belgium', 'Denmark', 'Sweden', 'Norway', 'Finland', 'Ireland', 'Spain', 'Italy', 'Poland', 'Australia', 'Other'];
+export const countries = ['Germany', 'Netherlands', 'United Kingdom', 'France', 'Austria', 'Switzerland', 'Belgium', 'Denmark', 'Sweden', 'Norway', 'Finland', 'Ireland', 'Spain', 'Italy', 'Poland', 'Other'];
 export const needs = ['AI integration', 'Cleanup', 'Takeover', 'Not sure'];
 export const sizes = ['Under 20k lines', '20–50k', '50–100k', '100k+', "Don't know"];
 export const hosts = ['GitHub', 'GitLab', 'Azure DevOps', 'Bitbucket', 'Other'];
