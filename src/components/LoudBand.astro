@@ -1,0 +1,21 @@
+---
+// Full-bleed teal end band (replaces the v1 dark end band on Home). Plays once when it enters view (data-reveal="band").
+// Final state without JS, with motion off and with reduced motion. Colours are fixed: the band stays teal in dark mode.
+import '../styles/loud.css';
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<section class="loud" data-reveal="band" aria-label="Send us your repo">
+  <div class="loud__panel">
+    <div class="wrap loud__grid">
+      <h2 class="loud__words"><span>Read</span> <span>before</span> <span>we</span> <span>touch.</span></h2>
+      <div class="loud__side">
+        <p class="loud__cmd" aria-hidden="true">$ git clone your-repo --read-only</p>
+        <p class="loud__body">Send us your repo. You get a 2-page written read in 5 working days. Read-only access to a named account, under NDA, deleted within 30 days. No call needed unless you want one.</p>
+        <a class="loud__cta" href={href}>Request a free codebase read<i aria-hidden="true">→</i></a>
+        <span><span class="loud__stamp">READ-ONLY</span></span>
+      </div>
+    </div>
+    <div class="wrap"><ul class="loud__promises"><li>read-only access</li><li>under NDA</li><li>no production data, ever</li><li>paid on results</li></ul></div>
+  </div>
+</section>
