@@ -6,7 +6,7 @@ export type CaseStudy = CollectionEntry<'case-studies'>;
 const order = ['leisure-membership-modernisation', 'attractions-venue-takeover', 'public-sector-erp-longevity', 'legal-software-handover'];
 const rank = (s: CaseStudy) => { const i = order.indexOf(s.data.slug); return i < 0 ? order.length : i; };
 
-/** Published studies only. Drafts never appear in the index, Home, related links or counts. */
+/** Published studies only. A study with `draft: true` (none right now) never appears in the index, Home, related links or counts. */
 export async function getLiveCaseStudies(): Promise<CaseStudy[]> {
   const all = await getCollection('case-studies', ({ data }) => !data.draft);
   return all.sort((a, b) => rank(a) - rank(b));

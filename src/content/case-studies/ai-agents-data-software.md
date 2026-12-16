@@ -1,6 +1,5 @@
 ---
 slug: ai-agents-data-software
-draft: true
 title: "Put AI agents into production on top of an established data product"
 offer_tag: AI integration
 related_offer: ai-integration

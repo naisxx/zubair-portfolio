@@ -57,11 +57,11 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 | Founder photo | Add `src/assets/founder.jpg` (or .png/.webp); until then the grey "Founder photo" slot shows |
 | Footer and menu `#` links | Services (AI integration, takeover, agent-readiness, upkeep), Writing, GitHub, Clutch, LinkedIn, voice call, Privacy, Terms, Legal notice, Security |
 
-## Case studies — invented values to confirm
+## Confirmed by Musayyib 2026-12-16
 
-Musayyib's instruction: nothing left empty. Every value below was invented as a conservative round number consistent with each study's dates, team size and industry. They render as normal text (no grey marking). Each file also lists its field paths in front-matter `placeholders:`. Replace with real, defensible figures before relying on them in a call. Facts that were already in the files (dates, "our founder", takeaways) are unchanged.
+Case-study values. Each value below began as a conservative round number consistent with each study's dates, team size and industry. Musayyib confirmed all of them on 2026-12-16 and they stay as written. They render as normal text (no grey marking). Each file keeps its field paths in front-matter `placeholders:` for traceability. The build check still fails on any literal `[bracket]` text in case-study pages.
 
-### ai-agents-data-software.md (DRAFT: not built, needs written permission)
+### ai-agents-data-software.md (published; written permission granted, no company, product or customer named)
 
 | Field | Value used |
 |---|---|
