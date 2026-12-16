@@ -1,0 +1,42 @@
+/* Scroll-pinned cleanup section (HOME-V2-SPEC section 6). Markup is in the final state; cleanup.ts animates it. */
+.cl { position: relative; height: 2300px; border-top: 1px solid var(--rule); }
+.cl__stage { position: sticky; top: 64px; height: 780px; display: flex; align-items: center; }
+.cl__wrap { width: 100%; }
+.cl__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; width: 100%; }
+.cl__side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.cl__path { margin: 0; }
+.cl__h { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(56px, 6vw, 96px); line-height: 0.9; letter-spacing: -0.03em; }
+.cl__dek { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink-muted); }
+.cl__meter { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.cl__lab { font: 400 12px/1 var(--font-mono); color: var(--ink-muted); }
+.cl__count { font: 500 64px/1 var(--font-mono); letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.cl__track { height: 4px; background: var(--paper-sunk); border-radius: 4px; overflow: hidden; }
+.cl__track i { display: block; height: 100%; background: var(--accent); }
+.cl__day { font: 400 13px/1.4 var(--font-mono); color: var(--ink-muted); }
+.cl__panel { background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; height: 680px; display: flex; flex-direction: column; min-width: 0; }
+.cl__bar { height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border-bottom: 1px solid var(--rule); font: 400 12px/1 var(--font-mono); color: var(--ink-muted); }
+.cl__code { flex: 1; padding: 14px 0; overflow: hidden; }
+.cl__ln { display: flex; font: 400 14px/23px var(--font-mono); white-space: pre; overflow: hidden; height: 23px; }
+.cl__n { width: 44px; flex: none; text-align: right; padding-right: 16px; color: var(--ink-muted); }
+.cl__t { color: var(--ink); }
+.cl__ln.is-struck { background: var(--paper-sunk); }
+.cl__ln.is-struck .cl__t { color: var(--ink-muted); text-decoration: line-through; } /* removed code is grey and struck, never the pen red */
+.cl__ln--add { background: var(--accent-tint); }
+.cl__ln--add .cl__t { color: var(--accent); }
+/* No JavaScript: the final state (removed lines gone). With JS the script sets heights itself. */
+html:not(.js) .cl__ln--gone, .cl[data-final] .cl__ln--gone { display: none; }
+.cl[data-final] .cl__ln { height: auto; min-height: 23px; }
+
+@media (max-width: 900px) {
+  .cl { height: auto; }
+  .cl__stage { position: static; height: auto; padding: 64px 0; }
+  .cl__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .cl__panel { height: auto; }
+  .cl__code { padding-bottom: 18px; }
+  .cl__bar { height: auto; min-height: 44px; padding: 10px 18px; flex-wrap: wrap; }
+  .cl__ln { font-size: 12px; }
+  .cl[data-final] .cl__ln { white-space: pre-wrap; overflow-wrap: anywhere; align-items: flex-start; }
+  .cl[data-final] .cl__n { width: 36px; padding-right: 12px; }
+  .cl__count { font-size: 48px; }
+  .cl__h { font-size: clamp(44px, 14vw, 64px); }
+}

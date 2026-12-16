@@ -1,0 +1,55 @@
+---
+// "Watch one file get smaller": scroll-pinned cleanup section. Server-rendered in its FINAL state, so it reads
+// completely with JavaScript off, with motion off, and on phones. src/scripts/cleanup.ts scrubs it from scroll
+// progress on desktop when motion is on. The C# is illustrative, from the approved design; it is not any client's code.
+import '../styles/cleanup.css';
+const SRC: [string, number][] = [
+  ['using System; using System.Data.SqlClient;', 0], ['// TODO: remove after the 2014 migration', 0.06],
+  ['public class BookingManager : BaseManager2 {', 0], ['  private static BookingManager _instance; // singleton??', 0.12],
+  ['  public Booking Get(int id) {', 0], ['    var conn = new SqlConnection(Config.Conn);', 0],
+  ['    // var conn2 = new SqlConnection(Config.ConnOld);', 0.18], ['    return BookingRepo.Get(conn, id);', 0], ['  }', 0],
+  ['  public Booking GetBooking(int id) { return Get(id); }', 0.28], ['  public Booking GetBookingById(int id) { return Get(id); }', 0.32],
+  ['  public Booking GetBookingV2(int id) {', 0.38], ['    var b = Get(id); if (b == null) return null; return b;', 0.38], ['  }', 0.38],
+  ['  public void Save(Booking b) {', 0], ['    Validate(b); Validate(b); // just in case', 0.48], ['    Validate(b);', -0.48],
+  ['    BookingRepo.Save(b);', 0], ['  }', 0], ['  [Obsolete] public void SaveOld(Booking b) { SaveV1(b); }', 0.56],
+  ['  private bool Validate(Booking b) => b?.Guests > 0;', 0], ['  // public void Export() {', 0.64], ['  //   ExcelExporter.Run(this);', 0.64], ['  // }', 0.64],
+  ['  public decimal Price(Booking b) => Pricing.For(b);', 0], ['  public decimal PriceLegacy(Booking b) => Pricing.Old(b);', 0.72], ['}', 0],
+];
+let n = 0;
+const rows = SRC.map(([code, at]) => {
+  const gone = at > 0;
+  if (!gone) n++;
+  return { code, at, gone, n: gone ? '' : String(n) };
+});
+const removed = rows.filter((r) => r.gone).length;
+---
+<section class="cl" data-scrub="clean" aria-label="How a cleanup works">
+  <div class="cl__stage">
+    <div class="wrap cl__wrap">
+      <div class="cl__grid">
+        <div class="cl__side">
+          <p class="in-sechead__path cl__path">~/<b>cleanup</b> · one file, five days</p>
+          <h2 class="cl__h">Watch one file get smaller.</h2>
+          <p class="cl__dek">Keep scrolling. Dead code goes, duplicates merge, and every change is pinned by a check that still passes.</p>
+          <div class="cl__meter">
+            <span class="cl__lab">lines in the codebase · illustrative</span>
+            <span class="cl__count" data-cl="count">141,880</span>
+            <div class="cl__track" aria-hidden="true"><i data-cl="bar" style="width: 35.5%"></i></div>
+            <span class="cl__day" data-cl="day">day 5 · behaviour unchanged, every check green</span>
+          </div>
+          <a class="in-link" href="/services/codebase-cleanup/">How a cleanup works, day by day</a>
+        </div>
+        <div class="cl__panel">
+          <div class="cl__bar"><span>src/Booking/BookingManager.cs</span><span><span data-cl="removed">{removed}</span> lines removed · checks green</span></div>
+          <div class="cl__code" tabindex="0" role="region" aria-label="Illustrative C# file after the cleanup">
+            {rows.map((r) => (
+              <div class:list={['cl__ln', r.at < 0 && 'cl__ln--add', r.gone && 'cl__ln--gone']} data-at={r.at}><span class="cl__n">{r.n}</span><span class="cl__t">{r.code}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>import "../scripts/cleanup.ts";</script>
