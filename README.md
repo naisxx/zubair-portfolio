@@ -17,6 +17,6 @@ node qa/check.mjs                # behaviour checks (no-JS, currency, theme, mot
 - Design CSS (`tokens.css`, `bundle.css`, `site.css`, `menu.css`) is as delivered; production additions are in `src/styles/fixes.css`.
 - Placeholders: `PLACEHOLDERS.md`.
 
-Pages: `/`, `/services/codebase-cleanup/`, `/case-studies/leisure-booking/`, `/free-read/` (server-rendered), `/free-read/thanks/` (server-rendered), `POST /api/free-read`.
+Pages: `/`, `/services/codebase-cleanup/`, `/case-studies/` (index, filter chips), `/case-studies/<slug>/` (one route driven by the `case-studies` content collection in `src/content/case-studies/*.md`; `draft: true` studies are never built; `/case-studies/leisure-booking` redirects to the leisure-membership-modernisation study), `/free-read/` (server-rendered), `/free-read/thanks/` (server-rendered), `POST /api/free-read`.
 QA scripts (server must be running; set BASE=http://localhost:PORT): `qa/check.mjs` (home), `qa/check-offer.mjs`, `qa/check-vt.mjs`, `qa/check-free.mjs`, `qa/links.mjs`.
 Per-page screenshots, comparison images and diff logs: `qa/<page>/`.
