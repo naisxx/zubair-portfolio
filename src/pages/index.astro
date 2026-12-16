@@ -3,7 +3,6 @@ import CaseVtStyle from '../components/CaseVtStyle.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Price from '../components/Price.astro';
-import FounderPhoto from '../components/FounderPhoto.astro';
 import CaseCard from '../components/CaseCard.astro';
 import { freeReadHref, caseHref, ext, readinessHref } from '../settings';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
@@ -160,20 +159,23 @@ const offers = [
     <div class="wrap">
       <SectionHead path="about" meta="founder-led" word="Founder" />
       <div class="founder" id="founder">
-        <div data-reveal>
-          <FounderPhoto />
-          <p class="portrait__cap"><span>Zubair Noor</span><span>hover: original</span></p>
-        </div>
-        <div data-reveal style="--d: 150ms">
-          <div class="founder__text">
-            <p>I'm Zubair. For 15 years I've taken over enterprise codebases that other teams left behind: systems older than some of the people maintaining them.</p>
-            <p>I started Inherit because the hardest part was never the code. It was knowing what to keep. I lead every engagement myself, with three full-time engineers who do the work alongside me.</p>
-          </div>
+        <div class="founder__text" data-reveal>
+          <p>I'm Zubair Noor, the founder of Inherit. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.</p>
+          <p>I have worked in software for more than 16 years: nearly nine inside a group of established vertical-software businesses, where I led distributed teams of up to 30, and twelve years designing public-sector systems. I also build AI automations, workflows and agents that are in production use.</p>
+          <p>Inherit is founder-led. I lead every engagement myself, with a senior architect and three full-time engineers behind me. We are a small studio, not an agency.</p>
           <div class="founder__foot">
             <p class="in-note">Read before we touch. It's the one rule we've never broken.<span class="in-note__by">founder</span></p>
-            <a class="in-link" href="#founder">More about us</a>
+            <a class="in-link" href={ext.linkedin} data-placeholder="linkedin">Zubair on LinkedIn</a>
           </div>
         </div>
+        <dl class="founder__facts" data-reveal style="--d: 150ms">
+          <div><dt>Based in</dt><dd>Karachi (PKT, UTC+5)</dd></div>
+          <div><dt>Clients in</dt><dd>Europe; Australia from 26 January 2027</dd></div>
+          <div><dt>In software</dt><dd>16+ years</dd></div>
+          <div><dt>Led</dt><dd>Distributed teams of up to 30</dd></div>
+          <div><dt>Public sector</dt><dd>12 years designing systems</dd></div>
+          <div><dt>Team</dt><dd>Senior architect and three full-time engineers</dd></div>
+        </dl>
       </div>
     </div>
   </section>

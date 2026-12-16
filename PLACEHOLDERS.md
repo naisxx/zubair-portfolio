@@ -13,7 +13,6 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | `[Project name]` | Open-source card heading (unmarked) | project name |
 | `[open-source legacy .NET application]` | Open-source card description | target application |
 | `[N]` x3 | Open-source card stats (unmarked) | tools exposed, tests, stars |
-| Founder photo | Founder section | grey "Founder photo" slot; no asset supplied. Replace the `[data-picture-slot]` div with a 1-bit dithered image + original (hover). |
 | `hello@[domain]` | Footer, contact column (unmarked) | email (settings.ts `studio.email`) |
 | `[Legal entity name]` | Footer bottom bar (unmarked) | "© 2027 [Legal entity name]" (settings.ts) |
 | External `#` links | See "Remaining `#` links" below | profiles not yet known |
@@ -49,7 +48,6 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 |---|---|
 | Domain | `astro.config.mjs` `site` / `SITE_URL`; build warns while it is `example.com`, fails with `STRICT=1` |
 | og:image | Not set; needs a 1200 x 627 image per page |
-| Founder photo | Add `src/assets/founder.jpg` (or .png/.webp); until then the grey "Founder photo" slot shows |
 
 ## Confirmed by Zubair 2026-12-16
 
@@ -147,7 +145,7 @@ Case-study values. Each value below began as a conservative round number consist
 
 ## Resolved: founder name (INH-8)
 
-Founder is Zubair Noor. Filled with "Zubair Noor" / "Zubair": Home founder photo caption, Home founder paragraph 1 ("I'm Zubair."), free-read sample-document signature, legal page responsible person. No founder-name placeholders remain.
+Founder is Zubair Noor. Filled with "Zubair Noor" / "Zubair": Home founder paragraph 1 ("I'm Zubair."), free-read sample-document signature, legal page responsible person. No founder-name placeholders remain.
 
 ## Remaining `#` links (external profiles, not yet known)
 

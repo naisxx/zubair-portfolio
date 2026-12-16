@@ -80,13 +80,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .oss__links { display: flex; gap: 24px; flex-wrap: wrap; }
 
 /* ---------- Founder ---------- */
-.founder { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 64px; align-items: start; margin-top: 72px; }
-.portrait { position: relative; border-radius: var(--radius-md); overflow: hidden; }
-.portrait [data-picture-slot] { filter: grayscale(1) contrast(1.35) brightness(1.05); transition: filter var(--dur-base) var(--ease-out); }
-.portrait__dither { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at center, transparent 0 0.9px, var(--paper) 1.2px); background-size: 4px 4px; mix-blend-mode: normal; opacity: 0.55; transition: opacity var(--dur-base) var(--ease-out); }
-.portrait:hover .portrait__dither, .portrait:focus-within .portrait__dither { opacity: 0; }
-.portrait:hover [data-picture-slot] { filter: none; }
-.portrait__cap { display: flex; justify-content: space-between; font: 400 12px/1 var(--font-mono); color: var(--ink-muted); margin-top: 12px; }
+.founder { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; margin-top: 72px; }
+.founder__facts { margin: 0; border-top: 1px solid var(--rule); }
+.founder__facts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.founder__facts dt { font: 400 12px/1.6 var(--font-mono); color: var(--ink-muted); }
+.founder__facts dd { margin: 0; font-size: 16px; line-height: 1.5; }
 .founder__text { font-size: 22px; line-height: 1.55; max-width: 32em; }
 .founder__text p + p { margin-top: 20px; }
 .founder__foot { display: flex; gap: 48px; align-items: start; margin-top: 40px; flex-wrap: wrap; }
@@ -310,6 +308,5 @@ html[data-vt="theme"]::view-transition-new(root) { z-index: 2; }
 .foot__theme { font: 400 16px/1.4 var(--font-sans); background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--border-control); text-underline-offset: 3px; }
 .foot__theme:hover { color: var(--accent); }
 .price__cur { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
-.portrait__dither { background-image: radial-gradient(circle at center, transparent 0 0.9px, var(--paper) 1.2px); }
 @media (max-width: 1240px) { .in-switch__txt { display: none; } }
 @media (max-width: 767px) { .site .prefs .in-switch { display: none; } .iconbtn { width: 44px; height: 44px; } }
