@@ -1,0 +1,850 @@
+{
+ "heroSequence": [],
+ "heroEndAnimsRunning": 0,
+ "penSectionsInitial": [
+  {
+   "i": 0,
+   "top": 137,
+   "inView": false
+  },
+  {
+   "i": 1,
+   "top": 1537,
+   "inView": false
+  },
+  {
+   "i": 2,
+   "top": 2138,
+   "inView": false
+  },
+  {
+   "i": 3,
+   "top": 2440,
+   "inView": false
+  },
+  {
+   "i": 4,
+   "top": 5686,
+   "inView": false
+  },
+  {
+   "i": 5,
+   "top": 5789,
+   "inView": false
+  },
+  {
+   "i": 6,
+   "top": 6526,
+   "inView": false
+  },
+  {
+   "i": 7,
+   "top": 8728,
+   "inView": false
+  }
+ ],
+ "penOnce": {
+  "markedWhenScrolledTo": true,
+  "restartedOnReturn": 0
+ },
+ "cleanupGeo": {
+  "top": 2910.984375,
+  "h": 2301,
+  "stageH": 780,
+  "pos": "sticky",
+  "stickyTop": "64px"
+ },
+ "cleanupRows": [
+  {
+   "count": "400,212",
+   "bar": "100%",
+   "day": "cleanup · day 1 of 5",
+   "removed": "0",
+   "stageTop": 141,
+   "visibleRows": 26,
+   "numbered": 26,
+   "lastNum": "26",
+   "seqOK": true,
+   "struck": 0,
+   "scrollY": 2771,
+   "monotonic": true,
+   "p": -0.05
+  },
+  {
+   "count": "400,212",
+   "bar": "100%",
+   "day": "cleanup · day 1 of 5",
+   "removed": "0",
+   "stageTop": 65,
+   "visibleRows": 26,
+   "numbered": 26,
+   "lastNum": "26",
+   "seqOK": true,
+   "struck": 0,
+   "scrollY": 2847,
+   "monotonic": true,
+   "p": 0
+  },
+  {
+   "count": "336,009",
+   "bar": "84%",
+   "day": "cleanup · day 1 of 5",
+   "removed": "0",
+   "stageTop": 64,
+   "visibleRows": 26,
+   "numbered": 26,
+   "lastNum": "26",
+   "seqOK": true,
+   "struck": 1,
+   "scrollY": 2999,
+   "monotonic": true,
+   "p": 0.1
+  },
+  {
+   "count": "246,059",
+   "bar": "61.5%",
+   "day": "cleanup · day 2 of 5",
+   "removed": "2",
+   "stageTop": 64,
+   "visibleRows": 24,
+   "numbered": 24,
+   "lastNum": "24",
+   "seqOK": true,
+   "struck": 3,
+   "scrollY": 3227,
+   "monotonic": true,
+   "p": 0.25
+  },
+  {
+   "count": "189,337",
+   "bar": "47.3%",
+   "day": "cleanup · day 3 of 5",
+   "removed": "4",
+   "stageTop": 64,
+   "visibleRows": 22,
+   "numbered": 22,
+   "lastNum": "22",
+   "seqOK": true,
+   "struck": 8,
+   "scrollY": 3455,
+   "monotonic": true,
+   "p": 0.4
+  },
+  {
+   "count": "166,199",
+   "bar": "41.6%",
+   "day": "cleanup · day 3 of 5",
+   "removed": "8",
+   "stageTop": 64,
+   "visibleRows": 18,
+   "numbered": 18,
+   "lastNum": "18",
+   "seqOK": true,
+   "struck": 9,
+   "scrollY": 3607,
+   "monotonic": true,
+   "p": 0.5
+  },
+  {
+   "count": "147,786",
+   "bar": "37%",
+   "day": "cleanup · day 4 of 5",
+   "removed": "9",
+   "stageTop": 64,
+   "visibleRows": 18,
+   "numbered": 17,
+   "lastNum": "17",
+   "seqOK": true,
+   "struck": 10,
+   "scrollY": 3836,
+   "monotonic": true,
+   "p": 0.65
+  },
+  {
+   "count": "142,257",
+   "bar": "35.6%",
+   "day": "cleanup · day 5 of 5",
+   "removed": "13",
+   "stageTop": 64,
+   "visibleRows": 14,
+   "numbered": 14,
+   "lastNum": "14",
+   "seqOK": true,
+   "struck": 14,
+   "scrollY": 4064,
+   "monotonic": true,
+   "p": 0.8
+  },
+  {
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "cleanup · day 5 of 5",
+   "removed": "14",
+   "stageTop": 64,
+   "visibleRows": 13,
+   "numbered": 13,
+   "lastNum": "13",
+   "seqOK": true,
+   "struck": 14,
+   "scrollY": 4216,
+   "monotonic": true,
+   "p": 0.9
+  },
+  {
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stageTop": 64,
+   "visibleRows": 13,
+   "numbered": 13,
+   "lastNum": "13",
+   "seqOK": true,
+   "struck": 14,
+   "scrollY": 4292,
+   "monotonic": true,
+   "p": 0.95
+  },
+  {
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stageTop": 64,
+   "visibleRows": 13,
+   "numbered": 13,
+   "lastNum": "13",
+   "seqOK": true,
+   "struck": 14,
+   "scrollY": 4368,
+   "monotonic": true,
+   "p": 1
+  },
+  {
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stageTop": -88,
+   "visibleRows": 13,
+   "numbered": 13,
+   "lastNum": "13",
+   "seqOK": true,
+   "struck": 14,
+   "scrollY": 4520,
+   "monotonic": true,
+   "p": 1.1
+  }
+ ],
+ "bandTimeline": [
+  {
+   "ms": 200,
+   "inAttr": true,
+   "clip": "inset(0.530462% 0px 0p",
+   "words": [
+    1,
+    1,
+    0.96,
+    0.8
+   ],
+   "cmdW": 10,
+   "cmdClipW": "0px",
+   "stamp": "matrix(2.37664, -0.334015, 0.3",
+   "stampOp": "0"
+  },
+  {
+   "ms": 700,
+   "inAttr": true,
+   "clip": "inset(0px)",
+   "words": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "cmdW": 96,
+   "cmdClipW": "86.3906px",
+   "stamp": "matrix(2.37664, -0.334015, 0.3",
+   "stampOp": "0"
+  },
+  {
+   "ms": 1300,
+   "inAttr": true,
+   "clip": "inset(0px)",
+   "words": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "cmdW": 258,
+   "cmdClipW": "248.391px",
+   "stamp": "matrix(2.37664, -0.334015, 0.3",
+   "stampOp": "0"
+  },
+  {
+   "ms": 1900,
+   "inAttr": true,
+   "clip": "inset(0px)",
+   "words": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "cmdW": 377,
+   "cmdClipW": "367.188px",
+   "stamp": "matrix(1.17635, -0.165325, 0.1",
+   "stampOp": "0.865779"
+  },
+  {
+   "ms": 2300,
+   "inAttr": true,
+   "clip": "inset(0px)",
+   "words": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "cmdW": 377,
+   "cmdClipW": "367.188px",
+   "stamp": "matrix(0.990268, -0.139173, 0.",
+   "stampOp": "1"
+  },
+  {
+   "ms": 2700,
+   "inAttr": true,
+   "clip": "inset(0px)",
+   "words": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "cmdW": 377,
+   "cmdClipW": "367.188px",
+   "stamp": "matrix(0.990268, -0.139173, 0.",
+   "stampOp": "1"
+  },
+  {
+   "ms": 3500,
+   "inAttr": true,
+   "clip": "inset(0px)",
+   "words": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "cmdW": 377,
+   "cmdClipW": "367.188px",
+   "stamp": "matrix(0.990268, -0.139173, 0.",
+   "stampOp": "1"
+  },
+  {
+   "ms": 5000,
+   "inAttr": true,
+   "clip": "inset(0px)",
+   "words": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "cmdW": 377,
+   "cmdClipW": "367.188px",
+   "stamp": "matrix(0.990268, -0.139173, 0.",
+   "stampOp": "1"
+  }
+ ],
+ "cta": {
+  "color": "rgb(11, 107, 89)",
+  "bg": "rgb(244, 242, 236)",
+  "iColor": "rgb(244, 242, 236)",
+  "iBg": "rgb(11, 107, 89)",
+  "h": 60
+ },
+ "ctaContrast": {
+  "label": 5.75,
+  "arrow": 5.75
+ },
+ "bandColors": {
+  "bg": "rgb(11, 107, 89)",
+  "words": "rgb(244, 242, 236)",
+  "body": "rgb(211, 235, 226)",
+  "promises": "rgb(244, 242, 236)",
+  "stampC": "rgb(6, 38, 31)",
+  "stampB": "rgb(92, 214, 178)"
+ },
+ "bandContrast": {
+  "words": 5.75,
+  "body": 5.14,
+  "promises": 5.75,
+  "stamp": 8.98
+ },
+ "final": {
+  "motionOff-1440": {
+   "hidden": [
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ]
+   ],
+   "hiddenCount": 6,
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stagePos": "static",
+   "secH": 752,
+   "goneVisible": 0,
+   "bandPanelClip": "none",
+   "wordsOp": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "stampOp": "1",
+   "stampTf": "matrix(0.990268, -0.139173, 0.139173, 0.990268, 0, 0)",
+   "cmdW": 377,
+   "overflowX": 0
+  },
+  "reduced-1440": {
+   "hidden": [
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ]
+   ],
+   "hiddenCount": 6,
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stagePos": "static",
+   "secH": 752,
+   "goneVisible": 0,
+   "bandPanelClip": "none",
+   "wordsOp": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "stampOp": "1",
+   "stampTf": "matrix(0.990268, -0.139173, 0.139173, 0.990268, 0, 0)",
+   "cmdW": 377,
+   "overflowX": 0
+  },
+  "jsOff-1440": {
+   "hidden": [
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ]
+   ],
+   "hiddenCount": 6,
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stagePos": "static",
+   "secH": 752,
+   "goneVisible": 0,
+   "bandPanelClip": "none",
+   "wordsOp": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "stampOp": "1",
+   "stampTf": "matrix(0.990268, -0.139173, 0.139173, 0.990268, 0, 0)",
+   "cmdW": 377,
+   "overflowX": 0
+  },
+  "motionOff-390": {
+   "hidden": [
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ]
+   ],
+   "hiddenCount": 6,
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stagePos": "static",
+   "secH": 1201,
+   "goneVisible": 0,
+   "bandPanelClip": "none",
+   "wordsOp": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "stampOp": "1",
+   "stampTf": "matrix(0.990268, -0.139173, 0.139173, 0.990268, 0, 0)",
+   "cmdW": 296,
+   "overflowX": 0
+  },
+  "reduced-390": {
+   "hidden": [
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ]
+   ],
+   "hiddenCount": 6,
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stagePos": "static",
+   "secH": 1201,
+   "goneVisible": 0,
+   "bandPanelClip": "none",
+   "wordsOp": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "stampOp": "1",
+   "stampTf": "matrix(0.990268, -0.139173, 0.139173, 0.990268, 0, 0)",
+   "cmdW": 296,
+   "overflowX": 0
+  },
+  "jsOff-390": {
+   "hidden": [
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ],
+    [
+     "w2",
+     "opacity 0.85"
+    ]
+   ],
+   "hiddenCount": 6,
+   "count": "141,880",
+   "bar": "35.5%",
+   "day": "day 5 · behaviour unchanged, every check green",
+   "removed": "14",
+   "stagePos": "static",
+   "secH": 1086,
+   "goneVisible": 0,
+   "bandPanelClip": "none",
+   "wordsOp": [
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "stampOp": "1",
+   "stampTf": "matrix(0.990268, -0.139173, 0.139173, 0.990268, 0, 0)",
+   "cmdW": 296,
+   "overflowX": 0
+  }
+ },
+ "phone": {
+  "overflowX": 0,
+  "offscreen": [
+   " 405-755",
+   " -365--15",
+   " 405-755",
+   " -365--15",
+   "loud__stamp -155-435"
+  ],
+  "clipped": [
+   "in-diffhead__sr",
+   "loud__panel"
+  ],
+  "stagePos": "static",
+  "secH": 1201,
+  "count": "141,880",
+  "stageTopsWhileScrolling": [
+   1,
+   -199,
+   -399
+  ],
+  "margin": {
+   "marginTopBelowDraft": true,
+   "marginLeft": 20,
+   "marginRight": 370
+  }
+ },
+ "fonts": [
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/caveat-latin-600-normal.zlTlWIYU.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/caveat-latin-600-normal.zlTlWIYU.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/caveat-latin-600-normal.zlTlWIYU.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/caveat-latin-600-normal.zlTlWIYU.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/caveat-latin-600-normal.zlTlWIYU.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/caveat-latin-600-normal.zlTlWIYU.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2",
+  "/_astro/ibm-plex-sans-latin-400-normal.CDDApCn2.woff2",
+  "/_astro/ibm-plex-sans-latin-600-normal.CuJfVYMP.woff2",
+  "/_astro/ibm-plex-sans-condensed-latin-600-normal.CRd5VyFf.woff2",
+  "/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2",
+  "/_astro/ibm-plex-mono-latin-500-normal.DCk7SIos.woff2",
+  "/_astro/ibm-plex-serif-latin-400-italic.BCf4TsCA.woff2"
+ ],
+ "caveatLoaded": [
+  "Caveat 600 loaded",
+  "Caveat 700 unloaded"
+ ],
+ "pages": {
+  "/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/case-studies/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/services/codebase-cleanup/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/services/codebase-takeover/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/services/ai-integration/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/services/upkeep/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/free-read/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/privacy/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/security/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/terms/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/legal/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  },
+  "/writing/": {
+   "status": 200,
+   "h1": 1,
+   "errs": 0
+  }
+ },
+ "thirdPartyRequests": []
+}
