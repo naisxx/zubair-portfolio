@@ -74,10 +74,15 @@ const words = els.filter((e) => e.dataset.reveal === 'word');
 const rest = els.filter((e) => e.dataset.reveal !== 'word');
 if (!('IntersectionObserver' in window)) els.forEach((e) => e.setAttribute('data-in', ''));
 else {
-  const io = new IntersectionObserver((en) => en.forEach((x) => {
-    if (x.isIntersecting) { x.target.setAttribute('data-in', ''); io.unobserve(x.target); }
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
-  rest.forEach((e) => io.observe(e));
+  const reveal = (en: IntersectionObserverEntry[], o: IntersectionObserver) => en.forEach((x) => {
+    if (x.isIntersecting) { x.target.setAttribute('data-in', ''); o.unobserve(x.target); }
+  });
+  // Timed sequences (pen marks and notes, the teal band) start only when their trigger is well inside the screen: with the generic
+  // zone (bottom 8%) they played out while barely visible and were finished before the reader got there (INH-19).
+  const timed = (e: HTMLElement) => e.dataset.reveal === 'pen' || e.dataset.reveal === 'band';
+  const io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+  const ioTimed = new IntersectionObserver(reveal, { rootMargin: '0px 0px -35% 0px', threshold: 0 });
+  rest.forEach((e) => (timed(e) ? ioTimed : io).observe(e));
   let pending = words.slice();
   let wtick = false;
   const checkWords = () => {
