@@ -1,4 +1,5 @@
 ---
+import CaseVtStyle from '../../components/CaseVtStyle.astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Price from '../../components/Price.astro';
@@ -32,6 +33,7 @@ const industry = d.industry.replace(/\s*\(.*\)$/, '');
   path={`/case-studies/${d.slug}/`}
   progress
 >
+  <CaseVtStyle />
   <section class="phead casehead" style={`view-transition-name: case-${d.slug}`}>
     <div class="wrap">
       <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/case-studies/">case-studies</a>/<b>{d.slug}.md</b></p>

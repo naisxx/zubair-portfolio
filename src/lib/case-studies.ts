@@ -21,6 +21,6 @@ export async function getRoutableCaseStudies(): Promise<CaseStudy[]> {
 export const featuredSlugs = order.slice(0, 3);
 export const caseHref = (slug: string) => `/case-studies/${slug}/`;
 export const offerFilter = (tag: string) => tag.toLowerCase().replace(/\s+/g, '-');
-// File-tab label on cards, e.g. "takeover / attractions-venue-takeover.md"
-export const caseTab = (s: CaseStudy) => `${offerFilter(s.data.offer_tag)} / ${s.data.slug}.md`;
+// File-tab label on cards, e.g. "attractions-venue-takeover.md" (the offer prefix no longer fits the longest slugs at 1440)
+export const caseTab = (s: CaseStudy) => `${s.data.slug}.md`;
 export const metaLine = (s: CaseStudy) => `${s.data.industry.replace(/\s*\(.*\)$/, '')} · ${s.data.loc.replace(/\s*across systems/, '')} · ${s.data.age_years} yrs`;

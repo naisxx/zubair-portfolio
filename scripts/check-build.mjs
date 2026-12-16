@@ -26,10 +26,11 @@ const DRAFTS = ['ai-agents-data-software']; // keep in step with `draft: true` i
 const problems = [];
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
 const htmlFiles = [];
-const collect = (d) => { for (const f of readdirSync(d)) { const p = `${d}/${f}`; if (statSync(p).isDirectory()) collect(p); else if (f.endsWith('.html')) htmlFiles.push(p); } };
+const collect = (d) => { for (const f of readdirSync(d)) { const p = `${d}/${f}`; if (statSync(p).isDirectory()) collect(p); else if (/\.(html|css|js|mjs)$/.test(f) && !p.includes('dist/server')) htmlFiles.push(p); } };
 collect('dist/client');
 for (const p of htmlFiles) {
   const html = readFileSync(p, 'utf8');
+  if (!p.endsWith('.html')) { for (const re of FORBIDDEN) if (re.test(html)) problems.push(`${p}: forbidden name ${re}`); for (const slug of DRAFTS) if (html.includes(slug)) problems.push(`${p}: draft study "${slug}" referenced`); continue; }
   for (const re of FORBIDDEN) if (re.test(html)) problems.push(`${p}: forbidden name ${re}`);
   for (const slug of DRAFTS) if (html.includes(slug)) problems.push(`${p}: draft study "${slug}" referenced`);
   let scope = null;
