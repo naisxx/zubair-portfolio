@@ -4,6 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Price from '../components/Price.astro';
 import CaseCard from '../components/CaseCard.astro';
+import PenFilter from '../components/pen/PenFilter.astro';
+import PenStrike from '../components/pen/PenStrike.astro';
+import PenInsert from '../components/pen/PenInsert.astro';
+import PenUnderline from '../components/pen/PenUnderline.astro';
+import PenCircle from '../components/pen/PenCircle.astro';
+import PenTick from '../components/pen/PenTick.astro';
+import PenArrow from '../components/pen/PenArrow.astro';
+import PenNote from '../components/pen/PenNote.astro';
+import caveat6 from '../styles/fonts/caveat-latin-600-normal.woff2?url';
 import { freeReadHref, caseHref, ext, readinessHref } from '../settings';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
 
@@ -33,27 +42,32 @@ const offers = [
   path="/"
 >
   <CaseVtStyle slot="head" />
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div>
-        <p class="hero__eyebrow">legacy and AI-built codebases</p>
-        <h1 class="in-diffhead"><span aria-hidden="true">We </span><del aria-hidden="true">rewrite</del> <ins aria-hidden="true">take over</ins><span aria-hidden="true"> the codebases other teams left behind.</span><span class="in-diffhead__sr">We take over the codebases other teams left behind.</span></h1>
-        <p class="hero__sub" data-reveal style="--d: 300ms">A senior architect and three full-time engineers who make legacy and AI-built software clean, agent-ready, or correctly valued. Fixed prices. Paid on results.</p>
-        <div class="hero__ctas" data-reveal style="--d: 450ms">
+  <link slot="head" rel="preload" as="font" type="font/woff2" href={caveat6} crossorigin>
+  <PenFilter />
+  <section class="h2x">
+    <div class="wrap h2x__grid" data-reveal="pen">
+      <div class="h2x__draft">
+        <p class="h2x__path">~/index.md · draft 3 · reviewed by the founder</p>
+        <h1 class="h2x__h"><span class="in-diffhead__sr">We take over the codebases other teams left behind.</span><span aria-hidden="true">We <PenStrike at={300} reveal={false}>rewrite<PenInsert text="take over" at={1100} /></PenStrike> the codebases other teams <PenUnderline at={2200} reveal={false}>left behind.</PenUnderline></span></h1>
+        <p class="h2x__sub">A senior architect and three full-time engineers who make legacy and AI-built software clean, agent-ready, or correctly valued. <PenCircle at={3300} padX={16} padY={8} reveal={false} class="h2x__promise">Fixed prices. Paid on results.</PenCircle></p>
+        <ul class="h2x__facts" aria-label="How we work">
+          <li>read-only access<PenTick at={4400} /></li>
+          <li>under NDA<PenTick at={4600} /></li>
+          <li>no production data<PenTick at={4800} /></li>
+        </ul>
+        <div class="h2x__ctas">
           <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
           <a class="in-link" href="#cases">See the case studies</a>
         </div>
       </div>
-      <div data-reveal style="--d: 200ms">
-        <p class="hero__proof-label"><span>$ git log --oneline</span><span>track record</span></p>
-        <div class="in-log" role="list" aria-label="Track record" data-reveal="log" style="--d: 0ms">
-          <div class="in-log__row" role="listitem"><span class="in-log__hash">a41f2c9</span><span class="in-log__sign" aria-hidden="true">·</span><span><span class="in-log__num">15 years</span> of enterprise codebase takeovers</span></div>
-          <div class="in-log__row in-log__row--add" role="listitem"><span class="in-log__hash">7be0d13</span><span class="in-log__sign"><span aria-hidden="true">+</span><span class="sr">added:</span></span><span><span class="in-log__num ph">[N]</span> codebases taken over</span></div>
-          <div class="in-log__row in-log__row--add" role="listitem"><span class="in-log__hash">c2290ae</span><span class="in-log__sign"><span aria-hidden="true">+</span><span class="sr">added:</span></span><span><span class="in-log__num ph">[N]</span> lines of legacy code maintained</span></div>
-          <div class="in-log__row in-log__row--del" role="listitem"><span class="in-log__hash">e91b07f</span><span class="in-log__sign"><span aria-hidden="true">−</span><span class="sr">removed:</span></span><span>production data copied: <span class="in-log__num">none, ever</span></span></div>
-          <div class="in-log__row" role="listitem"><span class="in-log__hash">03dd5e1</span><span class="in-log__sign" aria-hidden="true">·</span><span>Europe · CET overlap daily</span></div>
-        </div>
-      </div>
+      <aside class="h2x__margin" aria-label="Notes from the founder">
+        <p class="h2x__label">// review notes</p>
+        <PenNote size={31} rot={-2} at={1500} dur={900}>Nobody rewrites a 15-year-old system and keeps their weekends.</PenNote>
+        <PenNote size={31} rot={1.5} at={2700} dur={800}><PenArrow dir="left" at={2600} />the whole business, in two words</PenNote>
+        <PenNote size={31} rot={-1.5} at={3900} dur={900}>In writing, before we start. Miss the target, pay less.</PenNote>
+        <PenNote size={31} rot={2} at={5000} dur={900}>We read before we touch. Always.</PenNote>
+        <PenNote size={38} rot={-3} at={5700} dur={900} align="right">Zubair</PenNote>
+      </aside>
     </div>
   </section>
 
