@@ -137,3 +137,11 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 @media (min-width: 768px) and (max-width: 1024px), (min-width: 1200px) {
   .deliv--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
 }
+
+/* INH-18: case cards in a row share one height; divider, number, label and "Read" sit on the same baseline across cards */
+.cards3 > [data-case-card] { display: flex; }
+.cards3 > [data-case-card] > .in-case { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.cards3 > [data-case-card] .in-case__body { flex: 1; display: flex; flex-direction: column; }
+.cards3 > [data-case-card] .in-case__foot { margin-top: auto; }
+.cards3 > [data-case-card] .in-case__title { margin-bottom: 0; }
+.cards3 > [data-case-card] .in-case__metric small { min-height: 2.8em; } /* reserve two label lines so number and "Read" align across cards */
