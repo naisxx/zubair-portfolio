@@ -17,7 +17,7 @@
 .loud[data-in] .loud__cmd { animation: loud-type 1400ms steps(34, end) 900ms forwards; }
 @keyframes loud-type { to { width: 34ch; } }
 .loud__body { margin: 0; font-size: 20px; line-height: 1.55; color: #D3EBE2; }
-.loud__stamp { --st-w: 7px; --st-r: 22px; display: inline-block; margin-top: 40px; padding: 12px 24px; font: 500 28px/1 var(--font-mono); letter-spacing: 0.12em; opacity: 0; }
+.loud__stamp { display: inline-block; padding: 12px 24px; font: 500 28px/1 var(--font-mono); letter-spacing: 0.12em; opacity: 0; }
 .loud__promises { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin: 72px 0 0; padding: 18px 0 0; list-style: none; border-top: 1px solid rgba(244,242,236,0.35); font: 400 14px/1.4 var(--font-mono); }
 .loud__cta { display: inline-flex; align-items: center; gap: 12px; padding: 14px 14px 14px 24px; border-radius: 999px; background: #F4F2EC; color: #0B6B59 !important; font-weight: 600; font-size: 16px; text-decoration: none; }
 .loud__cta:hover { background: #fff; }

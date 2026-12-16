@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INH-19 B - cartoon sticker mock</title>
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url("../../../src/styles/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"IBM Plex Mono";src:url("../../../src/styles/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400}
+:root{--font-mono:"IBM Plex Mono",ui-monospace,monospace}
+[data-theme=light]{--paper:#F4F2EC;--paper-raised:#FBFAF6;--ink:#141714;--rule:#D8D4C9}
+[data-theme=dark]{--paper:#0F1311;--paper-raised:#161B18;--ink:#ECEAE3;--rule:#29312D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#ddd}
+h2.lab{margin:0;padding:12px 24px;font:500 14px var(--font-mono);background:#222;color:#fff}
+.sec{background:var(--paper);color:var(--ink);padding:36px 40px;overflow:hidden}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:34px}
+.cap{font:400 12px var(--font-mono);opacity:.75;margin:0 0 10px;flex-basis:100%}
+.stack{position:relative;width:min(420px,100%);height:210px;margin:20px 0 40px 28px;background:var(--paper-raised);border:1px solid var(--rule);border-radius:10px}
+.stack .in-stamp{position:absolute;z-index:2}
+.side{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.band{background:#0B6B59;color:#F4F2EC;padding:48px 40px 56px;overflow:hidden}
+.band p{margin:0 0 14px;font:600 64px/1 system-ui;letter-spacing:-.03em}
+/* existing loud.css base (unchanged) */
+.loud__stamp{display:inline-block;padding:12px 24px;font:500 28px/1 var(--font-mono);letter-spacing:.12em}
+/* existing site.css:315 phone rule */
+@media(max-width:600px){.stack .in-stamp{left:-8px!important;right:auto!important}.stack .in-stamp:not([style*="bottom"]){left:auto!important;right:-8px!important}}
+button{font:500 13px var(--font-mono);margin:12px 40px;padding:8px 14px}
+@media(max-width:600px){.sec,.band{padding-left:22px;padding-right:22px}.stack{margin-left:18px}.band p{font-size:44px}}
+/* ---------- Stamp: flat cartoon die-cut sticker (shared by .in-stamp and .loud__stamp) ---------- */
+.in-stamp, .loud__stamp {
+  --st-body: #5CD6B2; --st-ink: #06261F; --st-line: #06261F; --st-cut: #F4F2EC; --st-hl: #FFFFFF;
+  --st-b: 3px; --st-w: 5px; --st-o: 2px; --st-d: 4px; --st-r: 12px; --tilt: -4deg;
+  --st-shadow: var(--ink, #06261F); /* adapts: dark ink on light pages, light ink on the dark theme */
+  position: relative; box-sizing: border-box; margin: 3px 7px 7px 3px;
+  border: var(--st-b) solid var(--st-line); border-radius: var(--st-r);
+  background: var(--st-body); color: var(--st-ink); outline: 0;
+  box-shadow:
+    0 0 0 var(--st-w) var(--st-cut),
+    0 0 0 calc(var(--st-w) + var(--st-o)) var(--st-line),
+    var(--st-d) var(--st-d) 0 calc(var(--st-w) + var(--st-o)) var(--st-shadow);
+  transform: rotate(var(--tilt));
+}
+/* flat shine: one short stroke and one dot, solid white, no gradient */
+.in-stamp::before, .loud__stamp::before, .in-stamp::after, .loud__stamp::after {
+  content: ""; position: absolute; top: var(--st-hy, 3px); background: var(--st-hl); border-radius: 3px; pointer-events: none;
+}
+.in-stamp::before, .loud__stamp::before { left: var(--st-hx, 8px); width: var(--st-hw, 12px); height: var(--st-hh, 3px); }
+.in-stamp::after, .loud__stamp::after { left: calc(var(--st-hx, 8px) + var(--st-hw, 12px) + 5px); width: var(--st-hh, 3px); height: var(--st-hh, 3px); border-radius: 50%; }
+.loud__stamp { --st-b: 4px; --st-w: 8px; --st-o: 3px; --st-d: 6px; --st-r: 20px; --tilt: -8deg; --st-shadow: #06261F; --st-hy: 6px; --st-hx: 14px; --st-hw: 24px; --st-hh: 5px; margin: 40px 17px 17px 11px; }
+.in-stamp { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 9px 14px; font: 500 13px/1.1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.in-stamp small { font-size: 10px; letter-spacing: 0.04em; text-transform: none; opacity: 1; }
+/* stick-on: lifted with a long hard shadow, pressed flat (shadow collapses), snaps to rest. Trigger by adding .is-in */
+@keyframes st-press {
+  0%   { opacity: 0; transform: rotate(var(--tilt)) scale(1.16); box-shadow: 0 0 0 var(--st-w) var(--st-cut), 0 0 0 calc(var(--st-w) + var(--st-o)) var(--st-line), calc(var(--st-d) * 3) calc(var(--st-d) * 3) 0 calc(var(--st-w) + var(--st-o)) var(--st-shadow); }
+  15%  { opacity: 1; }
+  60%  { opacity: 1; transform: rotate(var(--tilt)) scale(.96); box-shadow: 0 0 0 var(--st-w) var(--st-cut), 0 0 0 calc(var(--st-w) + var(--st-o)) var(--st-line), 1px 1px 0 calc(var(--st-w) + var(--st-o)) var(--st-shadow); }
+  82%  { opacity: 1; transform: rotate(var(--tilt)) scale(1.03); }
+  100% { opacity: 1; transform: rotate(var(--tilt)) scale(1); box-shadow: 0 0 0 var(--st-w) var(--st-cut), 0 0 0 calc(var(--st-w) + var(--st-o)) var(--st-line), var(--st-d) var(--st-d) 0 calc(var(--st-w) + var(--st-o)) var(--st-shadow); }
+}
+.in-stamp.is-in, .loud[data-in] .loud__stamp { animation: st-press 520ms cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+
+</style></head><body>
+<button onclick="document.querySelectorAll('.in-stamp').forEach(e=>{e.classList.remove('is-in');void e.offsetWidth;e.classList.add('is-in')});var l=document.querySelector('.loud');l.removeAttribute('data-in');void l.offsetWidth;l.setAttribute('data-in','')">Replay stick-on</button>
+<h2 class="lab">Teal band (Home, .loud__stamp, fixed colours, light and dark theme)</h2>
+<div class="loud band" data-theme="light" data-in><p>FOUR WORDS<br>ON A BAND</p><span class="loud__stamp">READ-ONLY</span></div>
+<div class="loud band" data-theme="dark" data-in><p>SAME, DARK THEME</p><span class="loud__stamp">READ-ONLY</span></div>
+<h2 class="lab">Light paper (every .in-stamp instance)</h2>
+<div class="sec" data-theme="light">
+<p class="cap">Footer band (Footer.astro:16)</p>
+<div class="row"><span class="in-stamp" style="--tilt:-4deg">Read-only</span><span class="in-stamp" style="--tilt:3deg">Under NDA</span></div>
+<p class="cap">free-read hero docstack (index.astro:51-52, absolute)</p>
+<div class="stack"><span class="in-stamp" style="--tilt:-8deg;left:-36px;bottom:-18px">Read-only<small>access only</small></span><span class="in-stamp" style="--tilt:6deg;right:-16px;top:-18px">Under NDA</span></div>
+<p class="cap">Access section (index.astro:78)</p>
+<div class="row"><span class="in-stamp" style="--tilt:-3deg">No prod data<small>ever</small></span></div>
+<p class="cap">.fr-side sidebar (index.astro:141, 143)</p>
+<div class="side"><span class="in-stamp" style="--tilt:-4deg">Read-only<small>access only</small></span><span class="in-stamp" style="--tilt:3deg">Under NDA<small>ours or yours</small></span></div>
+</div>
+<h2 class="lab">Dark paper (every .in-stamp instance)</h2>
+<div class="sec" data-theme="dark">
+<p class="cap">Footer band (Footer.astro:16)</p>
+<div class="row"><span class="in-stamp" style="--tilt:-4deg">Read-only</span><span class="in-stamp" style="--tilt:3deg">Under NDA</span></div>
+<p class="cap">free-read hero docstack (index.astro:51-52, absolute)</p>
+<div class="stack"><span class="in-stamp" style="--tilt:-8deg;left:-36px;bottom:-18px">Read-only<small>access only</small></span><span class="in-stamp" style="--tilt:6deg;right:-16px;top:-18px">Under NDA</span></div>
+<p class="cap">Access section (index.astro:78)</p>
+<div class="row"><span class="in-stamp" style="--tilt:-3deg">No prod data<small>ever</small></span></div>
+<p class="cap">.fr-side sidebar (index.astro:141, 143)</p>
+<div class="side"><span class="in-stamp" style="--tilt:-4deg">Read-only<small>access only</small></span><span class="in-stamp" style="--tilt:3deg">Under NDA<small>ours or yours</small></span></div>
+</div>
+<script>document.querySelectorAll(".in-stamp").forEach(e=>e.classList.add("is-in"))</script></body></html>
