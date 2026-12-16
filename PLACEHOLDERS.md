@@ -195,3 +195,44 @@ Statements to confirm with a lawyer: 30-day deletion after the read (taken from 
 - Terms: "We take a limited number each month" removed (roadmap: about 3 free reads a month, which the free-read page already says).
 - Terms case-study sentence now matches the case index: "scale, stack and results are real; company names withheld". Confirm that wording against each case's confidentiality position.
 - Free-read page still says "We take three a month" (roadmap: "3 teams a month").
+
+## Home v2 (INH-17, in progress; steps 1 to 3 built)
+
+The v1 hero commit log (with its two `[N]` placeholders) was replaced by the red-pen hero in step 2, so those two rows no longer exist.
+
+### Optional later upgrades
+
+| Item | Where | Note |
+|---|---|---|
+| Handwritten signature | Hero margin (bottom note) and Founder section | Both render `Zubair` as live text in Caveat 600 (`<PenNote>`). No handwriting SVG exists. Optional later upgrade: a scan or trace of Zubair's real signature as an SVG, swapped in for the text. |
+| Cleanup numbers (step 4) | Cleanup section | 400,212 to 141,880 lines stay labelled "illustrative". Real figures could replace them if a published cleanup case study has them (none of the case studies in `src/content/case-studies/` is a cleanup case today). |
+| Case-card underline | Home Cases, first card | The design underlined "zero downtime" in a made-up takeover title. That phrase is not in any case study, so the underline sits on "without stopping" (from the leisure-membership title). Change via the `underline` prop in `index.astro`. |
+| Fonts | `src/styles/fonts/caveat-latin-{600,700}-normal.woff2`, licence `caveat-OFL-LICENSE.txt` | Self-hosted from the @fontsource/caveat devDependency (SIL OFL 1.1). Only 600 is used so far. |
+
+### Needs Zubair's approval
+
+Pen-note copy was built exactly as in the design and must be approved or edited by the founder. Nothing has been published.
+
+| # | Where | Copy | Flag |
+|---|---|---|---|
+| 1 | Hero margin note 1 | "Nobody rewrites a 15-year-old system and keeps their weekends." | Uses 15 years; the About copy says 16+ years of experience (a different fact, but check the wording). |
+| 2 | Hero margin note 2 (arrow) | "the whole business, in two words" | none |
+| 3 | Hero margin note 3 | "In writing, before we start. Miss the target, pay less." | Pay-on-results promise: confirm it is the real offer. |
+| 4 | Hero margin note 4 | "We read before we touch. Always." | none |
+| 5 | Hero signature and Founder signature | "Zubair" | Handwriting upgrade optional. |
+| 6 | Hero pills | "read-only access", "under NDA", "no production data" | "under NDA": see NDA findings below. |
+| 7 | Hero sub, circled | "Fixed prices. Paid on results." | "Paid on results" promise (same as #3). |
+| 8 | Symptoms card 02 note | "most of our calls right now" | **Possibly unsupported.** Inherit has not launched, so there are no calls yet. Rewrite or remove unless true. |
+| 9 | Services note + down arrow | "Not sure? Most teams start with the cleanup" | Implies a customer base; Inherit has no customers yet. Likely unsupported as written. |
+| 10 | Process step 01 note | "You can stop after this one. Really." | none |
+| 11 | Cases, first card underline | "without stopping" | Underline only, no new copy. |
+| 12 | Services row 02 circle | "from €3,500" | Price is a draft under test. |
+
+Still to add when steps 5 and 6 are built: the loud teal band body copy ("Send us your repo. You get a 2-page written read in 5 working days. Read-only access to a named account, under NDA, deleted within 30 days. No call needed unless you want one.") and its promise row ("read-only access · under NDA · no production data, ever · paid on results").
+
+### NDA / retention consistency check (flagged, NOT resolved)
+
+- **"deleted within 30 days"** (band body): conflicts with `/security/` Deletion, which says "deleted [retention period to confirm] after the read", and with `/privacy/` ("[retention period to confirm]"). No page commits to 30 days. Needs a decision, then all pages must match.
+- **"under NDA"** (hero pill, band, band promise row): consistent with `/security/`, `/privacy/`, `/terms/` and the free-read page, which all say work is under NDA. BUT the NDA text does not exist yet (`/security/#nda`: "[standard NDA text pending review]", "[NDA term]").
+- **Thanks page** (`/free-read/thanks/`): INH-5 QA removed its NDA and confirmation-email promise. It now says "We will reply by personal email... No confirmation email is sent automatically." It does not mention the NDA. The free-read page step 02 still says we reply "with read-only access instructions and the NDA", and the band says "No call needed"; neither is contradicted by thanks, but the thanks page is silent on the NDA while every other page promises it.
+- **"2-page written read in 5 working days"** (band body; also the design's step 01 text, which was not added to Home): no live page states a 5-day turnaround (INH-5 QA removed time promises; `/free-read/thanks/` makes none). Confirm before using it.
