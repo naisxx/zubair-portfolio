@@ -5,3 +5,5 @@ interface Props { text: string; at?: number; dur?: number }
 const { text, at = 0, dur = 700 } = Astro.props;
 ---
 <span class="pen pen-note h2x__ins" style={`--pk: ${at}ms; --pd: ${dur}ms`} aria-hidden="true">{text}</span>
+
+<script>import "../../scripts/pen.ts";</script>

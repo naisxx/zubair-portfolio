@@ -9,3 +9,5 @@ const css = `font-size: ${size}px; --pk: ${at}ms; --pd: ${dur}ms; transform: rot
 {reveal
   ? <span data-reveal="pen"><span class:list={['pen', 'pen-note', 'pen-note--block', cls]} style={css}><slot /></span></span>
   : <span class:list={['pen', 'pen-note', 'pen-note--block', cls]} style={css}><slot /></span>}
+
+<script>import "../../scripts/pen.ts";</script>

@@ -66,3 +66,12 @@ html:not(.js) .pen-note { clip-path: none !important; animation: none !important
 .pen-wrap { display: block; }
 .sechead-aside { display: flex; flex-direction: column; gap: 10px; max-width: 34ch; }
 .founder__sign { margin-top: 28px; }
+
+/* Line-by-line writing (src/scripts/pen.ts sets data-w, the per-line mask layers, --tot and --st) */
+@property --t { syntax: "<number>"; inherits: false; initial-value: 0; }
+.pen-note[data-w] { clip-path: none; }
+[data-reveal="pen"][data-in] .pen-note[data-w] { animation: pen-line var(--tot, 900ms) steps(var(--st, 18), end) var(--pk, 0ms) forwards; }
+@keyframes pen-line { to { --t: 1; } }
+.pen-note[data-done] { -webkit-mask-image: none !important; mask-image: none !important; }
+.in-motion-off .pen-note[data-w] { -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .pen-note[data-w] { -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; } }
