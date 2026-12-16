@@ -1,8 +1,11 @@
 ---
 // Circles a phrase with a loop that overshoots its start, plus a short second pass at the top right.
+// Each pass is its own SVG with a left-to-right clip-path wipe: stroke-dasharray + non-scaling-stroke leaves the left half
+// of the loop undrawn in Chrome, so the circle must not use dash drawing.
 // padX / padY: how far the loop sits outside the text box, in px.
 import '../../styles/pen.css';
 interface Props { at?: number; padX?: number; padY?: number; reveal?: boolean; class?: string; style?: string }
 const { at = 0, padX = 14, padY = 10, reveal = true, class: cls = '', style } = Astro.props;
+const box = `left: -${padX}px; top: -${padY}px; width: calc(100% + ${padX * 2}px); height: calc(100% + ${padY * 2}px); filter: url(#rough)`;
 ---
-<span class:list={['mark', cls]} data-reveal={reveal ? 'pen' : undefined} style={style}><slot /><svg class="pen-svg" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" style={`left: -${padX}px; top: -${padY}px; width: calc(100% + ${padX * 2}px); height: calc(100% + ${padY * 2}px); filter: url(#rough)`}><path class="w1" pathLength="1" d="M18 8 C55 -4 97 2 99 42 C101 80 70 99 40 96 C10 93 -2 72 2 46 C5 18 30 2 64 6 C74 7 82 10 88 16" style={`--pk: ${at}ms; --pd: 700ms`}></path><path class="w2" pathLength="1" d="M58 3 C88 6 101 28 98 54" style={`--pk: ${at + 500}ms; --pd: 300ms`}></path></svg></span>
+<span class:list={['mark', cls]} data-reveal={reveal ? 'pen' : undefined} style={style}><slot /><svg class="pen-svg" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" data-wipe="" style={`${box}; --pk: ${at}ms; --pd: 700ms`}><path class="w1" d="M18 8 C55 -4 97 2 99 42 C101 80 70 99 40 96 C10 93 -2 72 2 46 C5 18 30 2 64 6 C74 7 82 10 88 16"></path></svg><svg class="pen-svg" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none" data-wipe="" style={`${box}; --pk: ${at + 500}ms; --pd: 300ms`}><path class="w2" d="M58 3 C88 6 101 28 98 54"></path></svg></span>

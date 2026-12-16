@@ -127,7 +127,7 @@ const offers = [
       <div class="offers">
         {offers.map((o, i) => (
           <div data-reveal style={`--d: ${i * 80}ms`}><a class="in-offer" href={o.href}><span class="in-offer__n">{o.n}</span><span class="in-offer__name">{o.name}</span><span class="in-offer__out">{o.out}</span>{o.k === 'cleanup'
-            ? <span class="in-offer__price"><PenCircle at={500} padX={6} padY={9}>{'from ' + fmt.eur(prices.cleanup)}</PenCircle></span>
+            ? <span class="in-offer__price"><PenCircle at={500} padX={10} padY={9} style="margin-right: 10px">{'from ' + fmt.eur(prices.cleanup)}</PenCircle></span>
             : <Price k={o.k} prefix="from " class="in-offer__price" />}</a></div>
         ))}
       </div>

@@ -230,6 +230,9 @@ Pen-note copy was built exactly as in the design and must be approved or edited 
 | 13 | Teal band, body | "Send us your repo. You get a 2-page written read in 5 working days. Read-only access to a named account, under NDA, deleted within 30 days. No call needed unless you want one." | **Conflicts with the legal pages**: "deleted within 30 days" (security/privacy say "[retention period to confirm]"), "5 working days" (no live page promises a turnaround), "under NDA" (NDA text not written). Also differs from the v1 band, which said "Read-only access under NDA. No call needed unless you want one." |
 | 14 | Teal band, command and stamp | "$ git clone your-repo --read-only", "READ-ONLY" | none |
 | 15 | Teal band, promise row | "read-only access · under NDA · no production data, ever · paid on results" | "under NDA" and "paid on results" promises (see flags above) |
+| 16 | Cases heading | "Cases" (the design says "Takeovers") | Heading word kept as v1; the three cards are real case studies of mixed offer types. Decide the word. |
+| 17 | Teal band CTA | Compact pill button | The design markup would stretch it across the column; built compact. Confirm. |
+| 18 | Cases, first card underline | "without stopping" | Replaces the design's "zero downtime", which is in no case study. |
 
 ### NDA / retention consistency check (flagged, NOT resolved)
 

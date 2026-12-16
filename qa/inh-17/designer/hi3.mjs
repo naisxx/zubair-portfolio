@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:2});
+const p=await c.newPage();
+await p.addInitScript(()=>localStorage.setItem('inherit-motion','off'));
+await p.goto('http://localhost:4401/',{waitUntil:'networkidle'});
+const loc=async(sel)=>await p.evaluate(s=>{const e=document.querySelector(s);const r=e.getBoundingClientRect();return [r.left,r.top+scrollY,r.width,r.height]},sel);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('.pen-svg')].length));
+const pr=await p.evaluate(()=>{const e=[...document.querySelectorAll('.mark')].find(x=>x.textContent.includes('from €3,500'));const r=e.getBoundingClientRect();return [r.left,r.top+scrollY,r.width,r.height]});
+await p.screenshot({path:'raw/price2x.png',fullPage:true,clip:{x:pr[0]-40,y:pr[1]-30,width:pr[2]+120,height:pr[3]+60}});
+const st=await p.evaluate(()=>{const e=[...document.querySelectorAll('.mark')].find(x=>x.textContent.includes('Free codebase read'));const r=e.getBoundingClientRect();return [r.left,r.top+scrollY,r.width,r.height]});
+await p.screenshot({path:'raw/step2x.png',fullPage:true,clip:{x:st[0]-30,y:st[1]-30,width:st[2]+90,height:st[3]+60}});
+await b.close();

@@ -1,6 +1,6 @@
 /* Loud teal band (HOME-V2-SPEC section 7). Fixed colours on purpose: it stays teal in dark mode. */
 [data-reveal="band"] { opacity: 1; transform: none; }
-.loud { position: relative; background: var(--paper); border-top: 1px solid var(--rule); }
+.loud { position: relative; background: var(--paper); }
 .loud__panel { background: #0B6B59; color: #F4F2EC; clip-path: inset(100% 0 0 0); transition: clip-path 1100ms var(--ease-out); padding: 96px 0 104px; overflow: hidden; }
 .loud[data-in] .loud__panel { clip-path: inset(0 0 0 0); }
 .loud__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }

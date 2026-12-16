@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:2});
+const p=await c.newPage();
+await p.addInitScript(()=>localStorage.setItem('inherit-motion','off'));
+await p.goto('http://localhost:4401/',{waitUntil:'networkidle'});
+await p.addStyleTag({content:'.pen-svg:not([data-wipe]) path{stroke-dasharray:none !important}'});
+await p.waitForTimeout(500);
+await p.screenshot({path:'raw/hero2x-nodash.png',clip:{x:130,y:610,width:620,height:130}});
+await b.close();

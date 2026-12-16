@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:2});
+const p=await c.newPage();
+await p.addInitScript(()=>localStorage.setItem('inherit-motion','off'));
+await p.goto('http://localhost:4401/',{waitUntil:'networkidle'});
+await p.waitForTimeout(1000);
+await p.screenshot({path:'raw/hero2x.png',clip:{x:130,y:610,width:620,height:130}});
+console.log(await p.evaluate(()=>{const m=document.querySelector('.h2x__promise');const r=m.getBoundingClientRect();const s=m.querySelector('svg');const sr=s.getBoundingClientRect();return JSON.stringify([r,sr,getComputedStyle(m).display])}));
+await b.close();
