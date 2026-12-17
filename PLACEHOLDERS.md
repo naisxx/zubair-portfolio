@@ -18,13 +18,18 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | External `#` links | See "Remaining `#` links" below | profiles not yet known |
 | Domain | `astro.config.mjs` `site` | canonical URLs use `https://example.com` until the real domain exists |
 
-## Offer: codebase cleanup (`src/pages/services/codebase-cleanup.astro`)
+## Offer pages and Services hub (INH-25 stage 2A)
 
-| Placeholder | Context |
+Resolved: the cleanup proof card with `[Industry]`, `[N]k`, `−[N]%` is gone (the page now shows the real leisure-membership case study as "closest proof so far"). No bracket placeholders remain on `/services/`, the four offer pages or `/about/`.
+
+| Item | Context |
 |---|---|
-| `[Industry]`, `[N]k`, `[Outcome: ...]`, `−[N]%`, `cleanup / [slug].md` | Proof card 1 (offer page only) |
-| "Book a 30-minute voice call" `#` | `voiceCallHref` in `src/settings.ts`; scheduler URL unknown |
-| Prices | Taken from the spec ("prices are placeholders from the go-to-market roadmap"); edit in `src/settings.ts` |
+| "Book a 30-minute voice call" `#` | `voiceCallHref` in `src/settings.ts`; scheduler URL unknown (hub, offer pages, About) |
+| Zubair on LinkedIn `#` | `ext.linkedin`, shown on `/about/` and the footer; `sameAs` in JSON-LD stays empty until it is a real https URL |
+| Prices | Drafts under test; edit in `src/settings.ts` (hub, offer pages, meta and JSON-LD all read it) |
+| Education / PSEB on `/about/` | Built but off (`showEducation = false` in `src/pages/about.astro`) until Zubair answers D13 |
+| "NDA on request" | Used on all offer pages (D3 safe wording). The shared footer band still says "Read-only access under NDA" and the "Under NDA" sticker; change `src/components/Footer.astro` once D3 is decided |
+| Cleanup case study | None exists yet; the proof section borrows the leisure modernisation study |
 
 ## Case studies (`src/content/case-studies/*.md`, route `src/pages/case-studies/[slug].astro`)
 
@@ -47,7 +52,7 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 | Item | Where |
 |---|---|
 | Domain | `astro.config.mjs` `site` / `SITE_URL`; build warns while it is `example.com`, fails with `STRICT=1` |
-| og:image | Not set; needs a 1200 x 627 image per page |
+| og:image | Not set; needs a 1200 x 627 image per page (all pages, incl. `/services/` and `/about/`) |
 
 ## Confirmed by Zubair 2026-12-16
 
