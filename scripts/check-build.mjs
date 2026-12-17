@@ -20,7 +20,7 @@ if (hits.length) {
 // ---- Case-study checks (always fatal) ----
 // 1. No "[bracket]" placeholder text in any rendered case-study page, or in Home's #cases section.
 // 2. No former/current employer names anywhere in the built output (names are withheld by rule, see CLAUDE.md section 1).
-const FORBIDDEN = [/gladstone/i, /centaman/i, /bec\s+legal/i, /aqm\s+solutions/i, /\baqm\b/i];
+const FORBIDDEN = [/gladstone/i, /centaman/i, /bec\s+legal/i, /aqm\s+solutions/i, /\baqm\b/i, /constellation software/i, /\bjonas\b/i, /volaris/i];
 const problems = [];
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
 const htmlFiles = [];

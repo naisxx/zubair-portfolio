@@ -44,7 +44,7 @@ a:hover { color: var(--accent-hover); }
 
 /* ---------- Section head ---------- */
 .in-sechead { position: relative; padding-left: var(--gutter-w); }
-.in-sechead__gutter { position: absolute; left: 0; top: 6px; font: 400 11px/22px var(--font-mono); color: var(--rule); text-align: right; width: 28px; user-select: none; }
+.in-sechead__gutter { position: absolute; left: 0; top: 6px; font: 400 11px/22px var(--font-mono); color: var(--ink-muted); text-align: right; width: 28px; user-select: none; }
 .in-sechead__path { font: 500 13px/1.4 var(--font-mono); letter-spacing: 0.04em; color: var(--ink-muted); margin: 0 0 12px; }
 .in-sechead__path b { color: var(--accent); font-weight: 500; }
 .in-sechead__word { font: 600 136px/0.88 var(--font-display); letter-spacing: -0.035em; margin: 0; color: var(--ink); }
