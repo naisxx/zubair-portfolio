@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PenFilter from '../components/pen/PenFilter.astro';
+import PenNote from '../components/pen/PenNote.astro';
+import PenUnderline from '../components/pen/PenUnderline.astro';
+import { freeReadHref, ext } from '../settings';
+import { breadcrumbs, person, abs, ids } from '../lib/jsonld';
+import '../styles/about.css';
+
+// D13 gate: degrees and the PSEB registration stay off the page, and out of the JSON-LD, until Zubair confirms.
+const showEducation = false;
+
+const schema = [
+  { '@type': 'ProfilePage', '@id': abs('/about/') + '#page', url: abs('/about/'), name: 'About Zubair Noor, founder of Inherit', isPartOf: { '@id': ids.site }, mainEntity: { '@id': ids.person } },
+  person(),
+  breadcrumbs([['About', '/about/']]),
+];
+---
+<BaseLayout
+  title="About Zubair Noor, founder of Inherit"
+  description="Zubair Noor: 16+ years in software, nearly 9 inside established vertical-software businesses, led distributed teams of up to 30. Founder of Inherit."
+  current="/about/"
+  path="/about/"
+  schema={schema}
+>
+  <PenFilter />
+  <section class="phead about-hero">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<b>about</b></p>
+      <div class="founder">
+        <div class="founder__text">
+          <h1 data-reveal style="--d: 80ms">Zubair Noor, founder</h1>
+          <p data-reveal style="--d: 160ms; margin-top: 28px">I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.</p>
+          <div class="hero__ctas" data-reveal style="--d: 240ms">
+            <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+            <a class="in-link" href={ext.linkedin} data-placeholder="linkedin">Zubair on LinkedIn</a>
+          </div>
+          <div class="founder__sign" data-reveal="pen"><PenNote size={44} rot={-3} at={1200} dur={1100}>Zubair</PenNote></div>
+        </div>
+        <dl class="founder__facts" data-reveal style="--d: 200ms">
+          <div><dt>Based in</dt><dd>Karachi (PKT, UTC+5)</dd></div>
+          <div><dt>Working hours</dt><dd>Four hours ahead of CET in winter, three in summer. European hours.</dd></div>
+          <div><dt>In software</dt><dd>16+ years</dd></div>
+          <div><dt>Led</dt><dd>Distributed teams of up to 30</dd></div>
+          <div><dt>Public sector</dt><dd>12 years designing systems</dd></div>
+          <div><dt>Team</dt><dd>Three full-time engineers</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>experience</b></p><h2>Taking over code I did not write</h2></div>
+      <div class="about__text">
+        <p data-reveal>I have worked in software for more than 16 years. Nearly nine of them were inside a group of established vertical-software businesses that buys mature products and keeps them running. There I took over five product codebases, each built by another team and already in customers' hands: health and leisure, attractions, membership, retail and legal software. The job each time was the same: make code written by others stable, documented and extensible, while customers kept using it every day.</p>
+        <p data-reveal style="--d: 100ms">I have led distributed teams of up to 30 people, across time zones and employing companies, and delivered remotely from Karachi for companies in the USA, the UK and Australia.</p>
+        <div class="in-facts" data-reveal style="--d: 200ms">
+          <div class="in-facts__item"><span class="in-facts__k">in software</span><span class="in-facts__v">16+ years</span></div>
+          <div class="in-facts__item"><span class="in-facts__k">vertical software</span><span class="in-facts__v">nearly 9 years</span></div>
+          <div class="in-facts__item"><span class="in-facts__k">distributed teams</span><span class="in-facts__v">up to 30 people</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>public-sector</b></p><h2>Systems that must last a decade</h2></div>
+      <div class="about__text">
+        <p data-reveal>For twelve years, alongside those product roles, I have been technical consultant on 14 government systems, about 800k lines of code across them: ERP, tax administration, justice-sector case management, health and social-protection information systems, exam automation and a stamps ERP that has run across four cities since 2016. They are built to be run by the client's own staff long after hand-over.</p>
+        <p class="in-note" data-reveal style="--d: 100ms">My rule there is simple: hand-over is complete when the client's staff <PenUnderline at={400}>do a real task unaided</PenUnderline>, in front of you.<span class="in-note__by" aria-hidden="true">founder</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>ai</b></p><h2>AI, in the product and in the code</h2></div>
+      <div class="about__text">
+        <p data-reveal>I work on AI on two tracks: AI in the product, and AI in the way the code gets written. AI-generated code meets the same bar as any other code: review, unit and integration tests, a security check and a licence check before it merges. Given the architecture and conventions first, its output fits the codebase instead of drifting from it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>studio</b></p><h2>How Inherit works</h2></div>
+      <div class="about__text">
+        <p data-reveal>Inherit is founder-led and small on purpose: me, and three full-time engineers. I read every codebase, sign every read and plan, and lead every engagement. The engineers do the work. We are a studio, not an agency, and we do not pretend to be one.</p>
+        <p data-reveal style="--d: 100ms">I am based in Karachi (PKT, UTC+5): four hours ahead of Central European Time in winter, three in summer, and used to working European hours.</p>
+        <p class="fact about__fact" data-reveal style="--d: 150ms">PKT = CET + 4 (winter) · CET + 3 (summer)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>rule</b></p><h2>The one rule</h2></div>
+      <div class="about__text">
+        <p class="about__quote" data-reveal>Read before we touch. Measure before touching anything.</p>
+        <p data-reveal style="--d: 100ms">Every engagement starts read-only, and nothing changes until we know what the code does.</p>
+        <span class="in-stamp about__stamp" style="--tilt: -5deg" aria-hidden="true">Read-only<small>first, always</small></span>
+      </div>
+    </div>
+  </section>
+
+  {showEducation && (
+    <section class="sec">
+      <div class="wrap split">
+        <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>education</b></p><h2>Education</h2></div>
+        <dl class="about__edu" data-reveal>
+          <div><dt>BE, Computer &amp; Information Systems Engineering</dt><dd>NED University of Engineering &amp; Technology, Karachi (First Division with Distinction)</dd></div>
+          <div><dt>MS, Computer Science</dt><dd>Institute of Business Administration (IBA), Karachi</dd></div>
+          <div><dt>Professional Diploma, Project Management</dt><dd>Pakistan Institute of Management</dd></div>
+          <div><dt>Software exporter registration</dt><dd>Pakistan Software Export Board (registered)</dd></div>
+        </dl>
+      </div>
+    </section>
+  )}
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="hero__ctas">
+        <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+        <a class="in-link" href={ext.linkedin} data-placeholder="linkedin" style="display: inline-flex; align-items: center; min-height: 44px">Zubair on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
