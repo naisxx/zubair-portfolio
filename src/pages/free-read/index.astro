@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { legal } from '../../settings';
 import Faq from '../../components/Faq.astro';
+import { breadcrumbs, faqPage, service } from '../../lib/jsonld';
 import { emptyValues, helpText, roles, countries, needs, sizes, hosts, type Values, type Errors } from '../../lib/free-read';
 // Prerendered. With JS the form validates and shows its states in place; without JS it posts natively to /api/free-read,
 // which redirects to /free-read/thanks/ on success or returns a plain error page with a link back.
@@ -18,13 +19,21 @@ const faqs = [
   { q: 'Do you keep our code?', a: 'No. Access is read-only through a named account, and we delete what we hold from you once the read is done, on the schedule set out on the security page.' },
   { q: 'Do we need a call?', a: "No. The written brief and read-only access are enough. If you'd like to talk it through, you can book a 30-minute voice call at any point." },
   { q: "What if you can't help?", a: 'We say so in the read, plainly, and tell you what kind of team could. You still keep the two pages.' },
-  { q: 'Who sees the code?', a: 'The architect who writes the read and the engineers on the team, under NDA. If AI tools are ever used on your code, we agree that with you first.' },
+  { q: 'Who sees the code?', a: 'The architect who writes the read and the engineers on the team. If AI tools are ever used on your code, we agree that with you first.' },
+  { q: 'How is this different from an automated code scan?', a: 'A scanner lists findings. The read is written by a person who has taken over codebases for a living: what matters, what it would cost, and whether we would take the work. We use tools to count and search; the judgement is human.' },
+  { q: 'What size of codebase can you read for free?', a: 'Any size, but the read stays at two pages and looks at what matters most. For a very large codebase or several systems, the read says which part we looked at and what a fuller assessment would cost.' },
+];
+const schema = [
+  service({ name: 'Free codebase read', type: 'Code review', path: '/free-read/', description: 'A free 2-page written read of a codebase by a senior architect: what it does well, the three biggest risks, what a fix would cost and take in EUR, and an honest yes or no.', price: { min: 0, max: 0 } }),
+  faqPage(faqs),
+  breadcrumbs([['Free read', '/free-read/']]),
 ];
 ---
 <BaseLayout
-  title="Free codebase read · Inherit"
-  description="A free 2-page written read of your codebase by a senior architect. Read-only access under NDA. We take three a month."
+  title="Free codebase review: a 2-page written read | Inherit"
+  description="Send read-only repo access and get a 2-page written read by a senior architect: strengths, three biggest risks, fix cost in EUR, and an honest yes or no."
   path="/free-read/"
+  schema={schema}
   band={false}
 >
   <section class="phead">
@@ -32,7 +41,7 @@ const faqs = [
       <div>
         <p class="crumbs" data-reveal><a href="/">~</a>/<b>free-read</b></p>
         <h1 data-reveal style="--d: 80ms">A free 2-page read of your codebase.</h1>
-        <p class="phead__sub" data-reveal style="--d: 160ms">Written by a senior architect. Read-only access under NDA. We take three a month.</p>
+        <p class="phead__sub" data-reveal style="--d: 160ms">A written code audit of your repository, by a senior architect, in two pages. Read-only access, no production data. We take three a month.</p>
         <div class="hero__ctas" data-reveal style="--d: 240ms">
           <a class="in-btn in-btn--primary" href="#form"><span class="in-btn__label">Start the request</span><span class="in-btn__arrow" aria-hidden="true">↓</span></a>
           <a class="in-link" href={legal.security}>How we handle your code</a>
@@ -40,16 +49,16 @@ const faqs = [
       </div>
       <div class="docstack" data-reveal style="--d: 200ms">
         <div class="doc--back" aria-hidden="true"></div>
-        <div class="doc" role="img" aria-label="Example of the 2-page read: what it does well, the three biggest risks, what a fix would cost and take, and whether we can help">
+        <div class="doc" role="img" aria-label="Illustrative example of the 2-page read: what it does well, the three biggest risks, what a fix would cost and take, and whether we can help">
           <div class="doc__head"><span>codebase-read.pdf · page 1 of 2</span><span>[company]</span></div>
           <p class="doc__h">What it does well</p><div class="doc__bar" style="width: 92%"></div><div class="doc__bar" style="width: 74%"></div>
           <p class="doc__h">The three biggest risks</p><div class="doc__bar" style="width: 88%"></div><div class="doc__bar" style="width: 80%"></div><div class="doc__bar" style="width: 64%"></div>
           <p class="doc__h">What a fix would cost and take</p><div class="doc__bar" style="width: 70%"></div>
           <p class="doc__h">Can we help?</p><div class="doc__bar" style="width: 52%"></div>
-          <p class="doc__sig">— Zubair Noor</p>
+          <p class="doc__sig">Zubair Noor</p>
         </div>
         <span class="in-stamp" style="--tilt: -8deg; left: -36px; bottom: -18px">Read-only<small>access only</small></span>
-        <span class="in-stamp" style="--tilt: 6deg; right: -16px; top: -18px">Under NDA</span>
+        <span class="in-stamp" style="--tilt: 6deg; right: -16px; top: -18px">NDA<small>on request</small></span>
       </div>
     </div>
   </section>
@@ -60,7 +69,7 @@ const faqs = [
       <ul class="deliv">
         <li data-reveal style="--d: 0ms"><i>01</i><b>What the codebase does well</b><span>So you know what to protect, not only what to fix.</span></li>
         <li data-reveal style="--d: 80ms"><i>02</i><b>The three biggest risks</b><span>Ranked, with where in the code each one lives.</span></li>
-        <li data-reveal style="--d: 160ms"><i>03</i><b>What a fix would cost and take</b><span>A price range and a timeframe, in EUR.</span></li>
+        <li data-reveal style="--d: 160ms"><i>03</i><b>What a fix would cost and take</b><span>A price range and a timeframe, in EUR, and which of our <a class="in-link" href="/services/">services</a> fits, if any.</span></li>
         <li data-reveal style="--d: 240ms"><i>04</i><b>An honest "we can help" or "we can't"</b><span>If we're not the right team, the read says so.</span></li>
       </ul>
     </div>
@@ -113,7 +122,7 @@ const faqs = [
             <label class={`${cls('why')} form__full`}><span class="in-field__label">What prompted this now? <span>optional</span></span><textarea class="in-field__input in-field__input--area" name="why" maxlength="300" placeholder="Our lead developer leaves in March…" aria-describedby="h-why">{v.why}</textarea><span class="in-field__help" id="h-why">{help('why')}</span><span class="count" data-count="why" data-max="300">{v.why.length} / 300</span></label>
 
             <p class="form__group"><span>// paperwork</span></p>
-            <label class="check form__full"><input type="checkbox" name="nda" value="yes" checked={v.nda === 'yes'}><span>Send us your NDA, or use ours. <a href={legal.nda}>Read our standard NDA</a> <span class="muted">(optional)</span></span></label>
+            <label class="check form__full"><input type="checkbox" name="nda" value="yes" checked={v.nda === 'yes'}><span>Tick if you want an <a href={legal.nda}>NDA</a> before you share access. Send yours, or we send ours. <span class="muted">(optional)</span></span></label>
             <div class="form__full">
               <label class="check"><input type="checkbox" name="consent" value="yes" aria-required="true" checked={v.consent === 'yes'} aria-invalid={errs.consent ? 'true' : undefined}><span>I agree to the <a href={legal.privacy}>privacy policy</a>, so you can store these details to reply and deliver the read.</span></label>
               <p class="in-field in-field--error" style="margin-top: 8px" hidden={!errs.consent} data-consent-err><span class="in-field__help" id="h-consent">{errs.consent}</span></p>
@@ -140,8 +149,8 @@ const faqs = [
       <aside class="fr-side" data-reveal style="--d: 150ms" aria-label="How your code is handled">
         <span class="in-stamp" style="--tilt: -4deg">Read-only<small>access only</small></span>
         <p>Access is a read-only invite to a named account. We do not copy production data, and we delete what we hold once the read is done.</p>
-        <span class="in-stamp" style="--tilt: 3deg">Under NDA<small>ours or yours</small></span>
-        <p>Use our two-page mutual NDA, or send yours with the request.</p>
+        <span class="in-stamp" style="--tilt: 3deg">NDA<small>on request</small></span>
+        <p>Want an NDA first? Send yours, or ask for ours.</p>
         <a class="in-link" href={legal.security}>Security and confidentiality</a>
       </aside>
     </div>
@@ -152,7 +161,7 @@ const faqs = [
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>next</b> · 6 steps</p><h2>What happens next</h2></div>
       <ol class="next">
         <li data-reveal style="--d: 0ms"><i>01</i><span>You see a thank-you page. No automatic confirmation email is sent.</span><em>right away</em></li>
-        <li data-reveal style="--d: 60ms"><i>02</i><span>We reply personally by email with read-only access instructions and the NDA.</span><em>after we read your request</em></li>
+        <li data-reveal style="--d: 60ms"><i>02</i><span>We reply personally by email with read-only access instructions and, if you asked, an NDA.</span><em>after we read your request</em></li>
         <li data-reveal style="--d: 120ms"><i>03</i><span>You send a read-only invite to a named account, or an export.</span><em>when you're ready</em></li>
         <li data-reveal style="--d: 180ms"><i>04</i><span>The team writes the read; the architect edits and signs it.</span><em>turnaround agreed in the reply</em></li>
         <li data-reveal style="--d: 240ms"><i>05</i><span>You get two pages: strengths, three risks, cost and time, can we help.</span><em>when the read is done</em></li>
@@ -163,7 +172,7 @@ const faqs = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · 5</p><h2>Questions</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · {faqs.length}</p><h2>Questions</h2></div>
       <div data-reveal><Faq items={faqs} name="faq-fr" /></div>
     </div>
   </section>

@@ -3,12 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { caseHref } from '../../settings';
 ---
 <BaseLayout
-  title="Request received · Inherit"
+  title="Request received | Inherit"
   description="Your free codebase read request was received. We will reply by personal email."
   path="/free-read/thanks/"
+  robots="noindex, nofollow"
   band={false}
 >
-  <meta slot="head" name="robots" content="noindex, nofollow">
   <section class="phead">
     <div class="wrap">
       <p class="crumbs"><a href="/">~</a>/<a href="/free-read/">free-read</a>/<b>thanks</b></p>
