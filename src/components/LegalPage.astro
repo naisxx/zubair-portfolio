@@ -1,16 +1,19 @@
 ---
 // Shell for the short legal/trust pages. Each is a draft until the legal entity and a lawyer's review exist.
 import BaseLayout from '../layouts/BaseLayout.astro';
-interface Props { slug: string; title: string; description: string; h1: string; lead: string; updated?: string }
-const { slug, title, description, h1, lead } = Astro.props;
+import { breadcrumbs, abs } from '../lib/jsonld';
+interface Props { slug: string; title: string; description: string; h1: string; lead: string; updated?: string; crumb?: string }
+const { slug, title, description, h1, lead, crumb } = Astro.props;
+// WebPage + BreadcrumbList. noindex until the lawyer review (SEO plan 7.5); these pages are also left out of sitemap.xml.
+const schema = [{ '@type': 'WebPage', url: abs(`/${slug}/`), name: h1, description, inLanguage: 'en', isPartOf: { '@id': abs('/#website') } }, breadcrumbs([[crumb ?? h1, `/${slug}/`]])];
 ---
-<BaseLayout title={title} description={description} path={`/${slug}/`} noindex>
+<BaseLayout title={title} description={description} path={`/${slug}/`} noindex schema={schema}>
   <section class="phead">
     <div class="wrap">
       <p class="crumbs" data-reveal><a href="/">~</a>/<b>{slug}</b></p>
       <h1 data-reveal style="--d: 60ms">{h1}</h1>
       <p class="phead__sub" data-reveal style="--d: 120ms">{lead}</p>
-      <p class="draftnote" data-reveal style="--d: 180ms" role="note">Draft — pending review. Not yet checked by a lawyer; bracketed items are still to be filled in.</p>
+      <p class="draftnote" data-reveal style="--d: 180ms" role="note">Draft, pending review. Not yet checked by a lawyer; bracketed items are still to be filled in.</p>
     </div>
   </section>
   <section class="sec">
