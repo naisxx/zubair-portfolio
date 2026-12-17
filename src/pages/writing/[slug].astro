@@ -1,9 +1,9 @@
 ---
-// One route for every long write-up in the `writing` collection. No posts exist yet, so no pages are built.
+// One route for every long write-up in the `writing` collection (drafts are never built).
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { freeReadHref, offers, offerHref, type OfferSlug } from '../../settings';
-import { abs, article, breadcrumbs } from '../../lib/jsonld';
+import { article, breadcrumbs, person } from '../../lib/jsonld';
 import { getLiveCaseStudies } from '../../lib/case-studies';
 
 export async function getStaticPaths() {
@@ -17,8 +17,10 @@ const offer = d.related_offer ? offers[d.related_offer as OfferSlug] : undefined
 const study = d.related_case ? (await getLiveCaseStudies()).find((c) => c.data.slug === d.related_case) : undefined;
 const path = `/writing/${d.slug}/`;
 const date = d.published_date.toISOString().slice(0, 10);
+const human = d.published_date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const schema = [
   article({ headline: d.title, description: d.description, path, published: d.published_date, modified: d.updated_date, aboutPath: offer ? `/services/${d.related_offer}/` : undefined }),
+  person(),
   breadcrumbs([['Writing', '/writing/'], [d.title, path]]),
 ];
 ---
@@ -28,16 +30,16 @@ const schema = [
       <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">~</a>/<a href="/writing/">writing</a>/<b>{d.slug}</b></nav>
       <h1 data-reveal style="--d: 60ms">{d.title}</h1>
       <p class="phead__sub" data-reveal style="--d: 120ms">{d.description}</p>
-      <p class="muted" data-reveal style="--d: 160ms; margin-top: 16px">Zubair Noor · <time datetime={date}>{date}</time></p>
+      <p class="byline" data-reveal style="--d: 160ms"><a href="/about/" rel="author">Zubair Noor</a> · <time datetime={date}>{human}</time></p>
     </div>
   </section>
   <section class="sec">
-    <div class="wrap"><div class="legal"><Content /></div></div>
+    <div class="wrap"><article class="prose"><Content /></article></div>
   </section>
   {(offer || study) && (
     <section class="sec">
       <div class="wrap">
-        <p>Related: {offer && <a class="in-link" href={offerHref(d.related_offer!)}>{offer.name}</a>}{offer && study && ' · '}{study && <a class="in-link" href={`/case-studies/${study.data.slug}/`}>{study.data.title}</a>}</p>
+        <p class="related">Related: {offer && <a class="in-link" href={offerHref(d.related_offer!)}>{offer.name}</a>}{offer && study && ' · '}{study && <a class="in-link" href={`/case-studies/${study.data.slug}/`}>{study.data.title}</a>}</p>
       </div>
     </section>
   )}

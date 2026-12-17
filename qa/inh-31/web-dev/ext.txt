@@ -1,0 +1,8 @@
+https://www.software.ac.uk/guide/help-my-developer-running-away
+https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations
+https://datatracker.ietf.org/doc/html/rfc8693
+https://sdtimes.com/vibe-coding/vibe-code-cleanup-is-measuring-the-wrong-thing/
+https://michaelfeathers.silvrback.com/characterization-testing

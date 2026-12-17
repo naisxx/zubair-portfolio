@@ -254,3 +254,9 @@ Pen-note copy was built exactly as in the design and must be approved or edited 
 | `sameAs` in Organization/Person JSON-LD | `src/lib/jsonld.ts` | Lists LinkedIn, GitHub and Clutch only once `ext.*` in `settings.ts` hold real https URLs. |
 | og:image | `BaseLayout` prop `ogImage` | Not set on any page until the designer supplies 1200 x 627 images. |
 | Home open-source section | `src/pages/index.astro` | Now the honest "in progress" version (no stats, no repo button). D6 recommended hiding it; kept because the header and footer link to `#open-source`. Hide it together with those two links when the nav is reworked. |
+
+## Writing articles (INH-31)
+
+| Item | Context |
+|---|---|
+| `published_date: 2027-01-07` on all four articles in `src/content/writing/` | Proposal, same date as the case studies. Zubair to confirm or change per article. |

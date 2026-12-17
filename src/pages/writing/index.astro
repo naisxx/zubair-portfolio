@@ -36,7 +36,7 @@ const schema = [
       ) : (
         <ul class="postlist">
           {posts.map((p) => (
-            <li><a href={`/writing/${p.data.slug}/`}><b>{p.data.title}</b><span>{p.data.description}</span></a></li>
+            <li><a href={`/writing/${p.data.slug}/`}><b>{p.data.title}</b><span>{p.data.description}</span><time datetime={p.data.published_date.toISOString().slice(0, 10)}>{p.data.published_date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></a></li>
           ))}
         </ul>
       )}
