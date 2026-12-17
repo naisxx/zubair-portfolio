@@ -19,6 +19,7 @@ import { freeReadHref, caseHref, ext, readinessHref, prices, fmt } from '../sett
 import '../styles/syntax.css';
 import { highlightCs } from '../lib/csharp';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
+import { website, person } from '../lib/jsonld';
 
 const live = await getLiveCaseStudies();
 const featured = featuredSlugs.map((slug) => live.find((c) => c.data.slug === slug)).filter((c) => !!c);
@@ -55,6 +56,7 @@ const offers = [
   description="Founder-led studio that takes over legacy and AI-built codebases: cleanup, takeover, AI agent integration. Fixed prices in EUR. Free 2-page codebase read."
   path="/"
   band={false}
+  schema={[website(), person()]}
 >
   <CaseVtStyle slot="head" />
   <link slot="head" rel="preload" as="font" type="font/woff2" href={caveat6} crossorigin>

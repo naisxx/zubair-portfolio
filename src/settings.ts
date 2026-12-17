@@ -6,6 +6,10 @@ export const studio = {
   year: 2027,
 };
 
+// Canonical base for every absolute URL (canonical, og:url, sitemap, JSON-LD). Comes from `site` in astro.config.mjs
+// (SITE_URL env). PLACEHOLDER domain until launch: see PLACEHOLDERS.md.
+export const siteUrl: string = String(import.meta.env.SITE || 'https://example.com').replace(/\/$/, '');
+
 export type Price = { eur: number; per?: string };
 export const prices = {
   ai: { eur: 8000 },

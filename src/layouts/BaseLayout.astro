@@ -8,14 +8,31 @@ import '../styles/stickers.css';
 import Header from '../components/Header.astro';
 import PhoneMenu from '../components/PhoneMenu.astro';
 import Footer from '../components/Footer.astro';
+import { siteUrl } from '../settings';
+import { organization, graph } from '../lib/jsonld';
 import fontSans from '../styles/fonts/ibm-plex-sans-latin-400-normal.woff2?url';
 import fontSans6 from '../styles/fonts/ibm-plex-sans-latin-600-normal.woff2?url';
 import fontCond from '../styles/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2?url';
 import fontMono from '../styles/fonts/ibm-plex-mono-latin-400-normal.woff2?url';
 import fontMono5 from '../styles/fonts/ibm-plex-mono-latin-500-normal.woff2?url';
-interface Props { title: string; description: string; current?: string; path?: string; progress?: boolean; band?: boolean; noindex?: boolean }
-const { title, description, current = "", path = Astro.url.pathname, progress = false, band = true, noindex = false } = Astro.props;
-const canonical = new URL(path, Astro.site).href;
+interface Props {
+  title: string; description: string; current?: string; path?: string; progress?: boolean; band?: boolean; noindex?: boolean;
+  /** Override the robots meta (default: none, or noindex,follow when `noindex`). */
+  robots?: string;
+  /** Override the canonical path (default: `path`). */
+  canonical?: string;
+  /** Absolute path or URL of a 1200x627 image. Not set until the designer supplies one. */
+  ogImage?: string; ogImageAlt?: string;
+  ogType?: 'website' | 'article'; publishedTime?: Date;
+  /** Extra JSON-LD nodes for this page. The Organization node is added to every page. */
+  schema?: Record<string, unknown>[];
+}
+const { title, description, current = "", path = Astro.url.pathname, progress = false, band = true, noindex = false,
+  robots, canonical: canonicalPath, ogImage, ogImageAlt, ogType = 'website', publishedTime, schema = [] } = Astro.props;
+const canonical = new URL(canonicalPath ?? path, siteUrl + '/').href;
+const image = ogImage ? new URL(ogImage, siteUrl + '/').href : undefined;
+const robotsValue = robots ?? (noindex ? 'noindex,follow' : undefined);
+const ld = graph([organization(), ...schema]);
 ---
 <!doctype html>
 <html lang="en">
@@ -24,16 +41,23 @@ const canonical = new URL(path, Astro.site).href;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
-  {noindex && <meta name="robots" content="noindex,follow">}
+  {robotsValue && <meta name="robots" content={robotsValue}>}
   <link rel="canonical" href={canonical}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={ogType}>
+  {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()}>}
   <meta property="og:url" content={canonical}>
   <meta property="og:site_name" content="Inherit">
   <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary">
-  <!-- TODO: og:image (1200x627 per page) once the designer supplies it -->
+  <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}>
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  {image && <meta property="og:image" content={image}>}
+  {image && <meta property="og:image:alt" content={ogImageAlt ?? title}>}
+  {image && <meta name="twitter:image" content={image}>}
+  <!-- TODO: og:image (1200x627 per page): pass ogImage once the designer supplies it -->
+  <script is:inline type="application/ld+json" set:html={ld}></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F4F2EC">
   <link rel="preload" as="font" type="font/woff2" href={fontSans} crossorigin>

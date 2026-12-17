@@ -240,3 +240,12 @@ Pen-note copy was built exactly as in the design and must be approved or edited 
 - **"under NDA"** (hero pill, band, band promise row): consistent with `/security/`, `/privacy/`, `/terms/` and the free-read page, which all say work is under NDA. BUT the NDA text does not exist yet (`/security/#nda`: "[standard NDA text pending review]", "[NDA term]").
 - **Thanks page** (`/free-read/thanks/`): INH-5 QA removed its NDA and confirmation-email promise. It now says "We will reply by personal email... No confirmation email is sent automatically." It does not mention the NDA. The free-read page step 02 still says we reply "with read-only access instructions and the NDA", and the band says "No call needed"; neither is contradicted by thanks, but the thanks page is silent on the NDA while every other page promises it.
 - **"2-page written read in 5 working days"** (band body; also the design's step 01 text, which was not added to Home): no live page states a 5-day turnaround (INH-5 QA removed time promises; `/free-read/thanks/` makes none). Confirm before using it.
+
+## SEO infrastructure (INH-25 stage 1)
+
+| Placeholder | Where | Context |
+|---|---|---|
+| `https://example.com` | `site` in `astro.config.mjs` (env `SITE_URL`) -> `siteUrl` in `src/settings.ts` | Single canonical base for canonical, og:url, sitemap.xml, robots.txt Sitemap line and all JSON-LD URLs. Set `SITE_URL` in the production build (STRICT=1 fails the build while it is still example.com). |
+| `sameAs` in Organization/Person JSON-LD | `src/lib/jsonld.ts` | Lists LinkedIn, GitHub and Clutch only once `ext.*` in `settings.ts` hold real https URLs. |
+| og:image | `BaseLayout` prop `ogImage` | Not set on any page until the designer supplies 1200 x 627 images. |
+| Home open-source section | `src/pages/index.astro` | Now the honest "in progress" version (no stats, no repo button). D6 recommended hiding it; kept because the header and footer link to `#open-source`. Hide it together with those two links when the nav is reworked. |
