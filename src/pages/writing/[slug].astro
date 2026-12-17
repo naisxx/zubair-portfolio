@@ -2,7 +2,9 @@
 // One route for every long write-up in the `writing` collection. No posts exist yet, so no pages are built.
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { freeReadHref } from '../../settings';
+import { freeReadHref, offers, offerHref, type OfferSlug } from '../../settings';
+import { abs, article, breadcrumbs } from '../../lib/jsonld';
+import { getLiveCaseStudies } from '../../lib/case-studies';
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing', ({ data }) => !data.draft);
@@ -11,18 +13,34 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
+const offer = d.related_offer ? offers[d.related_offer as OfferSlug] : undefined;
+const study = d.related_case ? (await getLiveCaseStudies()).find((c) => c.data.slug === d.related_case) : undefined;
+const path = `/writing/${d.slug}/`;
+const date = d.published_date.toISOString().slice(0, 10);
+const schema = [
+  article({ headline: d.title, description: d.description, path, published: d.published_date, modified: d.updated_date, aboutPath: offer ? `/services/${d.related_offer}/` : undefined }),
+  breadcrumbs([['Writing', '/writing/'], [d.title, path]]),
+];
 ---
-<BaseLayout title={`${d.title} · Inherit`} description={d.description} current="/writing/" path={`/writing/${d.slug}/`}>
+<BaseLayout title={`${d.title} | Inherit`} description={d.description} current="/writing/" path={path} ogType="article" publishedTime={d.published_date} schema={schema}>
   <section class="phead">
     <div class="wrap">
       <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/writing/">writing</a>/<b>{d.slug}</b></p>
       <h1 data-reveal style="--d: 60ms">{d.title}</h1>
       <p class="phead__sub" data-reveal style="--d: 120ms">{d.description}</p>
+      <p class="muted" data-reveal style="--d: 160ms; margin-top: 16px">Zubair Noor · <time datetime={date}>{date}</time></p>
     </div>
   </section>
   <section class="sec">
     <div class="wrap"><div class="legal"><Content /></div></div>
   </section>
+  {(offer || study) && (
+    <section class="sec">
+      <div class="wrap">
+        <p>Related: {offer && <a class="in-link" href={offerHref(d.related_offer!)}>{offer.name}</a>}{offer && study && ' · '}{study && <a class="in-link" href={`/case-studies/${study.data.slug}/`}>{study.data.title}</a>}</p>
+      </div>
+    </section>
+  )}
   <section class="sec">
     <div class="wrap"><a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a></div>
   </section>

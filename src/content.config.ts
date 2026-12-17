@@ -44,6 +44,8 @@ const writing = defineCollection({
     description: z.string(),
     published_date: z.coerce.date(),
     related_case: z.string().optional(), // slug of a case study
+    related_offer: z.string().optional(), // offer slug, e.g. codebase-cleanup
+    updated_date: z.coerce.date().optional(),
   }),
 });
 

@@ -2,21 +2,28 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { freeReadHref, caseHref } from '../../settings';
+import { abs, breadcrumbs } from '../../lib/jsonld';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort((a, b) => +b.data.published_date - +a.data.published_date);
+const schema = [
+  { '@type': ['CollectionPage', 'Blog'], '@id': abs('/writing/') + '#blog', url: abs('/writing/'), name: 'Writing on legacy and AI-built codebases', inLanguage: 'en',
+    ...(posts.length ? { blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: abs(`/writing/${p.data.slug}/`), datePublished: p.data.published_date.toISOString() })) } : {}) },
+  breadcrumbs([['Writing', '/writing/']]),
+];
 ---
 <BaseLayout
-  title="Writing: long write-ups from real codebases · Inherit"
-  description="Long write-ups from real codebases: what we found, what we changed and what we would do differently."
+  title="Writing on legacy and AI-built codebases | Inherit"
+  description="Long write-ups from real codebases: takeovers, cleanups and AI agents on old products. What we found, what we changed, what we'd do differently."
   current="/writing/"
   path="/writing/"
+  schema={schema}
   noindex={posts.length === 0}
 >
   <section class="phead">
     <div class="wrap">
       <p class="crumbs" data-reveal><a href="/">~</a>/<b>writing</b></p>
       <h1 data-reveal style="--d: 60ms">Writing</h1>
-      <p class="phead__sub" data-reveal style="--d: 120ms">Long write-ups, each built around one case study or one open-source project.</p>
+      <p class="phead__sub" data-reveal style="--d: 120ms">Long write-ups from real codebases: taking over software from other teams, cleaning up AI-built code, and putting AI agents on products that are ten years old or more. Each one is built around a case study or our open-source work.</p>
     </div>
   </section>
   <section class="sec casegrid">
