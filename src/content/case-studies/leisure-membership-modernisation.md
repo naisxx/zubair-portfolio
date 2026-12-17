@@ -12,7 +12,7 @@ team_size: "Lead + 7 engineers"
 duration: "4 years 4 months (Dec 2012 – Mar 2017)"
 card_metric: { value: "300", label: "leisure operators on the platform" }
 steps:
-  - { when: "Years 1–2", title: "Learn the product from the inside", text: "Worked in the core product as a senior engineer: booking, membership and billing flows, and the database rules behind them." }
+  - { when: "Years 1–2", title: "Learn the product from the inside", text: "Worked in the core product as a principal software developer: booking, membership and billing flows, and the database rules behind them." }
   - { when: "Year 3", title: "Own the business layer", text: "Took ownership of the business application layer, the code every screen and integration depends on. Made it testable before anyone tried to change it." }
   - { when: "Year 4", title: "Lead the next-generation build", text: "Led a team of 7–8 building the next version of the product on a JavaScript front end and an ASP.NET Web API, reusing the business rules instead of rewriting them." }
   - { when: "Throughout", title: "Keep the old product shipping", text: "The existing product kept its release schedule while the new one was built beside it. Customers moved across in groups, starting with the operators who had asked for web access." }
