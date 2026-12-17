@@ -27,8 +27,8 @@ const related = live.find((c) => c.data.offer_tag === d.offer_tag) ?? live[0];
 const industry = d.industry.replace(/\s*\(.*\)$/, '');
 ---
 <BaseLayout
-  title={`Case study: ${industry}, ${d.region} · Inherit`}
-  description={`Case study: ${industry.charAt(0).toLowerCase() + industry.slice(1)}, ${d.region}. ${d.card_metric.value} ${d.card_metric.label}. Led by our founder; company name withheld.`}
+  title={d.seo_title ?? `Case study: ${industry}, ${d.region} · Inherit`}
+  description={d.seo_description ?? `Case study: ${industry.charAt(0).toLowerCase() + industry.slice(1)}, ${d.region}. ${d.card_metric.value} ${d.card_metric.label}. Led by our founder; company name withheld.`}
   current="/case-studies/"
   path={`/case-studies/${d.slug}/`}
   progress

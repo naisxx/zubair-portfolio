@@ -5,7 +5,7 @@ offer_tag: Modernisation
 related_offer: upkeep
 industry: Public sector (ERP, tax administration, case management)
 region: Pakistan
-loc: "600k lines across systems"
+loc: "800k lines across systems"
 age_years: "12"
 stack: [C#, .NET, SQL Server, JavaScript]
 team_size: "Technical consultant + 6 engineers"
@@ -20,9 +20,11 @@ decisions:
   - { type: added, title: "Written runbooks for in-house staff", text: "Operating notes for each system, so department staff can run it without the build team." }
 metrics:
   - { value: "12", label: "years of continuous delivery and support", note: "June 2014 to today." }
-  - { value: "8", label: "government systems delivered", note: "Including tax administration, law-department ERP, social security health MIS and university ERP." }
+  - { value: "14", label: "government systems delivered", note: "Including tax administration, law-department ERP, social security health MIS and university ERP." }
   - { value: "4", label: "cities on one ERP", note: "A postal stamps ERP running across Karachi, Lahore, Rawalpindi and Quetta." }
 takeaway: "Systems that run a business for ten years need someone who plans for year ten on day one. Our upkeep plan keeps a codebase clean and changeable long after the project ends."
+seo_title: "Government ERP systems kept running since 2014 | Inherit"
+seo_description: "Public-sector ERP, tax and case-management systems built to run for a decade, kept running and changing since 2014. One stamps ERP runs across 4 cities."
 published_date: 2027-01-07
 placeholders: ["loc", "stack", "team_size", "decisions[1].title", "decisions[1].text", "metrics[1].value"]
 ---

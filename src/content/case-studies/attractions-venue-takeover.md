@@ -5,7 +5,7 @@ offer_tag: Takeover
 related_offer: codebase-takeover
 industry: Venue management software (ticketing, point of sale, membership, access control)
 region: Australia
-loc: "250k lines"
+loc: "550k lines"
 age_years: "10"
 stack: [C#, .NET, SQL Server]
 team_size: "Lead + 4 engineers"
@@ -25,6 +25,8 @@ metrics:
   - { value: "45", label: "days to first release by the new team", note: "From first access to a release without the previous team." }
   - { value: "2", label: "critical incidents during handover", note: "Counted from the incident log over the handover period." }
 takeaway: "When a team leaves, the code is rarely the problem. The knowledge is. A takeover plan names the risks and the key-person gaps in two weeks, while the people who know the answers are still there."
+seo_title: "Venue ticketing software takeover case study | Inherit"
+seo_description: "Taking over a C# venue ticketing and point-of-sale product from another team: first release by the new team in 45 days, 2 critical incidents in handover."
 published_date: 2027-01-07
 placeholders: ["loc", "age_years", "stack", "team_size", "card_metric.value", "steps[1].text", "steps[2].text", "steps[3].text", "decisions[0].title", "metrics[0].value", "metrics[0].note", "metrics[1].value", "metrics[2].value", "metrics[2].label", "metrics[2].note", "body"]
 ---

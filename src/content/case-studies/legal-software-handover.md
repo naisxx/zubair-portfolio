@@ -5,7 +5,7 @@ offer_tag: Takeover
 related_offer: codebase-takeover
 industry: Legal practice software (documents, docketing, case management)
 region: United States
-loc: "300k lines"
+loc: "600k lines"
 age_years: "15"
 stack: [Java, Spring, SQL Server]
 team_size: "Lead + 5 engineers"
@@ -22,6 +22,8 @@ metrics:
   - { value: "12", label: "releases shipped", note: "Counted from the release notes over the nine months." }
   - { value: "−25%", label: "open defects in the backlog", note: "Backlog count at handover compared with month nine, from the issue tracker." }
 takeaway: "Some codebases carry rules where a mistake is expensive: money, health, legal deadlines. Taking them over safely means finding those rules first and putting checks around them before changing anything."
+seo_title: "Legal software handover: 12 releases in 9 months | Inherit"
+seo_description: "Taking over a 15-year-old legal practice codebase (docketing, documents, case management): 12 releases in nine months and 25% fewer open defects."
 published_date: 2027-01-07
 placeholders: ["loc", "age_years", "stack", "team_size", "card_metric.value", "steps[1].text", "steps[2].text", "decisions[1].title", "decisions[1].text", "metrics[0].value", "metrics[0].note", "metrics[1].value", "metrics[1].label", "metrics[1].note", "body"]
 ---

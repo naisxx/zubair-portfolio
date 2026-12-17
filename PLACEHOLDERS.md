@@ -57,8 +57,8 @@ Case-study values. Each value below began as a conservative round number consist
 
 | Field | Value used |
 |---|---|
-| `region` | Europe |
-| `loc` | 200k lines |
+| `region` | United States (updated 2026-12-17) |
+| `loc` | 500k lines (updated 2026-12-17) |
 | `age_years` | 8 |
 | `stack` | Python, TypeScript, an LLM API, MCP |
 | `team_size` | Lead + 3 engineers |
@@ -77,7 +77,7 @@ Case-study values. Each value below began as a conservative round number consist
 
 | Field | Value used |
 |---|---|
-| `loc` | 250k lines |
+| `loc` | 550k lines (updated 2026-12-17) |
 | `age_years` | 10 |
 | `stack` | C#, .NET, SQL Server |
 | `team_size` | Lead + 4 engineers |
@@ -98,7 +98,7 @@ Case-study values. Each value below began as a conservative round number consist
 
 | Field | Value used |
 |---|---|
-| `loc` | 300k lines |
+| `loc` | 600k lines (updated 2026-12-17) |
 | `age_years` | 15 |
 | `stack` | Java, Spring, SQL Server |
 | `team_size` | Lead + 5 engineers |
@@ -119,7 +119,7 @@ Case-study values. Each value below began as a conservative round number consist
 | Field | Value used |
 |---|---|
 | `title` | Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one |
-| `loc` | 350k lines |
+| `loc` | 650k lines (updated 2026-12-17) |
 | `age_years` | 12 |
 | `card_metric.value` | 300 |
 | `steps[3].text` | The existing product kept its release schedule while the new one was built beside it. Customers moved across in groups, starting with the operators who had asked for web access. |
@@ -136,12 +136,12 @@ Case-study values. Each value below began as a conservative round number consist
 
 | Field | Value used |
 |---|---|
-| `loc` | 600k lines across systems |
+| `loc` | 800k lines across systems (updated 2026-12-17) |
 | `stack` | C#, .NET, SQL Server, JavaScript |
 | `team_size` | Technical consultant + 6 engineers |
 | `decisions[1].title` | Written runbooks for in-house staff |
 | `decisions[1].text` | Operating notes for each system, so department staff can run it without the build team. |
-| `metrics[1].value` | 8 |
+| `metrics[1].value` | 14 (updated 2026-12-17; Zubair: 14 government systems) |
 
 ## Resolved: founder name (INH-8)
 

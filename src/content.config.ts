@@ -28,6 +28,8 @@ const caseStudies = defineCollection({
     decisions: z.array(decision),
     metrics: z.array(metric),
     takeaway: z.string(),
+    seo_title: z.string().optional(),
+    seo_description: z.string().optional(),
     published_date: z.coerce.date(),
   }),
 });

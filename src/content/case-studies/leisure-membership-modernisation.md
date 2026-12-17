@@ -5,7 +5,7 @@ offer_tag: Modernisation
 related_offer: ai-integration
 industry: Health and leisure software
 region: United Kingdom
-loc: "350k lines"
+loc: "650k lines"
 age_years: "12"
 stack: [C#, .NET, ASP.NET Web API, JavaScript, SQL Server]
 team_size: "Lead + 7 engineers"
@@ -25,6 +25,8 @@ metrics:
   - { value: "7–8", label: "engineers led on the rebuild", note: "Team size during the next-generation build." }
   - { value: "50%", label: "of the business layer covered by automated tests", note: "Line coverage reported by the build server at the first release of the new version." }
 takeaway: "Most legacy products don't need a rewrite to work with modern clients, and now AI agents. They need their business rules made safe to call. That is what our AI-integration work does: an agent layer on top of the rules you already trust."
+seo_title: "Leisure membership software rebuilt for the web | Inherit"
+seo_description: "A 12-year-old leisure membership platform rebuilt for the web while the old one kept shipping. 300 operators; business rules kept, not rewritten."
 published_date: 2027-01-07
 placeholders: ["title", "loc", "age_years", "card_metric.value", "steps[3].text", "decisions[2].title", "decisions[2].text", "metrics[0].value", "metrics[0].note", "metrics[2].value", "metrics[2].label", "metrics[2].note", "body"]
 ---
