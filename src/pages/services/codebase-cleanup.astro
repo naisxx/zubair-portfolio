@@ -1,32 +1,53 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Price from '../../components/Price.astro';
+import CaseCard from '../../components/CaseCard.astro';
 import Faq from '../../components/Faq.astro';
-import { freeReadHref, caseHref, voiceCallHref, writingHref, prices, fmt } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
+import { getLiveCaseStudies } from '../../lib/case-studies';
+import { breadcrumbs, faqPage } from '../../lib/jsonld';
+import { serviceWith, offer } from '../../lib/service-ld';
 
-const faqs: { q: string; a: string; upkeep?: boolean }[] = [
+const leisure = (await getLiveCaseStudies()).find((c) => c.data.slug === 'leisure-membership-modernisation');
+
+const faqs: { q: string; a: string; upkeep?: boolean; link?: { text: string; href: string } }[] = [
   { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before we start and once after. You get both reports, so you can run the count yourself.' },
   { q: 'What if you miss the reduction target?', a: 'You pay in proportion. If we reach 60% of the agreed target, you pay 60% of the price. The target is agreed in writing after the free read, before any work starts.' },
   { q: 'Will any features change?', a: 'No. Before we change anything we write a behaviour checklist with you, and every item on it must still pass at the end of the week.' },
   { q: 'Do you need our production data?', a: "No, never. Read-only access to the repository and its CI is enough. We work from the code and the tests, not from your users' data." },
   { q: 'Is one week really enough?', a: 'For one size band, yes. The free read tells us where the weight is, so the week is planned before it starts. Larger codebases move up a band, not into an open-ended project.' },
-  { q: 'What happens after the week?', a: 'You keep the CI checks, lint rules and agent instruction files, so the codebase stays smaller. If you want us to watch it, the upkeep plan starts at ', upkeep: true },
+  { q: 'What happens after the week?', a: 'You keep the CI checks, lint rules and agent instruction files, so the codebase stays smaller. If you want us to watch it, the upkeep plan starts at ', upkeep: true, link: { text: 'upkeep plan', href: '/services/upkeep/' } },
+  { q: "Isn't paying by lines removed a bad incentive?", a: 'It would be, on its own. That is why the behaviour checklist is written with you before any change: a line only counts as removed if every item on the checklist still passes. You review every change through your normal process.' },
+  { q: 'Can you clean up code written with Cursor, Lovable, Bolt or Copilot?', a: 'Yes. Which assistant wrote the code matters less than what the product does and how it is tested. We need read-only access to the repository and its CI.' },
+  { q: 'How is a cleanup different from a rewrite?', a: 'A rewrite replaces the code and, with it, years of behaviour nobody wrote down. A cleanup keeps your stack and your behaviour, removes what is not needed, and leaves checks behind. If a rewrite really is the right answer, the free read will say so.', link: { text: 'free read', href: freeReadHref } },
+];
+const faqText = faqs.map((f) => ({ q: f.q, a: f.a + (f.upkeep ? fmt.eur(prices.upkeepLong) + '.' : '') }));
+const path = '/services/codebase-cleanup/';
+const schema = [
+  serviceWith({ name: 'Codebase cleanup', type: 'AI-generated code cleanup', path, description: 'A one-week cleanup of an AI-built codebase: its behaviour pinned by checks, the code made smaller and readable, paid in proportion to the reduction.', offers: [
+    offer('Cleanup, 20,000 to 50,000 lines, one week', path, 'cleanupWk'),
+    offer('Cleanup, 50,000 to 100,000 lines, one week', path, 'cleanupMWk'),
+    offer('Cleanup, 100,000+ lines, one week', path, 'cleanupLWk'),
+  ] }),
+  faqPage(faqText),
+  breadcrumbs([['Services', '/services/'], ['Codebase cleanup', path]]),
 ];
 ---
 <BaseLayout
-  title="Codebase cleanup · Inherit"
-  description={`Make your AI-built codebase smaller and readable again in one week. From ${fmt.eur(prices.cleanup)}, paid in proportion to the reduction we deliver.`}
-  current="/services/codebase-cleanup/"
-  path="/services/codebase-cleanup/"
+  title="AI-generated code cleanup in one week, fixed price | Inherit"
+  description={`Vibe-coded codebase too big to read? We shrink it in one week with its behaviour pinned by checks. From ${fmt.eur(prices.cleanup)}, paid in proportion to the reduction.`}
+  current="/services/"
+  path={path}
+  schema={schema}
 >
   <section class="phead">
     <div class="wrap">
-      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/#services">services</a>/<b>codebase-cleanup</b></p>
+      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/services/">services</a>/<b>codebase-cleanup</b></p>
       <div class="hero__grid" style="align-items: start">
         <div>
           <p class="in-sechead__path" data-reveal>02 · codebase cleanup</p>
           <h1 data-reveal style="--d: 80ms">Make your AI-built codebase smaller and readable again, in one week.</h1>
-          <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs of startups with paying users and an AI-built codebase. We pin what it does, cut what it doesn't need, and you pay in proportion to the reduction we deliver.</p>
+          <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs of startups with paying users and a codebase written mostly with AI assistants (some call it vibe-coded). We pin what it does, cut what it doesn't need, and you pay in proportion to the reduction we deliver.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
             <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
@@ -52,7 +73,7 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>who-its-for</b></p><h2>Who it is for</h2></div>
       <ul class="bullets">
-        <li data-reveal style="--d: 0ms">Your product has paying users, and most of its code was written with AI assistants.</li>
+        <li data-reveal style="--d: 0ms">Your product has paying users, and most of its code was written with AI assistants: Cursor, Copilot, Claude Code, Lovable, Bolt or similar.</li>
         <li data-reveal style="--d: 100ms">Every new feature breaks an old one, and nobody on the team can say exactly why.</li>
         <li data-reveal style="--d: 200ms">Your engineers now spend more time reading the code than changing it.</li>
       </ul>
@@ -74,7 +95,7 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b> · 1 week</p><h2>How it works</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b> · 1 week</p><h2>How it works, in one week</h2></div>
       <ol class="tl">
         <li data-reveal style="--d: 0ms"><span class="tl__when">before</span><div><b>Free read and a target</b><span>We read the code, then agree a reduction target and the size band in writing.</span></div></li>
         <li data-reveal style="--d: 80ms"><span class="tl__when">day 1</span><div><b>Behaviour checklist</b><span>We write down what the product must keep doing, and turn it into checks that run.</span></div></li>
@@ -103,32 +124,24 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
     </div>
   </section>
 
+  {leisure && (
   <section class="sec">
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>proof</b></p><h2>Proof</h2></div>
-      <div class="cards2">
-        <div data-reveal style="--d: 0ms"><a class="in-case" href={caseHref}>
-          <span class="in-case__tab">cleanup / [slug].md</span>
-          <div class="in-case__body">
-            <p class="in-case__meta"><span class="ph">[Industry]</span> · <span class="ph">[N]k</span> lines · AI-built</p>
-            <h3 class="in-case__title"><span class="ph">[Outcome: what got smaller, in how long, with what unchanged]</span></h3>
-            <div class="in-case__foot"><div class="in-case__metric">−[N]%<small>lines, counted with cloc</small></div><span class="in-case__go">Read</span></div>
-          </div>
-        </a></div>
-        <div data-reveal style="--d: 120ms"><a class="teaser" href={writingHref}>
-          <p class="in-sechead__path" style="margin: 0">~/<b>writing</b> · long write-ups</p>
-          <h3>Long write-ups from real codebases: what we found, what we cut and why</h3>
-          <span class="in-link">See the writing</span>
-        </a></div>
+      <div>
+        <p class="in-sechead__path" data-reveal style="margin-bottom: 16px">closest proof so far · modernisation</p>
+        <div class="cards2"><CaseCard study={leisure} vt={false} /></div>
+        <p class="muted" data-reveal style="margin-top: 20px; max-width: 36em">The business layer was made testable first: 50% of it was covered by automated tests before the new version depended on it. It is the same "pin behaviour before change" discipline a cleanup starts with.</p>
       </div>
     </div>
   </section>
+  )}
 
   <section class="sec">
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
       <ul class="wont">
-        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Rewrite it in a new language</s><span>We keep your stack. A rewrite is a different, riskier project, and not what you need to move faster.</span></div></li>
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Rewrite it in a new language</s><span>We keep your stack. A rewrite is a different, riskier project, and not what you need to move faster. If a rewrite is on the table, a <a class="in-link" href="/services/codebase-takeover/">takeover plan</a> is where that conversation starts.</span></div></li>
         <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Change your features</s><span>Behaviour stays exactly as it is. That's what the checklist is for.</span></div></li>
         <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Work without tests</s><span>If the checks don't exist yet, writing them is the first part of the week.</span></div></li>
       </ul>
@@ -137,7 +150,7 @@ const faqs: { q: string; a: string; upkeep?: boolean }[] = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · 6</p><h2>Questions</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · {faqs.length}</p><h2>Questions</h2></div>
       <div data-reveal>
         <Faq items={faqs} />
       </div>

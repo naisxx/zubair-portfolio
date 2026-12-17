@@ -3,35 +3,46 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt, range } from '../../settings';
+import { breadcrumbs, faqPage } from '../../lib/jsonld';
+import { serviceWith, offer } from '../../lib/service-ld';
 
-const faqs = [
+const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
   { q: 'Who is it for?', a: 'Teams we have already worked with, after a cleanup, a takeover or an integration. It keeps what we put in place working. It is not a general maintenance contract for any codebase.' },
   { q: 'What is included each month?', a: 'The guardrails we installed (CI checks, lint rules, agent instruction files) kept current, a regression check against your behaviour checklist or acceptance tests, with failures investigated.' },
   { q: 'What decides the price?', a: 'The size of the codebase and how many checks and guardrails there are to keep up. The price is set in the proposal at the end of the project.' },
   { q: 'Can I stop at any time?', a: 'Yes, with the notice period written in the plan. You keep everything we installed.' },
-  { q: 'Do you need production data?', a: 'No, never. Read-only access to the repository and CI, under NDA.' },
-  { q: 'Does it include new features?', a: 'No. If you want changes built, that is a separate scoped piece of work, or a codebase takeover if you want us to own the codebase.' },
+  { q: 'Do you need production data?', a: 'No, never. Read-only access to the repository and CI.', link: { text: 'Read-only access', href: '/security/' } },
+  { q: 'Does it include new features?', a: 'No. If you want changes built, that is a separate scoped piece of work, or a codebase takeover if you want us to own the codebase.', link: { text: 'codebase takeover', href: '/services/codebase-takeover/' } },
+  { q: 'Can we buy upkeep without a project with you first?', a: 'No. Upkeep keeps up guardrails and checks that we put in place and know. For a codebase we have not worked on, start with a free codebase read; a cleanup or a takeover plan usually comes first.', link: { text: 'free codebase read', href: freeReadHref } },
+];
+const path = '/services/upkeep/';
+const schema = [
+  serviceWith({ name: 'Upkeep plan', type: 'Codebase maintenance plan', path, description: 'A monthly plan after a cleanup, takeover or AI integration: CI checks, lint rules and agent instruction files kept current, and regression checks run each month.', offers: [offer('Upkeep plan', path, 'upkeep', 'upkeepMax')] }),
+  faqPage(faqs),
+  breadcrumbs([['Services', '/services/'], ['Upkeep plan', path]]),
 ];
 ---
 <BaseLayout
-  title="Upkeep plan · Inherit"
-  description={`Keep the codebase clean as AI keeps writing code. Monthly guardrail upkeep and regression checks, from ${fmt.eur(prices.upkeepLong)}.`}
-  current="/services/codebase-cleanup/"
-  path="/services/upkeep/"
+  title="Codebase upkeep plan for AI-written code | Inherit"
+  description={`Monthly upkeep after a cleanup, takeover or integration: CI checks, lint rules and agent instruction files kept current. ${range.eur(prices.upkeep, prices.upkeepMax).replace('/mo', '')} a month.`}
+  current="/services/"
+  path={path}
+  schema={schema}
 >
   <section class="phead">
     <div class="wrap">
-      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/#services">services</a>/<b>upkeep</b></p>
+      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/services/">services</a>/<b>upkeep</b></p>
       <div class="hero__grid" style="align-items: start">
         <div>
-          <p class="in-sechead__path" data-reveal>05 · upkeep plan</p>
+          <p class="in-sechead__path" data-reveal>04 · upkeep plan</p>
           <h1 data-reveal style="--d: 80ms">Keep the codebase clean as AI keeps writing code.</h1>
-          <p class="phead__sub" data-reveal style="--d: 160ms">A monthly plan for teams we have already worked with. We keep the guardrails current and run the regression checks, so the gains from the project do not wear off.</p>
+          <p class="phead__sub" data-reveal style="--d: 160ms">A monthly plan for teams we have already worked with, after a cleanup, a takeover or an AI integration. We keep the guardrails current and run the regression checks, so the gains from the project do not wear off.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
             <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
           </div>
+          <p class="muted" data-reveal style="--d: 300ms; margin-top: 20px; font-size: 16px">New here? Upkeep follows a project. Start with a <a class="in-link" href={freeReadHref}>free codebase read</a> or see the <a class="in-link" href="/services/">services</a>.</p>
         </div>
       </div>
       <div class="in-facts" data-reveal style="--d: 320ms">
@@ -47,7 +58,7 @@ const faqs = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>who-its-for</b></p><h2>Who it is for</h2></div>
       <ul class="bullets">
-        <li data-reveal style="--d: 0ms">We have just cleaned up, taken over or integrated something for you, and you want it to stay that way.</li>
+        <li data-reveal style="--d: 0ms">We have just <a class="in-link" href="/services/codebase-cleanup/">cleaned up</a>, <a class="in-link" href="/services/codebase-takeover/">taken over</a> or <a class="in-link" href="/services/ai-integration/">integrated</a> something for you, and you want it to stay that way.</li>
         <li data-reveal style="--d: 100ms">Your team keeps using AI assistants to write code, and the codebase starts to grow back.</li>
         <li data-reveal style="--d: 200ms">You have no one on staff whose job is to watch the checks.</li>
       </ul>
@@ -56,7 +67,7 @@ const faqs = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>deliverables</b> · each month</p><h2>What you get</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>deliverables</b> · each month</p><h2>What you get each month</h2></div>
       <ul class="deliv">
         <li data-reveal style="--d: 0ms"><i>01</i><b>Guardrails kept current</b><span>CI checks, lint rules and agent instruction files updated as your code and tools change.</span></li>
         <li data-reveal style="--d: 80ms"><i>02</i><b>Regression checks</b><span>Your behaviour checklist or acceptance tests run, and failures investigated.</span></li>
@@ -80,7 +91,7 @@ const faqs = [
     </div>
   </section>
 
-  <OfferCases offer="upkeep" />
+  <OfferCases offer="upkeep" intro="The longest-running example: 14 government systems, about 800k lines of code across them, that our founder has kept running and changing since 2014." />
 
   <section class="sec">
     <div class="wrap split">

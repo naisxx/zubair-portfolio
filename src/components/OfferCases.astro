@@ -3,14 +3,15 @@
 import CaseCard from './CaseCard.astro';
 import { getLiveCaseStudies } from '../lib/case-studies';
 import { caseHref } from '../settings';
-interface Props { offer: string }
-const { offer } = Astro.props;
+interface Props { offer: string; intro?: string }
+const { offer, intro } = Astro.props;
 const studies = (await getLiveCaseStudies()).filter((c) => c.data.related_offer === offer);
 ---
 <section class="sec">
   <div class="wrap split">
     <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>proof</b> · {studies.length} {studies.length === 1 ? 'file' : 'files'}</p><h2>Related case studies</h2></div>
     <div>
+      {intro && <p class="muted" data-reveal style="margin-bottom: 24px; max-width: 36em; font-size: 18px; line-height: 1.55">{intro}</p>}
       <div class="cards2">
         {studies.map((c, i) => <CaseCard study={c} delay={i * 120} vt={false} />)}
       </div>
