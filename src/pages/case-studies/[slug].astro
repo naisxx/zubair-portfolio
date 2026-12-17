@@ -47,7 +47,7 @@ const schema = [
   <CaseVtStyle slot="head" />
   <section class="phead casehead" style={`view-transition-name: case-${d.slug}`}>
     <div class="wrap">
-      <p class="crumbs" data-reveal><a href="/">~</a>/<a href="/case-studies/">case-studies</a>/<b>{d.slug}.md</b></p>
+      <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">~</a>/<a href="/case-studies/">case-studies</a>/<b>{d.slug}.md</b></nav>
       <span class="tag" data-reveal style="--d: 60ms">{d.offer_tag.toLowerCase()}</span>
       <h1 data-reveal style="--d: 120ms">{d.title}</h1>
       <div class="in-facts" data-reveal style="--d: 220ms">

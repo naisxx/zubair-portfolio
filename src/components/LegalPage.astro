@@ -10,7 +10,7 @@ const schema = [{ '@type': 'WebPage', url: abs(`/${slug}/`), name: h1, descripti
 <BaseLayout title={title} description={description} path={`/${slug}/`} noindex schema={schema}>
   <section class="phead">
     <div class="wrap">
-      <p class="crumbs" data-reveal><a href="/">~</a>/<b>{slug}</b></p>
+      <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">~</a>/<b>{slug}</b></nav>
       <h1 data-reveal style="--d: 60ms">{h1}</h1>
       <p class="phead__sub" data-reveal style="--d: 120ms">{lead}</p>
       <p class="draftnote" data-reveal style="--d: 180ms" role="note">Draft, pending review. Not yet checked by a lawyer; bracketed items are still to be filled in.</p>
