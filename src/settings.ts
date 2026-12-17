@@ -43,11 +43,11 @@ export const fmt = {
 };
 
 export const nav = [
-  { label: 'Services', href: '/services/codebase-cleanup/' },
+  { label: 'Services', href: '/services/' },
   { label: 'Case studies', href: '/case-studies/' },
   { label: 'Open source', href: '/#open-source' },
   { label: 'Writing', href: '/writing/' },
-  { label: 'About', href: '/#about' },
+  { label: 'About', href: '/about/' },
 ];
 export const freeReadHref = '/free-read/';
 
