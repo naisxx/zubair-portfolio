@@ -11,7 +11,7 @@ import { serviceWith, offer } from '../../lib/service-ld';
 const leisure = (await getLiveCaseStudies()).find((c) => c.data.slug === 'leisure-membership-modernisation');
 
 const faqs: { q: string; a: string; upkeep?: boolean; link?: { text: string; href: string } }[] = [
-  { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before we start and once after. You get both reports, so you can run the count yourself.' },
+  { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before we start and once after. Generated files and vendored libraries are left out of both counts. Test code is counted separately, so tests we add never reduce the number we report. You get both reports, so you can run the count yourself.' },
   { q: 'What if you miss the reduction target?', a: 'You pay in proportion. If we reach 60% of the agreed target, you pay 60% of the price. The target is agreed in writing after the free read, before any work starts.' },
   { q: 'Will any features change?', a: 'No. Before we change anything we write a behaviour checklist with you, and every item on it must still pass at the end of the week.' },
   { q: 'Do you need our production data?', a: "No, never. Read-only access to the repository and its CI is enough. We work from the code and the tests, not from your users' data." },
@@ -101,7 +101,7 @@ const schema = [
         <li data-reveal style="--d: 80ms"><span class="tl__when">day 1</span><div><b>Behaviour checklist</b><span>We write down what the product must keep doing, and turn it into checks that run.</span></div></li>
         <li data-reveal style="--d: 160ms"><span class="tl__when">days 2–4</span><div><b>Reduce</b><span>Duplicate code, dead paths and unused dependencies go. Each change is small and reviewed.</span></div></li>
         <li data-reveal style="--d: 240ms"><span class="tl__when">day 5</span><div><b>Guardrails</b><span>CI checks, lint rules and agent instruction files land, so the gains hold.</span></div></li>
-        <li data-reveal style="--d: 320ms"><span class="tl__when">handover</span><div><b>Count and invoice</b><span>Lines are counted again with the same open-source counter. You pay for what was delivered.</span></div></li>
+        <li data-reveal style="--d: 320ms"><span class="tl__when">handover</span><div><b>Count and invoice</b><span>Lines are counted again with the same open-source counter and the same rules: generated files and vendored libraries left out, test code counted separately. You pay for what was delivered.</span></div></li>
       </ol>
     </div>
   </section>
@@ -118,7 +118,7 @@ const schema = [
             <tr><td>100,000+</td><td><Price k="cleanupL" class="price__amt" /></td><td class="muted">Agreed after the free read</td></tr>
           </tbody>
         </table>
-        <div class="price__note"><b>60% → 60%</b><span>If we hit 60% of the agreed target, you pay 60% of the price. Lines are counted with an open-source counter, before and after.</span></div>
+        <div class="price__note"><b>60% → 60%</b><span>If we hit 60% of the agreed target, you pay 60% of the price. Lines are counted with an open-source counter, before and after. Generated files and vendored libraries are left out, and test code is counted separately, so added tests never reduce the measured reduction.</span></div>
         <div class="price__cur"><p class="muted mono" style="font-size: 13px">Prices in EUR, excluding VAT.</p></div>
       </div>
     </div>
