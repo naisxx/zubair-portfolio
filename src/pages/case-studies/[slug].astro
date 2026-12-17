@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Price from '../../components/Price.astro';
 import CaseCard from '../../components/CaseCard.astro';
 import { freeReadHref, offers, offerHref, type OfferSlug } from '../../settings';
+import { abs, article, breadcrumbs } from '../../lib/jsonld';
 import { getLiveCaseStudies, getRoutableCaseStudies } from '../../lib/case-studies';
 
 export async function getStaticPaths() {
@@ -25,12 +26,22 @@ const live = (await getLiveCaseStudies()).filter((c) => c.data.slug !== d.slug);
 const related = live.find((c) => c.data.offer_tag === d.offer_tag) ?? live[0];
 
 const industry = d.industry.replace(/\s*\(.*\)$/, '');
+const path = `/case-studies/${d.slug}/`;
+const title = d.seo_title ?? `Case study: ${industry}, ${d.region} | Inherit`;
+const description = d.seo_description ?? `Case study: ${industry.charAt(0).toLowerCase() + industry.slice(1)}, ${d.region}. ${d.card_metric.value} ${d.card_metric.label}. Led by our founder; company name withheld.`;
+const schema = [
+  article({ headline: d.title, description, path, published: d.published_date, aboutPath: offer?.built ? `/services/${d.related_offer}/` : undefined }),
+  breadcrumbs([['Case studies', '/case-studies/'], [d.title, path]]),
+];
 ---
 <BaseLayout
-  title={d.seo_title ?? `Case study: ${industry}, ${d.region} · Inherit`}
-  description={d.seo_description ?? `Case study: ${industry.charAt(0).toLowerCase() + industry.slice(1)}, ${d.region}. ${d.card_metric.value} ${d.card_metric.label}. Led by our founder; company name withheld.`}
+  title={title}
+  description={description}
   current="/case-studies/"
-  path={`/case-studies/${d.slug}/`}
+  path={path}
+  ogType="article"
+  publishedTime={d.published_date}
+  schema={schema}
   progress
 >
   <CaseVtStyle slot="head" />

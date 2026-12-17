@@ -3,6 +3,7 @@ import CaseVtStyle from '../../components/CaseVtStyle.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseCard from '../../components/CaseCard.astro';
 import { getLiveCaseStudies } from '../../lib/case-studies';
+import { abs, breadcrumbs } from '../../lib/jsonld';
 
 const studies = await getLiveCaseStudies();
 const chips = [
@@ -12,12 +13,18 @@ const chips = [
   { id: 'ai-integration', label: 'AI integration' },
   { id: 'modernisation', label: 'Modernisation' },
 ];
+const schema = [
+  { '@type': 'CollectionPage', '@id': abs('/case-studies/') + '#page', url: abs('/case-studies/'), name: 'Legacy software takeover case studies', inLanguage: 'en',
+    mainEntity: { '@type': 'ItemList', numberOfItems: studies.length, itemListElement: studies.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/case-studies/${c.data.slug}/`), name: c.data.title })) } },
+  breadcrumbs([['Case studies', '/case-studies/']]),
+];
 ---
 <BaseLayout
   title="Legacy software takeover case studies | Inherit"
   description="Five anonymised case studies: codebase takeovers, modernisations and AI agents in production. Real scale, stack and results; company names withheld."
   current="/case-studies/"
   path="/case-studies/"
+  schema={schema}
 >
   <CaseVtStyle slot="head" />
   <section class="phead">
