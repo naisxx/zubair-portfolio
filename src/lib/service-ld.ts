@@ -23,7 +23,7 @@ export function serviceWith(o: { name: string; type: string; path: string; descr
 }
 
 /** ItemList of Service @ids (the Services hub). */
-export function itemList(name: string, refs: string[]): Node {
-  return { '@type': 'ItemList', name, itemListElement: refs.map((id, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': id } })) };
+export function itemList(name: string, refs: { id: string; name: string; url: string }[]): Node {
+  return { '@type': 'ItemList', name, itemListElement: refs.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.url, item: { '@id': r.id } })) };
 }
 export { ids };

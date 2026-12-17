@@ -19,17 +19,17 @@ const faqs = [
   { q: 'Do you need our production data?', a: 'No, never. Read-only access to the repository and CI is enough.' },
 ];
 
-const services = ['ai-integration', 'codebase-cleanup', 'codebase-takeover', 'upkeep'];
+const services = (['ai-integration', 'codebase-cleanup', 'codebase-takeover', 'upkeep'] as const).map((s) => ({ id: abs(`/services/${s}/`) + '#service', name: offers[s].name, url: abs(`/services/${s}/`) }));
 const schema = [
   { '@type': 'CollectionPage', '@id': abs('/services/') + '#page', url: abs('/services/'), name: 'Services for legacy and AI-built codebases', isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#organization') } },
-  itemList('Inherit services', services.map((s) => abs(`/services/${s}/`) + '#service')),
+  itemList('Inherit services', services),
   faqPage(faqs),
   breadcrumbs([['Services', '/services/']]),
 ];
 ---
 <BaseLayout
   title="Services for legacy and AI-built codebases | Inherit"
-  description="Four fixed-price services for legacy and AI-built codebases, each starting with a free 2-page codebase read. Prices in EUR, for software teams in Europe."
+  description="Four services with fixed prices for legacy and AI-built codebases, each starting with a free 2-page codebase read. Prices in EUR, for software teams in Europe."
   current="/services/"
   path="/services/"
   schema={schema}
@@ -41,7 +41,7 @@ const schema = [
       <div class="hub-hero">
         <div>
           <h1 data-reveal style="--d: 80ms">Four ways we work on a codebase, one way to start</h1>
-          <p class="phead__sub" data-reveal style="--d: 160ms">Every service rests on the same skill: reading an unfamiliar codebase fast and judging what it will cost to change. Each one starts with a free 2-page read, and each has a fixed price in EUR.</p>
+          <p class="phead__sub" data-reveal style="--d: 160ms">Every service rests on the same skill: reading an unfamiliar codebase fast and judging what it will cost to change. Each one starts with a free 2-page read, and each has a fixed price in EUR, quoted per week, per month or per project.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
             <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
@@ -76,7 +76,7 @@ const schema = [
           </div>
           <dl class="ledger__prices">
             <div class="ledger__price ledger__price--free"><dt>price</dt><dd>€0</dd></div>
-            <p class="ledger__terms">A 2-page written read. We take three a month.</p>
+            <div><p class="ledger__terms">A 2-page written read. We take three a month.</p></div>
           </dl>
           <a class="in-btn in-btn--primary in-btn--sm" href={freeReadHref}><span class="in-btn__label">How the free read works</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
           <span class="in-stamp ledger__stamp" style="--tilt: -4deg" aria-hidden="true">Read-only<small>access only</small></span>
@@ -96,7 +96,7 @@ const schema = [
           <dl class="ledger__prices">
             <div class="ledger__price"><dt>assessment</dt><dd><PriceRange lo="ready" hi="readyMax" /></dd></div>
             <div class="ledger__price"><dt>build</dt><dd><PriceRange lo="ai" hi="aiMax" /></dd></div>
-            <p class="ledger__terms">Assessment: fixed fee. Build: paid when acceptance tests pass.</p>
+            <div><p class="ledger__terms">Assessment: fixed fee. Build: paid when acceptance tests pass.</p></div>
           </dl>
           <span class="ledger__more" aria-hidden="true">How it works</span>
         </li>
@@ -116,7 +116,7 @@ const schema = [
             <div class="ledger__price"><dt>20–50k lines</dt><dd><Price k="cleanupWk" /></dd></div>
             <div class="ledger__price"><dt>50–100k lines</dt><dd><Price k="cleanupMWk" /></dd></div>
             <div class="ledger__price"><dt>100k+ lines</dt><dd><Price k="cleanupLWk" /></dd></div>
-            <p class="ledger__terms">Paid in proportion to the reduction.</p>
+            <div><p class="ledger__terms">Paid in proportion to the reduction.</p></div>
           </dl>
           <span class="ledger__more" aria-hidden="true">How it works</span>
         </li>
@@ -135,7 +135,7 @@ const schema = [
           <dl class="ledger__prices">
             <div class="ledger__price"><dt>plan</dt><dd><PriceRange lo="takeover" hi="takeoverMax" /></dd></div>
             <div class="ledger__price"><dt>takeover</dt><dd><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" /></dd></div>
-            <p class="ledger__terms">Plan: fixed fee. Takeover: monthly.</p>
+            <div><p class="ledger__terms">Plan: fixed fee. Takeover: monthly.</p></div>
           </dl>
           <span class="ledger__more" aria-hidden="true">How it works</span>
         </li>
@@ -153,7 +153,7 @@ const schema = [
           </div>
           <dl class="ledger__prices">
             <div class="ledger__price"><dt>per month</dt><dd><PriceRange lo="upkeep" hi="upkeepMax" /></dd></div>
-            <p class="ledger__terms">Paid monthly.</p>
+            <div><p class="ledger__terms">Paid monthly.</p></div>
           </dl>
           <span class="ledger__more" aria-hidden="true">How it works</span>
         </li>
