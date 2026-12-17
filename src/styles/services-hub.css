@@ -25,6 +25,8 @@
 .ledger__price dd { margin: 0; font: 500 17px/1.4 var(--font-mono); white-space: nowrap; }
 .ledger__price--free dd { color: var(--accent); font-size: 22px; }
 .ledger__terms { font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin: 10px 0 0; }
+.ledger__terms { grid-column: 4; }
+.ledger__row--free .ledger__terms { padding-right: 130px; }
 .ledger__more { grid-column: 4; margin-top: 18px; font: 500 13px/1.4 var(--font-mono); letter-spacing: 0.04em; color: var(--accent); }
 .ledger__more::after { content: " →"; }
 .ledger__row > .in-btn { grid-column: 4; justify-self: start; margin-top: 18px; position: relative; z-index: 3; }
@@ -49,7 +51,8 @@
 @media (max-width: 768px) {
   .ledger__row { grid-template-columns: 48px minmax(0, 1fr); gap: 20px 24px; padding: 32px 0; }
   .ledger__body { grid-column: 2; }
-  .ledger__prices, .ledger__more, .ledger__row > .in-btn { grid-column: 1 / -1; }
+  .ledger__prices, .ledger__terms, .ledger__more, .ledger__row > .in-btn { grid-column: 1 / -1; }
+  .ledger__row--free .ledger__terms { padding-right: 0; }
   .ledger__prices { border-top: 1px dashed var(--rule); padding-top: 14px; }
   .ledger__row--free .ledger__prices { padding-right: 0; }
   .hub-compare th:nth-child(2), .hub-compare td:nth-child(2) { display: none; }
