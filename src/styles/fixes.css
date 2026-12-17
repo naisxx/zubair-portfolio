@@ -165,6 +165,7 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 }
 
 /* INH-18: case cards in a row share one height; divider, number, label and "Read" sit on the same baseline across cards */
+.cards3 { grid-auto-rows: 1fr; } /* every card as tall as the tallest, also when the grid wraps to 2 or 1 columns */
 .cards3 > [data-case-card] { display: flex; }
 .cards3 > [data-case-card] > .in-case { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .cards3 > [data-case-card] .in-case__body { flex: 1; display: flex; flex-direction: column; }

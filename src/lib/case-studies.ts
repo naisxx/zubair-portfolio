@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type CaseStudy = CollectionEntry<'case-studies'>;
 
 // Display order: the three featured studies first (Home shows these), then the rest.
-const order = ['leisure-membership-modernisation', 'attractions-venue-takeover', 'public-sector-erp-longevity', 'legal-software-handover'];
+const order = ['leisure-membership-modernisation', 'attractions-venue-takeover', 'ai-agents-data-software', 'public-sector-erp-longevity', 'legal-software-handover'];
 const rank = (s: CaseStudy) => { const i = order.indexOf(s.data.slug); return i < 0 ? order.length : i; };
 
 /** Published studies only. A study with `draft: true` (none right now) never appears in the index, Home, related links or counts. */
