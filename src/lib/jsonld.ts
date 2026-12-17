@@ -15,7 +15,7 @@ export function organization(): Node {
   return {
     '@type': ['Organization', 'ProfessionalService'], '@id': ids.org, name: studio.name, url: abs('/'),
     logo: abs('/favicon.svg'), description: 'Founder-led studio that takes over legacy and AI-built codebases and makes them clean, agent-ready, or correctly valued.',
-    founder: { '@id': ids.person }, areaServed: { '@type': 'Place', name: 'Europe' }, knowsAbout, ...(s.length ? { sameAs: s } : {}),
+    founder: { '@id': ids.person }, areaServed: { '@type': 'Place', name: 'Europe, Australia and worldwide' }, knowsAbout, ...(s.length ? { sameAs: s } : {}),
   };
 }
 
@@ -50,7 +50,7 @@ export function service(o: { name: string; type: string; path: string; descripti
     : { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: p.min, ...(p.max != null ? { maxPrice: p.max } : {}), valueAddedTaxIncluded: false };
   return {
     '@type': 'Service', '@id': abs(o.path) + '#service', name: o.name, serviceType: o.type, description: o.description, url: abs(o.path),
-    provider: { '@id': ids.org }, areaServed: { '@type': 'Place', name: 'Europe' },
+    provider: { '@id': ids.org }, areaServed: { '@type': 'Place', name: 'Europe, Australia and worldwide' },
     ...(spec ? { offers: { '@type': 'Offer', url: abs(o.path), priceCurrency: 'EUR', priceSpecification: spec } } : {}),
   };
 }

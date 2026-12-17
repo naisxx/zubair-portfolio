@@ -31,4 +31,4 @@ placeholders: ["loc", "stack", "team_size", "decisions[1].title", "decisions[1].
 
 Government departments need systems that keep working long after the team that built them has moved on: budgets, tax, payroll, court cases and stamp sales across several cities. Rules change every year, and the people using the system are not software experts.
 
-Since 2014 our founder has worked as technical consultant on these systems, from requirements to deployment to long-term support, including the tax administration system of a provincial revenue board, the ERP of a provincial law department, and a field-monitoring app and dashboard for an Asian Development Bank-financed education programme.
+Since 2014 our founder has worked as technical consultant on these systems, from requirements to deployment to long-term support, including the tax administration system of a provincial revenue board, the ERP of a provincial law department, and a field-monitoring app and dashboard for a development-bank-financed education programme.
