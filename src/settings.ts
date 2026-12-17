@@ -11,11 +11,16 @@ export const studio = {
 export const siteUrl: string = String(import.meta.env.SITE || 'https://example.com').replace(/\/$/, '');
 
 export type Price = { eur: number; per?: string };
+const cleanupEur = { s: 3500, m: 6000, l: 8000 }; // one source for the bare and the per-week cleanup prices
 export const prices = {
   ai: { eur: 8000 },
-  cleanup: { eur: 3500 },
-  cleanupM: { eur: 6000 },
-  cleanupL: { eur: 8000 },
+  cleanup: { eur: cleanupEur.s },
+  cleanupM: { eur: cleanupEur.m },
+  cleanupL: { eur: cleanupEur.l },
+  // Same prices with the unit, for the Services hub and JSON-LD (Home keeps the bare `cleanup`).
+  cleanupWk: { eur: cleanupEur.s, per: '/week' },
+  cleanupMWk: { eur: cleanupEur.m, per: '/week' },
+  cleanupLWk: { eur: cleanupEur.l, per: '/week' },
   aiMax: { eur: 20000 },
   takeover: { eur: 3000 },
   takeoverMax: { eur: 6000 },
@@ -58,6 +63,8 @@ export const offers = {
 } as const satisfies Record<string, { name: string; short: string; out: string; price: keyof typeof prices; built: boolean }>;
 export type OfferSlug = keyof typeof offers;
 export const offerHref = (slug: string) => (slug in offers && offers[slug as OfferSlug].built ? `/services/${slug}/` : '/#services');
+export const servicesHref = '/services/';
+export const aboutHref = '/about/';
 export const readinessHref = '/services/ai-integration/#agent-readiness';
 export const writingHref = '/writing/';
 // Pages that exist for the legal/trust links.

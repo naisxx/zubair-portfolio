@@ -1,0 +1,67 @@
+/* /services/ hub (INH-25, design/inh-25/services.md). A ledger of equal rows, a comparison table, a decision list. Tokens only. */
+.phead--hub h1 { max-width: 20ch; }
+.hub-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: end; }
+.hub-hero__note { padding-bottom: 8px; }
+
+.ledger { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.ledger__row { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 40px; padding: 40px 0; border-top: 1px solid var(--rule); transition: background var(--dur-fast) var(--ease-out); }
+.ledger__row:hover { background: var(--paper-raised); }
+.ledger__row:hover .ledger__name a { color: var(--accent); }
+.ledger__row:has(.ledger__link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+.ledger__n { font: 500 13px/1.6 var(--font-mono); color: var(--accent); margin: 4px 0 0; }
+.ledger__tag { display: inline-block; font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.04em; color: var(--accent); margin-bottom: 10px; }
+.ledger__name { font: 600 28px/1.15 var(--font-display); letter-spacing: -0.01em; margin: 0 0 12px; }
+.ledger__name a { color: var(--ink); text-decoration: none; }
+.ledger__link::after { content: ""; position: absolute; inset: 0; }
+.ledger__out { font: 600 18px/1.4 var(--font-sans); margin: 0; }
+.ledger__who { font-size: 16px; line-height: 1.55; color: var(--ink-muted); margin: 0; }
+.hub-get { list-style: none; margin: 12px 0 0; padding: 0; font-size: 16px; line-height: 1.5; }
+.hub-get li { padding-left: 20px; position: relative; }
+.hub-get li + li { margin-top: 4px; }
+.hub-get li::before { content: "+"; position: absolute; left: 0; font-family: var(--font-mono); color: var(--accent); }
+.ledger__prices { margin: 0; align-self: start; }
+.ledger__price { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 4px 0; }
+.ledger__price dt { font: 400 12px/1.4 var(--font-mono); letter-spacing: 0.04em; color: var(--ink-muted); }
+.ledger__price dd { margin: 0; font: 500 17px/1.4 var(--font-mono); white-space: nowrap; }
+.ledger__price--free dd { color: var(--accent); font-size: 22px; }
+.ledger__terms { font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin: 10px 0 0; }
+.ledger__more { grid-column: 4; margin-top: 18px; font: 500 13px/1.4 var(--font-mono); letter-spacing: 0.04em; color: var(--accent); }
+.ledger__more::after { content: " →"; }
+.ledger__row > .in-btn { grid-column: 4; justify-self: start; margin-top: 18px; position: relative; z-index: 3; }
+.ledger__stamp { position: absolute; right: 0; top: 36px; z-index: 2; pointer-events: none; }
+.ledger__row--free .ledger__prices { padding-right: 130px; }
+.ledger__fine { margin-top: 20px; }
+
+.hub-compare .price__amt { font-size: 18px; white-space: nowrap; }
+.hub-compare th[scope="row"] { font: 600 17px/1.4 var(--font-sans); text-align: left; padding: 22px 16px 22px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.hub-compare th[scope="row"] a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.hub-compare th[scope="row"] a:hover { color: var(--accent); }
+.hub-compare td { font-family: var(--font-sans); }
+.hub-compare td:first-child { font-family: var(--font-sans); }
+.hub-compare td.muted, .hub-compare td:nth-child(2), .hub-compare td:nth-child(3) { font-size: 15px; line-height: 1.5; }
+.hub-pick li { padding-top: 20px; padding-bottom: 20px; }
+.hub-pick a { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+
+@media (max-width: 1024px) {
+  .ledger__row { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
+  .hub-hero { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+  .ledger__row { grid-template-columns: 48px minmax(0, 1fr); gap: 20px 24px; padding: 32px 0; }
+  .ledger__body { grid-column: 2; }
+  .ledger__prices, .ledger__more, .ledger__row > .in-btn { grid-column: 1 / -1; }
+  .ledger__prices { border-top: 1px dashed var(--rule); padding-top: 14px; }
+  .ledger__row--free .ledger__prices { padding-right: 0; }
+  .hub-compare th:nth-child(2), .hub-compare td:nth-child(2) { display: none; }
+}
+@media (max-width: 640px) {
+  .ledger__row { grid-template-columns: minmax(0, 1fr); }
+  .ledger__row > * { grid-column: 1; }
+  .ledger__name { font-size: 24px; }
+  .ledger__stamp, .hub-hero__note { display: none; }
+  .hub-compare th[scope="row"] { display: block; border: 0; padding: 0 0 4px; }
+  .hub-compare td::before { content: attr(data-label); display: block; font: 400 12px/1.4 var(--font-mono); letter-spacing: 0.04em; color: var(--ink-muted); }
+  .hub-compare td { padding: 6px 0; }
+  .hub-compare td:nth-child(2) { display: none; }
+  .hub-pick a { text-decoration: underline; }
+}

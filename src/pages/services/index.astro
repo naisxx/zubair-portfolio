@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceRange from '../../components/PriceRange.astro';
+import Price from '../../components/Price.astro';
+import Faq from '../../components/Faq.astro';
+import PenFilter from '../../components/pen/PenFilter.astro';
+import PenNote from '../../components/pen/PenNote.astro';
+import PenArrow from '../../components/pen/PenArrow.astro';
+import PenCircle from '../../components/pen/PenCircle.astro';
+import { freeReadHref, voiceCallHref, caseHref, offers } from '../../settings';
+import { breadcrumbs, faqPage, abs } from '../../lib/jsonld';
+import { itemList } from '../../lib/service-ld';
+import '../../styles/services-hub.css';
+
+const faqs = [
+  { q: 'Why a free read before every service?', a: 'Because the price depends on the codebase. The read tells us its size, its weak points and whether we can help, so the proposal has a real number in it.' },
+  { q: 'Are the prices fixed?', a: 'Yes, once agreed in the written proposal. The ranges on this site are guides; the proposal gives the exact figure. Prices are in EUR, excluding VAT.' },
+  { q: 'Who does the work?', a: 'Our founder, Zubair Noor, leads every engagement, with three full-time engineers doing the work.' },
+  { q: 'Do you need our production data?', a: 'No, never. Read-only access to the repository and CI is enough.' },
+];
+
+const services = ['ai-integration', 'codebase-cleanup', 'codebase-takeover', 'upkeep'];
+const schema = [
+  { '@type': 'CollectionPage', '@id': abs('/services/') + '#page', url: abs('/services/'), name: 'Services for legacy and AI-built codebases', isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#organization') } },
+  itemList('Inherit services', services.map((s) => abs(`/services/${s}/`) + '#service')),
+  faqPage(faqs),
+  breadcrumbs([['Services', '/services/']]),
+];
+---
+<BaseLayout
+  title="Services for legacy and AI-built codebases | Inherit"
+  description="Four fixed-price services for legacy and AI-built codebases, each starting with a free 2-page codebase read. Prices in EUR, for software teams in Europe."
+  current="/services/"
+  path="/services/"
+  schema={schema}
+>
+  <PenFilter />
+  <section class="phead phead--hub">
+    <div class="wrap">
+      <p class="crumbs" data-reveal><a href="/">~</a>/<b>services</b></p>
+      <div class="hub-hero">
+        <div>
+          <h1 data-reveal style="--d: 80ms">Four ways we work on a codebase, one way to start</h1>
+          <p class="phead__sub" data-reveal style="--d: 160ms">Every service rests on the same skill: reading an unfamiliar codebase fast and judging what it will cost to change. Each one starts with a free 2-page read, and each has a fixed price in EUR.</p>
+          <div class="hero__ctas" data-reveal style="--d: 240ms">
+            <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+            <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
+          </div>
+        </div>
+        <div class="hub-hero__note" aria-hidden="true">
+          <span class="pen-wrap" data-reveal="pen"><PenNote size={27} rot={-2} at={900} dur={900}>start with the free one<PenArrow dir="down" at={1800} /></PenNote></span>
+        </div>
+      </div>
+      <div class="in-facts" data-reveal style="--d: 320ms">
+        <div class="in-facts__item"><span class="in-facts__k">services</span><span class="in-facts__v">4 + a free read</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">prices</span><span class="in-facts__v">fixed, in EUR</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo access</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">we never take</span><span class="in-facts__v">production data</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="offers">
+    <div class="wrap">
+      <ol class="ledger">
+        <li class="ledger__row ledger__row--free" data-reveal style="--d: 0ms" id="free-read">
+          <p class="ledger__n">00</p>
+          <div class="ledger__main">
+            <span class="ledger__tag">step 0 · free</span>
+            <h2 class="ledger__name">Start here: the free codebase read</h2>
+            <p class="ledger__out">A 2-page written read of your codebase.</p>
+          </div>
+          <div class="ledger__body">
+            <p class="ledger__who">For any team that wants to know what its codebase will cost to change. Read-only access, no production data.</p>
+            <ul class="hub-get"><li>What it does well</li><li>The three biggest risks</li><li>What a fix would cost</li><li>An honest yes or no</li></ul>
+          </div>
+          <dl class="ledger__prices">
+            <div class="ledger__price ledger__price--free"><dt>price</dt><dd>€0</dd></div>
+            <p class="ledger__terms">A 2-page written read. We take three a month.</p>
+          </dl>
+          <a class="in-btn in-btn--primary in-btn--sm" href={freeReadHref}><span class="in-btn__label">How the free read works</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+          <span class="in-stamp ledger__stamp" style="--tilt: -4deg" aria-hidden="true">Read-only<small>access only</small></span>
+        </li>
+
+        <li class="ledger__row" data-reveal style="--d: 80ms" id="ai-integration">
+          <p class="ledger__n">01</p>
+          <div class="ledger__main">
+            <span class="ledger__tag">for software vendors</span>
+            <h2 class="ledger__name"><a class="ledger__link" href="/services/ai-integration/">{offers['ai-integration'].name}</a></h2>
+            <p class="ledger__out">{offers['ai-integration'].out}</p>
+          </div>
+          <div class="ledger__body">
+            <p class="ledger__who">Software vendors with products 10+ years old.</p>
+            <ul class="hub-get"><li>An agent-readiness assessment</li><li>Then an agent layer with permissions and an audit log</li></ul>
+          </div>
+          <dl class="ledger__prices">
+            <div class="ledger__price"><dt>assessment</dt><dd><PriceRange lo="ready" hi="readyMax" /></dd></div>
+            <div class="ledger__price"><dt>build</dt><dd><PriceRange lo="ai" hi="aiMax" /></dd></div>
+            <p class="ledger__terms">Assessment: fixed fee. Build: paid when acceptance tests pass.</p>
+          </dl>
+          <span class="ledger__more" aria-hidden="true">How it works</span>
+        </li>
+
+        <li class="ledger__row" data-reveal style="--d: 160ms" id="codebase-cleanup">
+          <p class="ledger__n">02</p>
+          <div class="ledger__main">
+            <span class="ledger__tag">for startups with paying users</span>
+            <h2 class="ledger__name"><a class="ledger__link" href="/services/codebase-cleanup/">{offers['codebase-cleanup'].name}</a></h2>
+            <p class="ledger__out">{offers['codebase-cleanup'].out}</p>
+          </div>
+          <div class="ledger__body">
+            <p class="ledger__who">Startups with paying users and an AI-built codebase.</p>
+            <ul class="hub-get"><li>A smaller codebase with the same behaviour</li><li>Plus guardrails that keep it that way</li></ul>
+          </div>
+          <dl class="ledger__prices">
+            <div class="ledger__price"><dt>20–50k lines</dt><dd><Price k="cleanupWk" /></dd></div>
+            <div class="ledger__price"><dt>50–100k lines</dt><dd><Price k="cleanupMWk" /></dd></div>
+            <div class="ledger__price"><dt>100k+ lines</dt><dd><Price k="cleanupLWk" /></dd></div>
+            <p class="ledger__terms">Paid in proportion to the reduction.</p>
+          </dl>
+          <span class="ledger__more" aria-hidden="true">How it works</span>
+        </li>
+
+        <li class="ledger__row" data-reveal style="--d: 240ms" id="codebase-takeover">
+          <p class="ledger__n">03</p>
+          <div class="ledger__main">
+            <span class="ledger__tag">for acquirers and teams losing a vendor</span>
+            <h2 class="ledger__name"><a class="ledger__link" href="/services/codebase-takeover/">{offers['codebase-takeover'].name}</a></h2>
+            <p class="ledger__out">{offers['codebase-takeover'].out}</p>
+          </div>
+          <div class="ledger__body">
+            <p class="ledger__who">Acquirers, and companies whose vendor or lead developer is leaving.</p>
+            <ul class="hub-get"><li>A takeover plan</li><li>Then, if you want it, our team runs the code</li></ul>
+          </div>
+          <dl class="ledger__prices">
+            <div class="ledger__price"><dt>plan</dt><dd><PriceRange lo="takeover" hi="takeoverMax" /></dd></div>
+            <div class="ledger__price"><dt>takeover</dt><dd><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" /></dd></div>
+            <p class="ledger__terms">Plan: fixed fee. Takeover: monthly.</p>
+          </dl>
+          <span class="ledger__more" aria-hidden="true">How it works</span>
+        </li>
+
+        <li class="ledger__row" data-reveal style="--d: 320ms" id="upkeep">
+          <p class="ledger__n">04</p>
+          <div class="ledger__main">
+            <span class="ledger__tag">after a project with us</span>
+            <h2 class="ledger__name"><a class="ledger__link" href="/services/upkeep/">{offers.upkeep.name}</a></h2>
+            <p class="ledger__out">{offers.upkeep.out}</p>
+          </div>
+          <div class="ledger__body">
+            <p class="ledger__who">Teams we have already worked with.</p>
+            <ul class="hub-get"><li>Guardrails kept current</li><li>Regression checks each month</li></ul>
+          </div>
+          <dl class="ledger__prices">
+            <div class="ledger__price"><dt>per month</dt><dd><PriceRange lo="upkeep" hi="upkeepMax" /></dd></div>
+            <p class="ledger__terms">Paid monthly.</p>
+          </dl>
+          <span class="ledger__more" aria-hidden="true">How it works</span>
+        </li>
+      </ol>
+      <p class="muted mono ledger__fine" style="font-size: 13px">Prices in EUR, excluding VAT. Ranges are guides; the written proposal gives the exact figure.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>compare</b></p><h2>Compare the services</h2></div>
+      <div data-reveal>
+        <table class="price price--stack hub-compare">
+          <caption class="sr-only">Services compared by audience, deliverable, price and payment</caption>
+          <thead><tr><th scope="col">service</th><th scope="col">for</th><th scope="col">you get</th><th scope="col">price · € EUR</th><th scope="col">paid</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/services/ai-integration/">AI integration for legacy software</a></th><td data-label="for">Software vendors with products 10+ years old</td><td data-label="you get">An agent-readiness assessment, then an agent layer with permissions and an audit log</td><td data-label="price · € EUR"><PriceRange lo="ready" hi="readyMax" class="price__amt" /> assessment<br><PriceRange lo="ai" hi="aiMax" class="price__amt" /> build</td><td class="muted" data-label="paid">Assessment fixed fee; build when acceptance tests pass</td></tr>
+            <tr><th scope="row"><a href="/services/codebase-cleanup/">Codebase cleanup</a></th><td data-label="for">Startups with paying users and an AI-built codebase</td><td data-label="you get">A smaller codebase with the same behaviour, plus guardrails</td><td data-label="price · € EUR"><PriceRange lo="cleanupWk" hi="cleanupLWk" class="price__amt" /><br><span class="muted">by size</span></td><td class="muted" data-label="paid">In proportion to the reduction</td></tr>
+            <tr><th scope="row"><a href="/services/codebase-takeover/">Codebase takeover</a></th><td data-label="for">Acquirers; companies whose vendor or lead developer is leaving</td><td data-label="you get">A takeover plan, then optionally our team runs the code</td><td data-label="price · € EUR"><PriceRange lo="takeover" hi="takeoverMax" class="price__amt" /> plan<br><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" class="price__amt" /> takeover</td><td class="muted" data-label="paid">Plan fixed fee; takeover monthly</td></tr>
+            <tr><th scope="row"><a href="/services/upkeep/">Upkeep plan</a></th><td data-label="for">Teams we have already worked with</td><td data-label="you get">Guardrails kept current, regression checks each month</td><td data-label="price · € EUR"><PriceRange lo="upkeep" hi="upkeepMax" class="price__amt" /></td><td class="muted" data-label="paid">Monthly</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>choose</b></p><h2>Not sure which one?</h2></div>
+      <ul class="bullets hub-pick">
+        <li data-reveal style="--d: 0ms"><span>Your customers want AI assistants to use your product: <a href="/services/ai-integration/">AI integration</a>.</span></li>
+        <li data-reveal style="--d: 80ms"><span>Your AI-built code grew faster than anyone can read it: <a href="/services/codebase-cleanup/">codebase cleanup</a>.</span></li>
+        <li data-reveal style="--d: 160ms"><span>You are buying, inheriting or losing a codebase: <a href="/services/codebase-takeover/">codebase takeover</a>.</span></li>
+        <li data-reveal style="--d: 240ms"><span>We already worked together and you want it to stay clean: <a href="/services/upkeep/">upkeep plan</a>.</span></li>
+        <li data-reveal style="--d: 320ms"><span>None of these, or more than one: <span class="pen-wrap" data-reveal="pen" style="display: inline"><PenCircle at={500} padX={12} padY={8} reveal={false}><a href={freeReadHref}>the free read decides</a></PenCircle></span>. It says which one, or that we are not the right team.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · {faqs.length}</p><h2>Questions</h2></div>
+      <div data-reveal>
+        <Faq items={faqs} name="hub-faq" />
+        <p style="margin-top: 24px"><a class="in-link" href={caseHref}>See the case studies</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
