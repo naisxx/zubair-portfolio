@@ -1,0 +1,48 @@
+---
+// Home Services section (INH-22): free read entry row plus four equal service cards. Copy lives in src/lib/services.ts.
+import SectionHead from './SectionHead.astro';
+import PenNote from './pen/PenNote.astro';
+import PenArrow from './pen/PenArrow.astro';
+import PenCircle from './pen/PenCircle.astro';
+import { services as s, priceText } from '../lib/services';
+import '../styles/services.css';
+---
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sechead-row">
+      <SectionHead path={s.path} meta={s.meta} word={s.word} />
+      <div class="sechead-aside">
+        <p class="muted" style="font-size: 18px; margin: 0" data-reveal>{s.dek}</p>
+        <span class="pen-wrap" data-reveal="pen"><PenNote size={28} rot={-1.5} at={400} dur={900}>{s.pen}<PenArrow dir="down" at={1300} /></PenNote></span>
+      </div>
+    </div>
+    <div class="svc-entry" data-reveal>
+      <p class="svc-entry__n">{s.entry.n}</p>
+      <div><span class="svc-entry__tag">{s.entry.tag}</span><h3 class="svc-entry__name">{s.entry.name}</h3></div>
+      <p class="svc-entry__out">{s.entry.out}</p>
+      <a class="in-btn in-btn--primary in-btn--sm svc-entry__cta" href={s.entry.href}><span class="in-btn__label">{s.entry.cta}</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="svc-grid">
+      {s.offers.map((o, i) => (
+        <article class="svc" data-reveal style={`--d: ${i * 80}ms`}>
+          <p class="svc__n">{o.n}</p>
+          <h3 class="svc__name"><a class="svc__link" href={`/services/${o.slug}/`}>{o.name}</a></h3>
+          <p class="svc__out">{o.out}</p>
+          <p class="svc__who">{o.who}</p>
+          <p class="svc__body">{o.body}</p>
+          <div>
+            <dl class="svc__prices">
+              {o.prices.map((p) => (
+                <div class="svc__price"><dt>{p.label}</dt><dd>{'circle' in p && p.circle
+                  ? <PenCircle at={500} padX={10} padY={9}>{priceText(p.lo, p.hi)}</PenCircle>
+                  : priceText(p.lo, p.hi)}</dd></div>
+              ))}
+            </dl>
+            <p class="svc__terms">{o.terms}</p>
+            <span class="svc__more" aria-hidden="true">How it works</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
