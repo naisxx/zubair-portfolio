@@ -1,4 +1,4 @@
-# Rebrand QA verdict: FAIL (1 defect to fix, then retest)
+# Rebrand QA verdict: PASS (retest of f4af270 after D1 fix; first run on 748958a was FAIL)
 
 Commit under test: 748958a (vs b743f41). Date 2026-12-19. Build and preview run from this repo; nothing pushed or deployed.
 Preview processes I started were stopped at the end. Old build for comparison was made from `git archive b743f41` in the scratchpad (not in the repo).
@@ -11,7 +11,7 @@ Preview processes I started were stopped at the end. Old build for comparison wa
 | 2 | `qa/links.mjs` | PASS | logs/links.txt (every internal link 200, anchors resolve, only documented "#" placeholders) |
 | 3 | Term grep (dist text, meta, JSON-LD) + src/public/functions grep | PASS | logs/term-grep.txt (raw), logs/term-narrow.txt (deduped). Every remaining hit is in a justified category (see below). Nothing speaks as we/our/team/studio/founder. |
 | 4 | JSON-LD on all 24 pages | PASS | qa/rebrand/jsonld-check.mjs, logs/jsonld.txt: parses; one Person "Zubair Noor", jobTitle "Senior software architect"; no Organization/worksFor/founder; no dangling @id; Service provider, WebSite publisher, Article author and publisher are the Person; FAQPage text equals visible FAQ on all 6 FAQ pages. Note: the redirect stub /case-studies/leisure-booking/ has no JSON-LD (by design). |
-| 5 | Layout 360/390/768/1440, light/dark, all pages | **FAIL** | logs/layout.txt, logs/header-sweep.txt, shots/. 360, 390 and 1440: no overflow, wordmark never truncated/wrapped, no collision with the menu button. **768: wordmark wraps to two lines on every page** (see D1). |
+| 5 | Layout 360/390/768/1440, light/dark, all pages | PASS after fix (first run FAIL, D1) | logs/layout.txt, logs/header-sweep.txt, shots/. 360, 390 and 1440: no overflow, wordmark never truncated/wrapped, no collision with the menu button. **768: wordmark wraps to two lines on every page** (see D1). |
 | 6 | Phone menu open / close button / Escape | PASS | logs/menu.txt, shots/menu-open-*.png (360 and 390, both themes; wordmark "Zubair Noor" on one line, clear of the close button; focus returns to the menu button) |
 | 7 | Home hero animation, reduced motion, motion off, H1 SR text | PASS | logs/hero.txt, shots/hero-*-mid1/mid2/mid3/final/reduced/motionoff.png (390 and 1440, light and dark), sheets: shots/sheet-hero-*.png. Strike, "take over" insert, underline, circle, ticks and margin notes play; reduced and motion-off show the final state. Accessible name of the H1 is exactly "I take over the legacy and AI-built codebases other teams left behind." |
 | 8 | Numbers unchanged vs b743f41 | PASS | qa/rebrand/numbers.py, logs/numbers.txt: 1,023 numeric tokens (prices, digits+units, metrics) compared per page in rendered text, meta and JSON-LD: 0 differences. `git diff` of case studies shows only wording ("Our founder" to "I", "our" to "my", seo_title suffix). |
@@ -55,3 +55,10 @@ Advisory (not shipped, not blocking): `src/styles/tokens.json` still has design-
 
 ## Evidence index (all under projects/website/qa/rebrand/)
 logs/ (build, links, term-grep, term-narrow, jsonld, layout, header-sweep, header-sweep-old-baseline, hero, menu, form, check-free, check-free-old-baseline, numbers, titles), shots/ (top-*, full-home/about, footer-*, menu-open-*, hero-*, sheet-hero-*, form-invalid-*, favicon-*), text/ (rendered text of every page), scripts: layout.mjs, hero.mjs, menu.mjs, form.mjs, sweep.mjs, jsonld-check.mjs, numbers.py.
+
+## Retest on f4af270 (D1 fix)
+- Rebuilt (logs/build2.txt, exit 0) and links re-run (logs/links2.txt: OK).
+- Header sweep: 8 pages x 14 widths (360 to 1440, including 700, 768 to 999, 1000, 1100) x light and dark: wordmark on one line, nothing clipped (this also removes the pre-existing clipped CTA at 768-900), no overflow, nav or menu always present. logs/hdr2.txt, shots/hdr2-*.png (qa/rebrand/hdr2.mjs).
+- Full layout sweep (24 pages x 360/390/768/1440 x light/dark): NO LAYOUT ISSUES (logs/layout2.txt).
+- Phone menu 12/12 PASS, JSON-LD all pass, numbers 0 differences across 1,023 tokens.
+- D1: FIXED. No open defects. Remaining items are the non-blocking nits above.

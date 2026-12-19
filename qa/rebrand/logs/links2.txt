@@ -1,0 +1,2 @@
+placeholder links (documented, href="#"): {"voice-call":53,"linkedin":27,"github":24,"clutch":24,"email":24}
+OK: every internal link returns 200, every anchor resolves, no undocumented "#" links

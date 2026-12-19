@@ -1,0 +1,2 @@
+pages=24 combos=192
+NO LAYOUT ISSUES
