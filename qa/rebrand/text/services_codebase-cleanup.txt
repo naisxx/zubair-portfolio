@@ -1,0 +1,75 @@
+ ~ / services / codebase-cleanup 02 · codebase cleanup
+ Make your AI-built codebase smaller and readable again, in one week.
+ For CTOs of startups with paying users and a codebase written mostly with AI assistants (some call it vibe-coded). I pin what it does, cut what it doesn't need, and you pay in proportion to the reduction I deliver.
+ Request a free codebase read → Book a 30-minute voice call 
+ $ cloc --by-percent before after illustrative 
+ before 
+ your line count 
+ after 
+ − agreed target 
+ Behaviour unchanged: every item on the checklist passes before and after.
+ price from €3,500 
+ duration 1 week per size band 
+ paid in proportion to reduction 
+ I need read-only repo + CI access 
+ ~/ who-its-for 
+ Who it is for
+ Your product has paying users, and most of its code was written with AI assistants: Cursor, Copilot, Claude Code, Lovable, Bolt or similar.
+ Every new feature breaks an old one, and nobody on the team can say exactly why.
+ Your engineers now spend more time reading the code than changing it.
+ ~/ deliverables · 5 files
+ What you get
+ 01 A reduced codebase Smaller by the agreed target, merged through your normal review process. 
+ 02 A behaviour checklist Written with you before any change, so "nothing broke" is something you can check. 
+ 03 CI checks Run on every pull request, so the checklist keeps passing after I leave. 
+ 04 Lint rules Tuned to stop the patterns that made the codebase grow in the first place. 
+ 05 Agent instruction files So the AI assistants your team uses write code that fits the cleaned-up structure. 
+ ~/ how-it-works · 1 week
+ How it works, in one week
+ before Free read and a target I read the code, then agree a reduction target and the size band in writing. 
+ day 1 Behaviour checklist I write down what the product must keep doing, and turn it into checks that run. 
+ days 2–4 Reduce Duplicate code, dead paths and unused dependencies go. Each change is small and reviewed. 
+ day 5 Guardrails CI checks, lint rules and agent instruction files land, so the gains hold. 
+ handover Count and invoice Lines are counted again with the same open-source counter and the same rules: generated files and vendored libraries left out, test code counted separately. You pay for what was delivered. 
+ ~/ pricing 
+ Pricing
+ codebase size (non-blank, non-comment lines) price for one week · € EUR reduction target 
+ 20,000–50,000 €3,500 Agreed after the free read 
+ 50,000–100,000 €6,000 Agreed after the free read 
+ 100,000+ €8,000 Agreed after the free read 
+ 60% → 60% If I hit 60% of the agreed target, you pay 60% of the price. Lines are counted with an open-source counter, before and after. Generated files and vendored libraries are left out, and test code is counted separately, so added tests never reduce the measured reduction. 
+ Prices in EUR, excluding VAT.
+ ~/ proof 
+ Proof
+ closest proof so far · modernisation
+ leisure-membership-modernisation.md Health and leisure software · 650k lines · 12 yrs
+ Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one
+ 300 leisure operators on the platform 
+ Read 
+ The business layer was made testable first: 50% of it was covered by automated tests before the new version depended on it. It is the same "pin behaviour before change" discipline a cleanup starts with.
+ ~/ limits 
+ What I will not do
+ − Rewrite it in a new language I keep your stack. A rewrite is a different, riskier project, and not what you need to move faster. If a rewrite is on the table, a takeover plan is where that conversation starts. 
+ − Change your features Behaviour stays exactly as it is. That's what the checklist is for. 
+ − Work without tests If the checks don't exist yet, writing them is the first part of the week. 
+ ~/ questions · 9
+ Questions
+ How do you count lines? + 
+ Non-blank, non-comment lines, counted with an open-source counter, once before I start and once after. Generated files and vendored libraries are left out of both counts. Test code is counted separately, so tests I add never reduce the number I report. You get both reports, so you can run the count yourself.
+ What if you miss the reduction target? + 
+ You pay in proportion. If I reach 60% of the agreed target, you pay 60% of the price. The target is agreed in writing after the free read, before any work starts.
+ Will any features change? + 
+ No. Before I change anything I write a behaviour checklist with you, and every item on it must still pass at the end of the week.
+ Do you need our production data? + 
+ No, never. Read-only access to the repository and its CI is enough. I work from the code and the tests, not from your users' data.
+ Is one week really enough? + 
+ For one size band, yes. The free read tells me where the weight is, so the week is planned before it starts. Larger codebases move up a band, not into an open-ended project.
+ What happens after the week? + 
+ You keep the CI checks, lint rules and agent instruction files, so the codebase stays smaller. If you want me to watch it, the upkeep plan starts at €500 a month .
+ Isn't paying by lines removed a bad incentive? + 
+ It would be, on its own. That is why the behaviour checklist is written with you before any change: a line only counts as removed if every item on the checklist still passes. You review every change through your normal process.
+ Can you clean up code written with Cursor, Lovable, Bolt or Copilot? + 
+ Yes. Which assistant wrote the code matters less than what the product does and how it is tested. I need read-only access to the repository and its CI.
+ How is a cleanup different from a rewrite? + 
+ A rewrite replaces the code and, with it, years of behaviour nobody wrote down. A cleanup keeps your stack and your behaviour, removes what is not needed, and leaves checks behind. If a rewrite really is the right answer, the free read will say so.
+ 

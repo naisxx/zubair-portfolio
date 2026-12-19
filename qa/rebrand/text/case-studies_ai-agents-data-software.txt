@@ -1,0 +1,38 @@
+ ~ / case-studies / ai-agents-data-software.md ai integration Put AI agents into production on top of an established data product
+ industry Data quality and B2B software · United States 
+ codebase 500k lines 
+ age 8 yrs 
+ stack Python · TypeScript · an LLM API · MCP 
+ team Lead + 3 engineers 
+ duration 8 months 
+ 01 · situation 
+ The situation
+ A B2B software company with an established data product wanted AI agents inside it, so that its users could hand repeated tasks to an assistant instead of clicking through the same screens every day.
+ The hard parts were the usual ones: a codebase that had grown over several years, data that must never leak between customers, and users who need to trust every action the agent takes.
+ I designed and led the work, and the agents are in production use today.
+ 02 · what-i-did 
+ What I did
+ Step 1 Pick the workflows, not the model Listed the tasks users repeat most, and chose the ones where an agent could act safely: running a check, summarising a result, scheduling a recurring job. 
+ Step 2 Expose safe actions Wrapped existing product functions as narrow tools the agent could call, instead of letting it touch the database. 
+ Step 3 Permissions and audit Every agent action runs with the user's permissions and is logged. 
+ Step 4 Ship and measure Rolled out to a small group of users first, then to everyone. Tracked tasks completed, errors and rollbacks. 
+ · kept as is The core product No rewrite. The agents use the product the way a careful user would. 
+ + added Acceptance tests for agent actions Each tool has tests that run before every release. 
+ 01 02 03 04 05 06
+ 03 · results · measured
+ Results
+ 6 AI automations, workflows and agents in production Count at the time of writing. 
+ 30% less time spent on repeated user tasks Task timings before and after rollout, on a sample of users. 
+ 04 · for-you 
+ Customers will soon expect their software to be usable by AI agents. You don't need a new product for that. You need safe, permissioned actions on the one you have.
+ Request a free codebase read → See the AI integration offer 
+ 05 · related 
+ Related
+ ~/services/ ai-integration 
+ Let AI agents use your product without rewriting it.
+ AI integration for legacy software from €8,000 
+ leisure-membership-modernisation.md Health and leisure software · 650k lines · 12 yrs
+ Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one
+ 300 leisure operators on the platform 
+ Read 
+ 

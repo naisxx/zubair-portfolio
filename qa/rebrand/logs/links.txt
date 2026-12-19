@@ -1,0 +1,27 @@
+pages crawled: 24
+/
+/about/
+/case-studies/
+/case-studies/ai-agents-data-software/
+/case-studies/attractions-venue-takeover/
+/case-studies/legal-software-handover/
+/case-studies/leisure-membership-modernisation/
+/case-studies/public-sector-erp-longevity/
+/free-read/
+/free-read/thanks/
+/legal/
+/privacy/
+/security/
+/services/
+/services/ai-integration/
+/services/codebase-cleanup/
+/services/codebase-takeover/
+/services/upkeep/
+/terms/
+/writing/
+/writing/lead-developer-leaving-knowledge-transfer/
+/writing/mcp-server-legacy-application-permissions/
+/writing/software-project-takeover-first-30-days/
+/writing/vibe-coding-cleanup-checklist/
+placeholder links (documented, href="#"): {"voice-call":53,"linkedin":27,"github":24,"clutch":24,"email":24}
+OK: every internal link returns 200, every anchor resolves, no undocumented "#" links

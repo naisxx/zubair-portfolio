@@ -1,0 +1,7 @@
+ ~ / writing Writing
+ Long write-ups from real codebases: taking over software from other teams, cleaning up AI-built code, and putting AI agents on products that are ten years old or more. Each one is built around a case study or my open-source work.
+ Your lead developer is leaving: what to capture Notice periods end before the knowledge is written down. What to capture first, and how to test that someone else can release. 7 January 2027 
+ MCP on an old product is a permissions problem Putting AI agents on a 15-year-old product is mostly about who may do what. Read-only first, then scoped writes, every call logged. 7 January 2027 
+ First 30 days of taking over a software project Read before touching, find what only the old team knows, ship alongside them, then own it. A week-by-week order for the first 30 days of a takeover. 7 January 2027 
+ Vibe-coded cleanup: count lines, pin behaviour Paying by lines removed rewards deleting the wrong code. The behaviour checklist I write before any AI-built codebase gets smaller. 7 January 2027 
+ 

@@ -1,0 +1,37 @@
+ ~ / case-studies / public-sector-erp-longevity.md modernisation Government ERP systems delivered and supported since 2014
+ industry Public sector · Pakistan 
+ codebase 800k lines across systems 
+ age 12 yrs 
+ stack C# · .NET · SQL Server · JavaScript 
+ team Technical consultant + 6 engineers 
+ duration Since June 2014, continuous 
+ 01 · situation 
+ The situation
+ Government departments need systems that keep working long after the team that built them has moved on: budgets, tax, payroll, court cases and payments across several offices. Rules change every year, and the people using the system are not software experts.
+ Since 2014 I have worked as a part-time technical consultant to a software firm that held the contracts for these systems, from requirements to deployment to long-term support, including the tax administration system of a provincial revenue board, the ERP of a provincial law department, and a field-monitoring app and dashboard for a development-bank-financed education programme.
+ 02 · what-i-did 
+ What I did
+ Design Built to last a decade ERP, tax and case-management systems for government departments, designed to be run by in-house staff long after the build team leaves. 
+ Run Change without breaking New rules, budgets and laws arrive every year. Each change shipped without stopping the departments that depend on the system. 
+ Extend Field and offline An offline-capable field app with geo-tagged evidence and web dashboards for a development-bank-funded education programme. 
+ · kept as is One data model per department Finance, case management, e-filing and payroll share one model instead of separate tools that drift apart. 
+ + added Written runbooks for in-house staff Operating notes for each system, so department staff can run it without the build team. 
+ 01 02 03 04 05 06
+ 03 · results · measured
+ Results
+ 12 years working on these systems June 2014 to today. 
+ 14 government systems delivered Including tax administration, law-department ERP, social security health MIS and university ERP. 
+ 4 offices on one ERP One ERP for a head office and three regional offices, in service since 2016. 
+ 04 · for-you 
+ Systems that run a business for ten years need someone who plans for year ten on day one. My upkeep plan keeps a codebase clean and changeable long after the project ends.
+ Request a free codebase read → See the upkeep plan offer 
+ 05 · related 
+ Related
+ ~/services/ upkeep 
+ Keep the codebase clean as AI keeps writing code.
+ Upkeep plan from €500/mo 
+ leisure-membership-modernisation.md Health and leisure software · 650k lines · 12 yrs
+ Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one
+ 300 leisure operators on the platform 
+ Read 
+ 

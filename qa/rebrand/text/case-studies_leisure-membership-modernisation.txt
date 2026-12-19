@@ -1,0 +1,40 @@
+ ~ / case-studies / leisure-membership-modernisation.md modernisation Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one
+ industry Health and leisure software · United Kingdom 
+ codebase 650k lines 
+ age 12 yrs 
+ stack C# · .NET · ASP.NET Web API · JavaScript · SQL Server 
+ team Lead + 7 engineers 
+ duration 4 years 4 months (Dec 2012 – Mar 2017) 
+ 01 · situation 
+ The situation
+ A UK supplier of membership and booking software to gyms, leisure centres and health clubs had a product that its customers ran their whole business on: memberships, class bookings, direct debits and front-desk sales. The product was old, desktop-first and deeply trusted. Customers wanted to use it from a browser, and the company wanted a product it could keep selling for another decade.
+ The risk was the usual one. A rewrite would throw away years of edge cases in billing and membership rules that no specification described. Standing still meant losing customers to newer, web-first competitors.
+ I spent four years on this codebase, first as an engineer in the core product, then as the owner of its business application layer, then as lead of the next-generation build.
+ 02 · what-i-did 
+ What I did
+ Years 1–2 Learn the product from the inside Worked in the core product as a principal software developer: booking, membership and billing flows, and the database rules behind them. 
+ Year 3 Own the business layer Took ownership of the business application layer, the code every screen and integration depends on. Made it testable before anyone tried to change it. 
+ Year 4 Lead the next-generation build Led a team of 7–8 building the next version of the product on a JavaScript front end and an ASP.NET Web API, reusing the business rules instead of rewriting them. 
+ Throughout Keep the old product shipping The existing product kept its release schedule while the new one was built beside it. Customers moved across in groups, starting with the operators who had asked for web access. 
+ · kept as is The business rules Years of membership and billing edge cases lived in the business layer. They were exposed through an API, not rewritten. 
+ + added Tests before change The business layer got automated tests before the new front end was allowed to depend on it. 
+ − deferred Back-office reporting screens Left on the old stack for the first release. They were used least and carried the most risk to move. 
+ 01 02 03 04 05 06
+ 03 · results · measured
+ Results
+ 300 operators running the product Customer count at the time, rounded down. 
+ 7–8 engineers led on the rebuild Team size during the next-generation build. 
+ 50% of the business layer covered by automated tests Line coverage reported by the build server at the first release of the new version. 
+ 04 · for-you 
+ Most legacy products don't need a rewrite to work with modern clients, and now AI agents. They need their business rules made safe to call. That is what my AI-integration work does: an agent layer on top of the rules you already trust.
+ Request a free codebase read → See the AI integration offer 
+ 05 · related 
+ Related
+ ~/services/ ai-integration 
+ Let AI agents use your product without rewriting it.
+ AI integration for legacy software from €8,000 
+ public-sector-erp-longevity.md Public sector · 800k lines · 12 yrs
+ Government ERP systems delivered and supported since 2014
+ 14 government systems delivered since 2014 
+ Read 
+ 

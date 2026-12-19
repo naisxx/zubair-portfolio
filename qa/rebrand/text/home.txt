@@ -1,0 +1,134 @@
+ ~/index.md · draft 3 · reviewed by Zubair
+ I take over the legacy and AI-built codebases other teams left behind. I rewrite take over the legacy and AI-built codebases other teams left behind. 
+ I'm Zubair Noor, a senior software architect. I make legacy and AI-built software clean, agent-ready, or correctly valued. Fixed prices, agreed in writing. 
+ read-only access 
+ NDA on request 
+ no production data 
+ Request a free codebase read → See the case studies 
+ // review notes
+ Nobody rewrites a 15-year-old system and keeps their weekends. the whole business, in two words Price and target in writing, before I start. I read before I touch. Always. Zubair 
+ C# · SQL Server Java · Oracle .NET Framework · WebForms PHP · MySQL TypeScript · Postgres · AI-built Python · Django VB.NET · SQL Server C# · SQL Server Java · Oracle .NET Framework · WebForms PHP · MySQL TypeScript · Postgres · AI-built Python · Django VB.NET · SQL Server 
+ C# · SQL Server Java · Oracle .NET Framework · WebForms PHP · MySQL TypeScript · Postgres · AI-built Python · Django VB.NET · SQL Server C# · SQL Server Java · Oracle .NET Framework · WebForms PHP · MySQL TypeScript · Postgres · AI-built Python · Django VB.NET · SQL Server 
+ 01 02 03 04 05 06
+ ~/ symptoms · 3 files
+ Symptoms Three situations I am built for 
+ Three situations I am built for. If one of them is yours, the free read is the fastest way to find out what it would cost to fix.
+ 01 / legacy Your product is 15 years old and your customers want AI agents to use it.
+ A rewrite would take years and break what works. I add an agent layer beside the code you already trust, with permissions and an audit log.
+ AI integration for legacy software 
+ 02 / ai-built one week, fixed price Your AI-built codebase grew faster than anyone can read it.
+ Features shipped, but every change now breaks something. I shrink it, pin its behaviour with checks, and hand it back readable.
+ Codebase cleanup 
+ 03 / handover You are buying, inheriting or losing a codebase and don't know what it costs.
+ A team is leaving or a deal is closing. I read the code, name the risks and the key-person gaps, and price what comes next.
+ Codebase takeover 
+ 01 02 03 04 05 06
+ ~/ services · 5 offers
+ Services Services for legacy and AI-built codebases 
+ Fixed scope and a fixed price, agreed in writing before any work starts.
+ Not sure? Start with the free read. It tells you which one. 
+ 01 AI integration for legacy software Let AI agents use your product without rewriting it. from €8,000 
+ 02 Codebase cleanup Make your AI-built codebase smaller and readable again, in one week. from €3,500 
+ 03 Codebase takeover Take over a codebase before you buy it, inherit it, or lose its team. from €3,000 
+ 04 Agent-readiness assessment Know which workflows agents should run, and what it takes. from €2,500 
+ 05 Upkeep plan Keep the codebase clean as AI keeps writing code. from €500/mo 
+ ~/ cleanup · one file, five days
+ Watch one file get smaller.
+ Keep scrolling. Dead code goes, duplicates merge, and every change is pinned by a check that still passes.
+ lines in the codebase · illustrative 141,880 
+ day 5 · behaviour unchanged, every check green 
+ How a cleanup works, day by day 
+ src/Booking/BookingManager.cs 14 lines removed · checks green 
+ 1 using System ; using System . Data . SqlClient ; 
+ // TODO: remove after the 2014 migration 
+ 2 public class BookingManager : BaseManager2 { 
+ private static BookingManager _instance ; // singleton?? 
+ 3 public Booking Get ( int id ) { 
+ 4 var conn = new SqlConnection ( Config . Conn ) ; 
+ // var conn2 = new SqlConnection(Config.ConnOld); 
+ 5 return BookingRepo . Get ( conn , id ) ; 
+ 6 } 
+ public Booking GetBooking ( int id ) { return Get ( id ) ; } 
+ public Booking GetBookingById ( int id ) { return Get ( id ) ; } 
+ public Booking GetBookingV2 ( int id ) { 
+ var b = Get ( id ) ; if ( b = = null ) return null ; return b ; 
+ } 
+ 7 public void Save ( Booking b ) { 
+ Validate ( b ) ; Validate ( b ) ; // just in case 
+ 8 Validate ( b ) ; 
+ 9 BookingRepo . Save ( b ) ; 
+ 10 } 
+ [ Obsolete ] public void SaveOld ( Booking b ) { SaveV1 ( b ) ; } 
+ 11 private bool Validate ( Booking b ) = > b ? . Guests > 0 ; 
+ // public void Export() { 
+ // ExcelExporter.Run(this); 
+ // } 
+ 12 public decimal Price ( Booking b ) = > Pricing . For ( b ) ; 
+ public decimal PriceLegacy ( Booking b ) = > Pricing . Old ( b ) ; 
+ 13 } 
+ 01 02 03 04 05 06
+ ~/ process · 4 steps
+ Process How a project works 
+ 01 week 0 · free Free codebase read 
+ Read-only access. A 2-page written read and an honest yes or no.
+ You can stop after this one. Really. 
+ 02 after the read Fixed proposal
+ A scope and a price in writing, and for cleanups and builds, the result I commit to.
+ 03 as scoped Delivery
+ I do the work myself, and I answer for it.
+ 04 on acceptance Paid on the agreed terms
+ Cleanups in proportion to the reduction. Builds when acceptance tests pass. Plans and assessments for a fixed fee.
+ 01 02 03 04 05 06
+ ~/ case-studies · 3 files
+ Cases Case studies 
+ All case studies 
+ Real codebases I took over, rebuilt or kept running. Company names withheld; scale, stack and results are real.
+ leisure-membership-modernisation.md Health and leisure software · 650k lines · 12 yrs
+ Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one
+ 300 leisure operators on the platform 
+ Read 
+ attractions-venue-takeover.md Venue management software · 550k lines · 10 yrs
+ Took over an attractions-software codebase from another team, and kept venues selling tickets
+ 45 days to first release from the new team 
+ Read 
+ ai-agents-data-software.md Data quality and B2B software · 500k lines · 8 yrs
+ Put AI agents into production on top of an established data product
+ 6 AI workflows in production 
+ Read 
+ 01 02 03 04 05 06
+ ~/ open-source · in progress
+ Proof Open source, built in public 
+ ~/open-source · in progress
+ An open-source agent layer for a legacy .NET application
+ I am building, in public, an agent layer for an open-source legacy .NET application. AI assistants will look things up and act through permissioned tools, with every call logged. The code panel shows the pattern I use.
+ src/Agent/Tools/OrderTools.cs · illustrative C# 
+ 21 // read-only by default; writes need a scope 22 [ Tool ( "orders.lookup" , Scope . Read ) ] 23 public Task < Order > Lookup ( string id ) = > 24 − _db . Orders . Find ( id ) ; 24 + _audit . Log ( Caller , id , 25 + ( ) = > _orders . Get ( id ) ) ; 26 
+ 01 02 03 04 05 06
+ ~/ about · one person
+ About About Zubair Noor 
+ I'm Zubair Noor, a senior software architect. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.
+ I have worked in software for more than 16 years. Nearly nine of them were inside a group of established vertical-software businesses, where I took over five product codebases that other teams had built: health and leisure, attractions, membership, retail and legal software. I have led distributed teams of up to 30 people, and delivered remotely from Karachi for companies in the USA, the UK and Australia.
+ For twelve years I have also been technical consultant on public-sector systems: ERP, tax administration, case management and health information systems, built to be run by the client's own staff for a decade or more. I build AI automations, workflows and agents that are in production use.
+ I work on my own, on purpose. I read every codebase myself, sign every read and plan, and do the work on every engagement.
+ Read before I touch. It's the first rule on every codebase. Zubair 
+ Zubair on LinkedIn More about Zubair 
+ Zubair 
+ Based in
+ Karachi (PKT, UTC+5)
+ Works with
+ Software teams in Europe and Australia; worldwide welcome
+ In software
+ 16+ years
+ Led
+ Distributed teams of up to 30
+ Public sector
+ 12 years designing systems
+ Read before I touch. 
+ $ git clone your-repo --read-only
+ Send me your repo. You get a 2-page written read of your codebase and an honest yes or no. Read-only access to a named account, no production data, and I delete what I hold after the read. No call needed unless you want one.
+ Request a free codebase read → READ-ONLY 
+ read-only access
+ NDA on request
+ no production data, ever
+ fixed prices, agreed in writing
+ 

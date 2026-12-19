@@ -1,0 +1,42 @@
+ ~ / about Zubair Noor, senior software architect
+ I'm Zubair Noor. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.
+ Request a free codebase read → Zubair on LinkedIn 
+ Zubair 
+ Based in
+ Karachi (PKT, UTC+5)
+ Clients in
+ Europe and Australia; worldwide welcome
+ Working hours
+ Four hours ahead of CET in winter, three in summer. European hours.
+ In software
+ 16+ years
+ Led
+ Distributed teams of up to 30
+ Public sector
+ 12 years designing systems
+ ~/ experience 
+ Taking over code I did not write
+ I have worked in software for more than 16 years. Nearly nine of them were inside a group of established vertical-software businesses that buys mature products and keeps them running. There I took over five product codebases, each built by another team and already in customers' hands: health and leisure, attractions, membership, retail and legal software. The job each time was the same: make code written by others stable, documented and extensible, while customers kept using it every day.
+ I have led distributed teams of up to 30 people, across time zones and employing companies, and delivered remotely from Karachi for companies in the USA, the UK and Australia.
+ in software 16+ years 
+ vertical software nearly 9 years 
+ distributed teams up to 30 people 
+ ~/ public-sector 
+ Systems that must last a decade
+ For twelve years, alongside those product roles, I have been technical consultant on 14 government systems, 800k lines of code across them: ERP, tax administration, justice-sector case management, health and social-protection information systems, exam automation and an ERP that has run across a head office and three regional offices since 2016. They are built to be run by the client's own staff long after hand-over.
+ My rule there is simple: hand-over is complete when the client's staff do a real task unaided , in front of you. Zubair 
+ ~/ ai 
+ AI, in the product and in the code
+ I work on AI on two tracks: AI in the product, and AI in the way the code gets written. AI-generated code meets the same bar as any other code: review, unit and integration tests, a security check and a licence check before it merges. Given the architecture and conventions first, its output fits the codebase instead of drifting from it.
+ ~/ how-i-work 
+ How I work
+ I work on my own, on purpose. I read every codebase myself, write and sign every read and plan, and do the work on every engagement. Where the client has engineers of their own, I work alongside them.
+ I am based in Karachi (PKT, UTC+5): four hours ahead of Central European Time in winter, three in summer, and used to working European hours.
+ PKT = CET + 4 (winter) · CET + 3 (summer)
+ ~/ rule 
+ The one rule
+ Read before I touch. Measure before touching anything.
+ Every engagement starts read-only, and nothing changes until I know what the code does.
+ Read-only first, always 
+ Request a free codebase read → Zubair on LinkedIn 
+ 

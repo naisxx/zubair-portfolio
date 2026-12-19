@@ -1,0 +1,95 @@
+ ~ / services Four ways I work on a codebase, one way to start
+ Every service rests on the same skill: reading an unfamiliar codebase fast and judging what it will cost to change. Each one starts with a free 2-page read, and each has a fixed price in EUR, quoted per week, per month or per project.
+ Request a free codebase read → Book a 30-minute voice call 
+ start with the free one 
+ services 4 + a free read 
+ prices fixed, in EUR 
+ I need read-only repo access 
+ I never take production data 
+ 00
+ step 0 · free Start here: the free codebase read
+ A 2-page written read of your codebase.
+ For any team that wants to know what its codebase will cost to change. Read-only access, no production data.
+ What it does well
+ The three biggest risks
+ What a fix would cost
+ An honest yes or no
+ price
+ €0
+ A 2-page written read. I take three a month.
+ How the free read works → Read-only access only 
+ 01
+ for software vendors AI integration for legacy software 
+ Let AI agents use your product without rewriting it.
+ Software vendors with products 10+ years old.
+ An agent-readiness assessment
+ Then an agent layer with permissions and an audit log
+ assessment
+ €2,500–4,000 
+ build
+ €8,000–20,000 
+ Assessment: fixed fee. Build: paid when acceptance tests pass.
+ How it works 
+ 02
+ for startups with paying users Codebase cleanup 
+ Make your AI-built codebase smaller and readable again, in one week.
+ Startups with paying users and an AI-built codebase.
+ A smaller codebase with the same behaviour
+ Plus guardrails that keep it that way
+ 20–50k lines
+ €3,500/week 
+ 50–100k lines
+ €6,000/week 
+ 100k+ lines
+ €8,000/week 
+ Paid in proportion to the reduction.
+ How it works 
+ 03
+ for acquirers and teams losing a vendor Codebase takeover 
+ Take over a codebase before you buy it, inherit it, or lose its team.
+ Acquirers, and companies whose vendor or lead developer is leaving.
+ A takeover plan
+ Then, if you want it, I lead the takeover alongside your engineers
+ plan
+ €3,000–6,000 
+ takeover
+ €4,000–8,000/month 
+ Plan: fixed fee. Takeover: monthly.
+ How it works 
+ 04
+ after a project with me Upkeep plan 
+ Keep the codebase clean as AI keeps writing code.
+ Teams I have already worked with.
+ Guardrails kept current
+ Regression checks each month
+ per month
+ €500–1,500/mo 
+ Paid monthly.
+ How it works 
+ Prices in EUR, excluding VAT. Ranges are guides; the written proposal gives the exact figure.
+ ~/ compare 
+ Compare the services
+ Services compared by audience, deliverable, price and payment service for you get price · € EUR paid 
+ AI integration for legacy software Software vendors with products 10+ years old An agent-readiness assessment, then an agent layer with permissions and an audit log €2,500–4,000 assessment €8,000–20,000 build Assessment fixed fee; build when acceptance tests pass 
+ Codebase cleanup Startups with paying users and an AI-built codebase A smaller codebase with the same behaviour, plus guardrails €3,500–8,000/week by size In proportion to the reduction 
+ Codebase takeover Acquirers; companies whose vendor or lead developer is leaving A takeover plan, then optionally I lead the takeover alongside your engineers €3,000–6,000 plan €4,000–8,000/month takeover Plan fixed fee; takeover monthly 
+ Upkeep plan Teams I have already worked with Guardrails kept current, regression checks each month €500–1,500/mo Monthly 
+ ~/ choose 
+ Not sure which one?
+ Your customers want AI assistants to use your product: AI integration . 
+ Your AI-built code grew faster than anyone can read it: codebase cleanup . 
+ You are buying, inheriting or losing a codebase: codebase takeover . 
+ We have already worked together and you want it to stay clean: upkeep plan . 
+ None of these, or more than one: the free read decides . It says which one, or that I am not the right person. 
+ ~/ questions · 4
+ Questions
+ Why a free read before every service? + 
+ Because the price depends on the codebase. The read tells me its size, its weak points and whether I can help, so the proposal has a real number in it.
+ Are the prices fixed? + 
+ Yes, once agreed in the written proposal. The ranges on this site are guides; the proposal gives the exact figure. Prices are in EUR, excluding VAT.
+ Who does the work? + 
+ I do, personally. I lead every engagement and do the work myself.
+ Do you need our production data? + 
+ No, never. Read-only access to the repository and CI is enough.
+ See the case studies 
+ 

@@ -1,0 +1,75 @@
+ ~ / services / codebase-takeover 03 · codebase takeover
+ Take over a codebase before you buy it, inherit it, or lose its team.
+ A software project takeover for acquirers, and for companies whose vendor or lead developer is leaving. First a plan: the risks, the key-person gaps and the first 90 days. Then, if you want it, I lead the takeover myself, alongside your engineers.
+ Request a free codebase read → Book a 30-minute voice call 
+ plan €3,000–6,000 
+ hands-on takeover €4,000–8,000/month 
+ paid fixed fee, then monthly 
+ I need read-only repo access, NDA on request 
+ From takeovers I led: 45 days to the first release by the new team · 12 releases in nine months after a handover · 2 critical incidents during a handover.
+ ~/ who-its-for 
+ Who it is for
+ You are about to buy a software company and want to know what its codebase will cost you after the deal.
+ Your software vendor is leaving, or you are ending the contract, and nobody inside can run the code.
+ The developer who knows the product is giving notice, and the knowledge is in one head.
+ ~/ deliverables · 2 offers
+ What you get
+ // the takeover plan
+ 01 A risk register What is fragile, what is undocumented, and what a buyer or new owner should price in. 
+ 02 A key-person gap list What only one or two people know, and how to get it written down before they leave. 
+ 03 A 90-day plan The first releases, the access to secure, the tests to add. In the order I would do them. 
+ // the hands-on takeover (optional)
+ 04 Ownership of releases I build, test and ship on your release schedule, through your normal review process. 
+ 05 Written knowledge Release steps, customer-specific settings and integrations, written down so no step lives in one person's head. 
+ 06 Defects and small changes Triage and fixes within the agreed scope, reported monthly. 
+ 07 A clean handback If you later build your own team, I hand over the codebase, the pipeline and the notes. 
+ ~/ how-it-works 
+ How a software project takeover works
+ week 0 · free Free codebase read A 2-page written read from read-only access. It also tells me whether I am the right person. 
+ after the read Fixed proposal The scope and the price of the plan, in writing. 
+ the plan Read, test, write up I read the code and the history, run what runs, and write the plan. You get a call to walk through it if you want one. 
+ optional Hands-on takeover I start with a first release alongside the outgoing team where possible, then take full ownership. Billed monthly. Once the codebase is stable, AI agents can use it . 
+ ~/ pricing 
+ Pricing
+ offer price · € EUR how it is paid 
+ Takeover plan €3,000–6,000 Fixed fee, set in the proposal 
+ Hands-on takeover €4,000–8,000/month Monthly, by agreed scope 
+ Plan first The plan is priced on its own and does not commit you to the takeover. Where in the range you land depends on the size and age of the codebase, which the free read tells me. 
+ Prices in EUR, excluding VAT.
+ ~/ proof · 2 files
+ Related case studies
+ attractions-venue-takeover.md Venue management software · 550k lines · 10 yrs
+ Took over an attractions-software codebase from another team, and kept venues selling tickets
+ 45 days to first release from the new team 
+ Read 
+ legal-software-handover.md Legal practice software · 600k lines · 15 yrs
+ Took over a legal-software codebase and kept releases going for US law firms
+ 12 releases shipped 
+ Read 
+ All case studies 
+ ~/ limits 
+ What I will not do
+ − Guarantee the outcome The plan is a professional opinion. I say what I found and what I could not check. 
+ − Copy your production data I work from the code and the tests, from the read-only access you grant. 
+ − Sign off as your security guarantor I note security risks I see. I do not certify that a system is secure. 
+ ~/ questions · 9
+ Questions
+ Is the plan an opinion or a guarantee? + 
+ A professional opinion, not a guarantee. It is written from the code, the tests and the history I can read, and it says what I could not check.
+ Do you need our production data? + 
+ No, never. Read-only access to the repository and CI is enough. I do not copy production data.
+ Can you do the plan before a deal closes? + 
+ Yes. That is the main use. I work from read-only access to the repository, so the plan can be ready before signing. Whether the seller grants that access is between you and the seller.
+ Do we have to take the hands-on takeover after the plan? + 
+ No. The plan stands on its own. You can hand it to your own team, another vendor, or ask me to run the takeover.
+ How long does a takeover run? + 
+ As long as the plan says it needs to. The monthly fee covers a fixed scope of ownership, and you can end it with notice. The notice period is written in the proposal.
+ Who does the work? + 
+ I do, personally. I write the plan myself and lead the takeover, working alongside your own engineers where you have them.
+ Is the takeover plan the same as technical due diligence? + 
+ It covers the part of technical due diligence that decides what happens after the deal: what is fragile, who holds the knowledge, and what the first 90 days cost. It is not a legal, IP or security audit, and it is written as a professional opinion. For a small software acquisition, it is often the part a buyer needs first.
+ Our vendor won't cooperate. Can you still take over? + 
+ Yes, if you can give me read-only access to the code and the build. Without the outgoing team the plan takes longer and says more about what I could not check. Secure your repositories, build pipeline and hosting accounts in your own name first; the plan lists what is missing.
+ How fast can a new team ship its first release? + 
+ It depends on the codebase and on how much the outgoing team can hand over. In a takeover I led, a new team shipped its first release without the previous team 45 days after first access. The plan gives you an estimate for yours.
+ 

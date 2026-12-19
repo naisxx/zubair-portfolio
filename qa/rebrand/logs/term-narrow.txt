@@ -1,0 +1,190 @@
+1 ['about'] |  a licence check before it merges. Given the architecture and conventions first, its output fits the c
+1 ['about'] |  About Zubair Noor, senior software architect {"@context":"https://schema.org","@graph":[{
+1 ['writing\\software-project-takeover-first-30-days'] |  account. Ask for proof rather than a list. “We have the backups” means little until somebod
+1 ['case-studies\\legal-software-handover'] |  age 15 yrs stack Java · Spring · SQL Server team Lead + 5 engineers duration 9 months (Dec 20
+1 ['case-studies\\leisure-membership-modernisation'] |  API · JavaScript · SQL Server team Lead + 7 engineers duration 4 years 4 months (Dec 2012 – Mar 20
+1 ['case-studies\\legal-software-handover'] |  Builds and releases moved from the previous team's machines into a shared pipeline owned by t
+1 ['writing\\software-project-takeover-first-30-days'] |  can be planned for. The worrying answer is “we think so”. If you have less time, or no outg
+1 ['case-studies\\attractions-venue-takeover'] |  from another team: first release by the new team in 45 days, 2 critical incidents in handover
+1 [''] |  in Karachi (PKT, UTC+5) Works with Software teams in Europe and Australia; worldwide welcome I
+1 ['case-studies'] |  inside software companies and public-sector teams, from a few months to more than a decade. Co
+1 ['services\\codebase-cleanup'] |  instruction files So the AI assistants your team uses write code that fits the cleaned-up str
+1 ['services\\codebase-takeover'] |  it says what I could not check. Do you need our production data? + No, never. Read-only acce
+1 ['writing\\software-project-takeover-first-30-days'] |  it stops. Don’t ask “is there anything else we should know?”. Nobody can answer that. Ask a
+1 ['services\\codebase-takeover'] |  needs first."}},{"@type":"Question","name":"Our vendor won't cooperate. Can you still take o
+1 ['writing\\software-project-takeover-first-30-days'] |  old roadmap. Dates promised by the previous team were based on knowledge you don’t have yet. 
+1 ['writing\\software-project-takeover-first-30-days'] |  person knows, and is it getting shorter? Do we know what we are leaving alone, and why? Fiv
+1 ['services'] |  read it: codebase cleanup . You are buying, inheriting or losing a codebase: codebase takeover . We
+1 ['writing\\software-project-takeover-first-30-days'] |  reason gets deleted by the next tidy-minded engineer, who may well be you. The Software Sustainab
+1 ['case-studies\\attractions-venue-takeover'] |  run by another team for years. The previous team was moving on to other work. The new team ha
+1 ['writing\\software-project-takeover-first-30-days'] |  starts with a plan you can hand to your own team or another vendor: the risks, the key-person
+1 [''] |  took over five product codebases that other teams had built: health and leisure, attractions, 
+2 ['free-read'] |  two pages, written by me, a senior software architect, with no obligation. I take three a month so
+1 ['case-studies\\ai-agents-data-software'] |  TypeScript · an LLM API · MCP team Lead + 3 engineers duration 8 months 01 · situation The situati
+1 ['services'] |  want it, I lead the takeover alongside your engineers plan €3,000–6,000 takeover €4,000–8,000/mont
+1 ['services\\codebase-takeover'] |  with a first release alongside the outgoing team where possible, then take full ownership. Bi
+1 ['case-studies\\leisure-membership-modernisation'] |  Year 4 Lead the next-generation build Led a team of 7–8 building the next version of the prod
+1 ['services\\upkeep'] |  you, and you want it to stay that way. Your team keeps using AI assistants to write code, and
+24 ['', 'about'] |  Zubair Noor I take over the codebases other teams left behind. Senior software architect, work
+1 ['services\\upkeep'] |  ~/ questions · 7 Questions Who is it for? + Teams I have already worked with, after a cleanup,
+1 ['case-studies\\leisure-membership-modernisation'] |  · ASP.NET Web API · JavaScript · SQL Server team Lead + 7 engineers duration 4 years 4 months
+1 ['services\\upkeep'] | ","acceptedAnswer":{"@type":"Answer","text":"Teams I have already worked with, after a cleanup,
+1 ['about'] | ","name":"About Zubair Noor, senior software architect","isPartOf":{"@id":"https://example.com/#web
+1 ['services\\ai-integration'] | "mainEntity":[{"@type":"Question","name":"Do we have to rewrite our product?","acceptedAnswe
+1 ['writing\\software-project-takeover-first-30-days'] | , and is it getting shorter? Do we know what we are leaving alone, and why? Five yeses at da
+1 ['services\\codebase-takeover'] | , I lead the takeover myself, alongside your engineers. Request a free codebase read → Book a 30-mi
+1 ['writing\\lead-developer-leaving-knowledge-transfer'] | , what a function does, anything a competent engineer can read. Spend the notice period on the fir
+1 ['services'] | -page written read of your codebase. For any team that wants to know what its codebase will co
+1 ['writing\\software-project-takeover-first-30-days'] | . Ship something small, alongside them A new team owns a product when it has released it, so p
+1 ['free-read'] | ."}},{"@type":"Question","name":"Do you keep our code?","acceptedAnswer":{"@type":"Answer","t
+4 ['services', 'services\\ai-integration'] | ."}},{"@type":"Question","name":"Do you need our production data?","acceptedAnswer":{"@type":
+1 ['case-studies\\legal-software-handover'] | 2 – Aug 2023) 01 · situation The situation A US supplier of document, docketing and case-man
+1 ['writing\\lead-developer-leaving-knowledge-transfer'] | ? What looks right but worries you? What did we try that didn’t work? Who do you call at eac
+1 ['services\\codebase-takeover'] | @type":"Question","name":"How fast can a new team ship its first release?","acceptedAnswer":{"
+1 ['services\\codebase-takeover'] | A clean handback If you later build your own team, I hand over the codebase, the pipeline and 
+1 ['free-read'] | a codebase by Zubair Noor, a senior software architect: what it does well, the three biggest risks,
+1 ['writing\\vibe-coding-cleanup-checklist'] | a guess. Your team reviews every change. The engineers who keep the code should see it shrink. Some
+1 ['case-studies\\legal-software-handover'] | ack Java · Spring · SQL Server team Lead + 5 engineers duration 9 months (Dec 2022 – Aug 2023) 01 ·
+2 ['services\\codebase-takeover'] | am can hand over. In a takeover I led, a new team shipped its first release without the previo
+1 ['services\\codebase-takeover'] | an lists what is missing. How fast can a new team ship its first release? + It depends on the 
+1 ['writing\\software-project-takeover-first-30-days'] | and put it through the full process. The new team does the work. The outgoing team watches and
+2 ['services\\codebase-takeover'] | ands on its own. You can hand it to your own team, another vendor, or ask me to run the takeov
+1 ['writing\\vibe-coding-cleanup-checklist'] | ange it, it was made testable. Later I led a team of 7 to 8 people building the next version, 
+1 ['services\\upkeep'] | as AI keeps writing code. A monthly plan for teams I have already worked with, after a cleanup,
+1 [''] | bair Noor I'm Zubair Noor, a senior software architect. I take over legacy and AI-built codebases t
+1 ['writing\\software-project-takeover-first-30-days'] | calculated, and is it covered by a check? Do we hold every account, key and certificate in o
+1 ['services\\upkeep'] | codebase."}},{"@type":"Question","name":"Can we buy upkeep without a project with you first?
+1 ['free-read'] | Company Website Role Choose… CTO CEO Head of Engineering Investor or acquirer Other Country Choose
+1 ['writing\\lead-developer-leaving-knowledge-transfer'] | ct for law firms, about 600k lines, from the team before me. Software like that calculates cou
+1 [''] | debase cleanup 03 / handover You are buying, inheriting or losing a codebase and don't know what it 
+24 ['', 'about'] | debase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity
+1 ['writing\\software-project-takeover-first-30-days'] | Do this while the contract with the outgoing team is still in force, and before anyone opens t
+1 ['services\\codebase-takeover'] | e before you buy it, inherit it, or lose its team. A software project takeover for acquirers, 
+1 ['services'] | e before you buy it, inherit it, or lose its team. Acquirers, and companies whose vendor or le
+1 ['case-studies\\legal-software-handover'] | e before you buy it, inherit it, or lose its team. Codebase takeover from €3,000 attractions-v
+1 ['case-studies\\attractions-venue-takeover'] | e before you buy it, inherit it, or lose its team. Codebase takeover from €3,000 legal-softwar
+1 [''] | e before you buy it, inherit it, or lose its team. from €3,000 04 Agent-readiness assessment K
+1 ['case-studies\\attractions-venue-takeover'] | e codebase had been built and run by another team for years. The previous team was moving on t
+1 ['writing\\software-project-takeover-first-30-days'] | e hold every account, key and certificate in our own name? Is there a written list of what on
+1 ['case-studies\\public-sector-erp-longevity'] | e run by in-house staff long after the build team leaves. Run Change without breaking New rule
+1 ['writing\\software-project-takeover-first-30-days'] | e same ground from the outgoing side. When a team leaves, the code is rarely the problem. The 
+1 ['services\\codebase-takeover'] | e you buy a codebase, inherit it or lose its team, and an optional hands-on takeover led by me
+24 ['', 'about'] | e":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":
+1 ['services\\codebase-takeover'] | ead the takeover, working alongside your own engineers where you have them. Is the takeover plan th
+1 ['services\\codebase-takeover'] | ead the takeover, working alongside your own engineers where you have them."}},{"@type":"Question",
+1 ['case-studies\\legal-software-handover'] | ed a development lead to take over a product team. The product, its release process and its ba
+1 ['case-studies\\attractions-venue-takeover'] | ed down. 45 days to first release by the new team From first access to a release without the p
+1 ['case-studies\\public-sector-erp-longevity'] | eed systems that keep working long after the team that built them has moved on: budgets, tax, 
+1 [''] | elcome In software 16+ years Led Distributed teams of up to 30 Public sector 12 years designing
+1 ['case-studies\\leisure-membership-modernisation'] | ent four years on this codebase, first as an engineer in the core product, then as the owner of it
+1 ['writing\\lead-developer-leaving-knowledge-transfer'] | ented. Explaining what the code does. A good engineer, with or without an AI assistant, can work t
+1 ['case-studies\\public-sector-erp-longevity'] | epartment staff can run it without the build team. 01 02 03 04 05 06 03 · results · measured R
+1 ['writing\\software-project-takeover-first-30-days'] | er sessions for the first week, the outgoing team will talk and you will nod. After two weeks 
+1 ['writing\\lead-developer-leaving-knowledge-transfer'] | essor. What not to spend the time on A grand architecture document. It takes the leaver a week, descri
+1 ['services\\ai-integration'] | estions · 10 Questions Do we have to rewrite our product? + No. The agent layer sits beside t
+1 ['case-studies\\attractions-venue-takeover'] | eting and point-of-sale product from another team: first release by the new team in 45 days, 2
+24 ['', 'about'] | example.com/","description":"Senior software architect who takes over legacy and AI-built codebases
+1 ['services\\codebase-cleanup'] | feature breaks an old one, and nobody on the team can say exactly why. Your engineers now spen
+1 [''] | g a codebase and don't know what it costs. A team is leaving or a deal is closing. I read the 
+1 ['services'] | gagement and do the work myself. Do you need our production data? + No, never. Read-only acce
+1 ['free-read'] | h so I can do each one properly. Do you keep our code? + No. Access is read-only through a na
+1 ['writing\\software-project-takeover-first-30-days'] | h with a yes or a no: Can someone on the new team build and release the product from a clean m
+1 ['writing\\software-project-takeover-first-30-days'] | has released it, so plan a release with both teams present. Pick a change so small that it is a
+1 ['services\\codebase-takeover'] | hat access is between you and the seller. Do we have to take the hands-on takeover after the
+1 ['free-read'] | he schedule set out on the security page. Do we need a call? + No. The written brief and rea
+1 ['services\\codebase-takeover'] | he seller."}},{"@type":"Question","name":"Do we have to take the hands-on takeover after the
+1 ['about'] | hours. In software 16+ years Led Distributed teams of up to 30 Public sector 12 years designing
+1 ['case-studies\\legal-software-handover'] | ickets 45 days to first release from the new team Read $ git clone your-repo --read-only Send 
+2 ['', 'case-studies'] | ickets 45 days to first release from the new team Read ai-agents-data-software.md Data quality
+1 ['services\\codebase-takeover'] | ickets 45 days to first release from the new team Read legal-software-handover.md Legal practi
+1 ['services\\codebase-cleanup'] | ill pass at the end of the week. Do you need our production data? + No, never. Read-only acce
+1 ['services\\ai-integration'] | in the scope. ~/ questions · 10 Questions Do we have to rewrite our product? + No. The agent
+1 ['case-studies\\attractions-venue-takeover'] | ines age 10 yrs stack C# · .NET · SQL Server team Lead + 4 engineers duration 1 year 10 months
+1 ['case-studies\\legal-software-handover'] | ines into a shared pipeline owned by the new team, with every release step written down. Month
+1 ['privacy'] | ion period to confirm] , then deleted unless we are working together. Code and materials you
+2 ['services\\codebase-takeover'] | ipped its first release without the previous team 45 days after first access. The plan gives y
+1 ['writing\\software-project-takeover-first-30-days'] | is hard to defend in a status meeting. A new team has arrived, people want to see progress, an
+1 ['about'] | ive product codebases, each built by another team and already in customers' hands: health and 
+1 ['writing\\software-project-takeover-first-30-days'] | k so”. If you have less time, or no outgoing team Sometimes the vendor has gone, or goes quiet
+1 ['writing\\lead-developer-leaving-knowledge-transfer'] | ke from the incoming side. If nobody in your team can take over the product, or you want an ou
+1 [''] | l and legal software. I have led distributed teams of up to 30 people, and delivered remotely f
+1 ['writing'] | l codebases: taking over software from other teams, cleaning up AI-built code, and putting AI a
+1 ['services\\codebase-takeover'] | led: 45 days to the first release by the new team · 12 releases in nine months after a handove
+1 ['writing\\software-project-takeover-first-30-days'] | m a clean machine, using only the notes? Can we say where the money is calculated, and is it
+1 ['writing\\software-project-takeover-first-30-days'] | mber incidents far better than they remember architecture. Write the answers in the repository next to
+4 ['', 'case-studies'] | n attractions-software codebase from another team, and kept venues selling tickets 45 days to 
+1 ['case-studies\\attractions-venue-takeover'] | n attractions-software codebase from another team, and kept venues selling tickets industry Ve
+1 ['writing\\software-project-takeover-first-30-days'] | n attractions-software codebase from another team, and kept venues selling tickets Request a f
+1 ['case-studies\\attractions-venue-takeover'] | n attractions-software codebase from another team, and kept venues selling tickets","descripti
+1 ['case-studies\\attractions-venue-takeover'] | n attractions-software codebase from another team, and kept venues selling tickets","item":"ht
+1 ['case-studies'] | n attractions-software codebase from another team, and kept venues selling tickets"},{"@type":
+1 ['services\\ai-integration'] | n covers that. What is an MCP server, and do we need one? + MCP (Model Context Protocol) is 
+1 ['services\\codebase-takeover'] | n, it is often the part a buyer needs first. Our vendor won't cooperate. Can you still take o
+1 ['about'] | name] ~ / about Zubair Noor, senior software architect I'm Zubair Noor. I take over legacy and AI-b
+1 ['services'] | ng or losing a codebase: codebase takeover . We have already worked together and you want it
+1 ['services\\codebase-cleanup'] | nobody on the team can say exactly why. Your engineers now spend more time reading the code than ch
+1 ['writing\\software-project-takeover-first-30-days'] | nue stops taking money, and on day one a new team cannot tell which change would do it. Over n
+1 ['case-studies\\attractions-venue-takeover'] | oftware codebase and kept releases going for US law firms 12 releases shipped Read $ git clo
+1 ['services\\codebase-takeover'] | oftware codebase and kept releases going for US law firms 12 releases shipped Read All case 
+1 ['case-studies'] | oftware codebase and kept releases going for US law firms 12 releases shipped Read Nothing h
+1 ['case-studies\\legal-software-handover'] | oftware codebase and kept releases going for US law firms industry Legal practice software ·
+1 ['writing\\lead-developer-leaving-knowledge-transfer'] | oftware codebase and kept releases going for US law firms Request a free codebase read → $ g
+1 ['case-studies\\legal-software-handover'] | oftware codebase and kept releases going for US law firms","description":"Taking over a 15-y
+1 ['case-studies\\legal-software-handover'] | oftware codebase and kept releases going for US law firms","item":"https://example.com/case-
+1 ['case-studies'] | oftware codebase and kept releases going for US law firms"}]}},{"@type":"BreadcrumbList","it
+1 ['security'] | on period to confirm] after the read, unless we are working together, in which case it is de
+2 ['services\\codebase-takeover'] | on the codebase and on how much the outgoing team can hand over. In a takeover I led, a new te
+1 ['writing\\software-project-takeover-first-30-days'] | oor · 7 January 2027 In March 2019 I led the team that took over a product of about 550k lines
+1 ['services\\upkeep'] | over if you want me to own the codebase. Can we buy upkeep without a project with you first?
+1 ['services\\codebase-takeover'] | over Take over a codebase before you buy it, inherit it, or lose its team. A software project tak
+1 ['services'] | over Take over a codebase before you buy it, inherit it, or lose its team. Acquirers, and compani
+2 ['case-studies\\attractions-venue-takeover', 'case-studies\\legal-software-handover'] | over Take over a codebase before you buy it, inherit it, or lose its team. Codebase takeover from
+1 [''] | over Take over a codebase before you buy it, inherit it, or lose its team. from €3,000 04 Agent-r
+1 [''] | over the legacy and AI-built codebases other teams left behind. I rewrite take over the legacy 
+1 [''] | over the legacy and AI-built codebases other teams left behind. I'm Zubair Noor, a senior softw
+1 ['services\\ai-integration'] | pe":"Question","name":"Do we have to rewrite our product?","acceptedAnswer":{"@type":"Answer"
+1 ['services'] | Plan fixed fee; takeover monthly Upkeep plan Teams I have already worked with Guardrails kept c
+1 ['legal'] | ponsible person Zubair Noor, senior software architect More See the privacy page , the terms and th
+1 ['services'] | ptionally I lead the takeover alongside your engineers €3,000–6,000 plan €4,000–8,000/month takeove
+1 ['case-studies\\public-sector-erp-longevity'] | r · JavaScript team Technical consultant + 6 engineers duration Since June 2014, continuous 01 · si
+1 ['writing\\vibe-coding-cleanup-checklist'] | rcentage quoted before that is a guess. Your team reviews every change. The engineers who keep
+3 ['writing', 'writing\\software-project-takeover-first-30-days'] | Read before touching, find what only the old team knows, ship alongside them, then own it. A w
+1 ['services'] | reduction. How it works 03 for acquirers and teams losing a vendor Codebase takeover Take over 
+1 ['free-read'] | rity page."}},{"@type":"Question","name":"Do we need a call?","acceptedAnswer":{"@type":"Ans
+1 ['about'] | rk on every engagement. Where the client has engineers of their own, I work alongside them. I am ba
+24 ['', 'about'] | rking on every codebase myself. Working with teams in Europe and Australia // services All serv
+1 ['writing\\software-project-takeover-first-30-days'] | roduct of about 550k lines, built by another team. It sold tickets, ran the tills, managed mem
+1 ['case-studies\\attractions-venue-takeover'] | rs kept selling tickets every day. I led the team that took it over, working from Karachi for 
+1 ['case-studies\\public-sector-erp-longevity'] | rs stack C# · .NET · SQL Server · JavaScript team Technical consultant + 6 engineers duration 
+1 ['case-studies\\attractions-venue-takeover'] | rst access to a release without the previous team. 2 critical incidents during handover Counte
+1 ['case-studies\\attractions-venue-takeover'] | s stack C# · .NET · SQL Server team Lead + 4 engineers duration 1 year 10 months (Mar 2019 – Dec 20
+1 ['writing\\vibe-coding-cleanup-checklist'] | s, because code can now arrive faster than a team can read it. Less code means less to review,
+1 ['services\\codebase-takeover'] | s, first 90 days) before you buy a codebase, inherit it or lose its team, and an optional hands-o
+1 ['services\\ai-integration'] | scope, and every call is logged. Do you need our production data? + No, never. I work from re
+24 ['', 'about'] | ses other teams left behind. Senior software architect, working on every codebase myself. Working w
+1 ['writing\\software-project-takeover-first-30-days'] | ss. The new team does the work. The outgoing team watches and speaks only when something is ab
+1 ['services\\ai-integration'] | ssment a guarantee that agents will work for us? + No. It is a professional opinion, not a g
+1 ['services\\ai-integration'] | ssment a guarantee that agents will work for us?","acceptedAnswer":{"@type":"Answer","text":
+1 ['case-studies\\ai-agents-data-software'] | stack Python · TypeScript · an LLM API · MCP team Lead + 3 engineers duration 8 months 01 · si
+1 ['services\\ai-integration'] | stion","name":"What is an MCP server, and do we need one?","acceptedAnswer":{"@type":"Answer
+1 ['privacy'] | t (the free read), based on your consent. If we work together, to carry out the contract and
+1 [''] | t behind. I'm Zubair Noor, a senior software architect. I make legacy and AI-built software clean, 
+1 ['about'] | t using it every day. I have led distributed teams of up to 30 people, across time zones and em
+1 ['writing\\lead-developer-leaving-knowledge-transfer'] | t you could live without. If you are the one inheriting the product, the first 30 days of a takeover
+2 ['services\\codebase-takeover'] | the code and the build. Without the outgoing team the plan takes longer and says more about wh
+1 ['services'] | the codebase clean as AI keeps writing code. Teams I have already worked with. Guardrails kept 
+1 ['free-read'] | the read, plainly, and tell you what kind of team could. You still keep the two pages. Who see
+1 ['free-read'] | the read, plainly, and tell you what kind of team could. You still keep the two pages."}},{"@t
+1 ['writing\\software-project-takeover-first-30-days'] | tten up as a case study. If you are about to inherit a codebase, my codebase takeover starts with
+1 ['case-studies\\leisure-membership-modernisation'] | unded down. 7–8 engineers led on the rebuild Team size during the next-generation build. 50% o
+1 ['case-studies\\attractions-venue-takeover'] | ure and attractions needed a new development team to take over its product. Venues used it for
+1 ['case-studies\\attractions-venue-takeover'] | us team was moving on to other work. The new team had to learn a product it had never seen, fr
+1 ['case-studies\\leisure-membership-modernisation'] | ustomer count at the time, rounded down. 7–8 engineers led on the rebuild Team size during the next
+2 ['', 'about'] | ver legacy and AI-built codebases that other teams left behind, and make them clean, agent-read
+1 ['case-studies\\attractions-venue-takeover'] | ver the handover period. 04 · for-you When a team leaves, the code is rarely the problem. The 
+1 ['about'] | vertical software nearly 9 years distributed teams up to 30 people ~/ public-sector Systems tha
+1 ['case-studies\\legal-software-handover'] | ving on to other work. I led the development team for nine months, from handover to a steady r
+1 ['case-studies\\legal-software-handover'] | were handed over by the previous development team. Legal software has a particular risk. The c
+1 ['case-studies\\attractions-venue-takeover'] | When venues closed and reopened in 2020, the team shipped the changes venues needed to trade a
+1 ['case-studies\\attractions-venue-takeover'] | wn Shipped 2 releases alongside the previous team, then took full ownership. 2020 Hold steady 
+1 ['writing\\software-project-takeover-first-30-days'] | ’t wait for week 5. Fix it with the outgoing team in the room. Ship something small, alongside

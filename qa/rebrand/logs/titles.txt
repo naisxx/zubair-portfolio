@@ -1,0 +1,25 @@
+ok | dist/about/index.html | About Zubair Noor, senior software architect | og:title=About Zubair Noor, senior software architect | site=Zubair Noor
+ok | dist/case-studies/ai-agents-data-software/index.html | AI agents in production on an existing data product | Zubair Noor | og:title=AI agents in production on an existing data product | Zubair Noor | site=Zubair Noor
+ok | dist/case-studies/attractions-venue-takeover/index.html | Venue ticketing software takeover case study | Zubair Noor | og:title=Venue ticketing software takeover case study | Zubair Noor | site=Zubair Noor
+ok | dist/case-studies/index.html | Legacy software takeover case studies | Zubair Noor | og:title=Legacy software takeover case studies | Zubair Noor | site=Zubair Noor
+ok | dist/case-studies/legal-software-handover/index.html | Legal software handover: 12 releases in 9 months | Zubair Noor | og:title=Legal software handover: 12 releases in 9 months | Zubair Noor | site=Zubair Noor
+redirect | dist/case-studies/leisure-booking/index.html | Redirecting to: /case-studies/leisure-membership-modernisation/ | og:title= | site=
+ok | dist/case-studies/leisure-membership-modernisation/index.html | Leisure membership software rebuilt for the web | Zubair Noor | og:title=Leisure membership software rebuilt for the web | Zubair Noor | site=Zubair Noor
+ok | dist/case-studies/public-sector-erp-longevity/index.html | Government ERP systems delivered since 2014 | Zubair Noor | og:title=Government ERP systems delivered since 2014 | Zubair Noor | site=Zubair Noor
+ok | dist/free-read/index.html | Free codebase review: a 2-page written read | Zubair Noor | og:title=Free codebase review: a 2-page written read | Zubair Noor | site=Zubair Noor
+ok | dist/free-read/thanks/index.html | Request received | Zubair Noor | og:title=Request received | Zubair Noor | site=Zubair Noor
+ok | dist/index.html | Legacy and AI-built codebase takeover and cleanup | Zubair Noor | og:title=Legacy and AI-built codebase takeover and cleanup | Zubair Noor | site=Zubair Noor
+ok | dist/legal/index.html | Legal notice | Zubair Noor | og:title=Legal notice | Zubair Noor | site=Zubair Noor
+ok | dist/privacy/index.html | Privacy policy | Zubair Noor | og:title=Privacy policy | Zubair Noor | site=Zubair Noor
+ok | dist/security/index.html | Security: how I handle your code | Zubair Noor | og:title=Security: how I handle your code | Zubair Noor | site=Zubair Noor
+ok | dist/services/ai-integration/index.html | AI agents for legacy software, without a rewrite | Zubair Noor | og:title=AI agents for legacy software, without a rewrite | Zubair Noor | site=Zubair Noor
+ok | dist/services/codebase-cleanup/index.html | AI-generated code cleanup in one week, fixed price | Zubair Noor | og:title=AI-generated code cleanup in one week, fixed price | Zubair Noor | site=Zubair Noor
+ok | dist/services/codebase-takeover/index.html | Software project takeover: plan and handover | Zubair Noor | og:title=Software project takeover: plan and handover | Zubair Noor | site=Zubair Noor
+ok | dist/services/index.html | Services for legacy and AI-built codebases | Zubair Noor | og:title=Services for legacy and AI-built codebases | Zubair Noor | site=Zubair Noor
+ok | dist/services/upkeep/index.html | Codebase upkeep plan for AI-written code | Zubair Noor | og:title=Codebase upkeep plan for AI-written code | Zubair Noor | site=Zubair Noor
+ok | dist/terms/index.html | Terms of use and the free codebase read | Zubair Noor | og:title=Terms of use and the free codebase read | Zubair Noor | site=Zubair Noor
+ok | dist/writing/index.html | Writing on legacy and AI-built codebases | Zubair Noor | og:title=Writing on legacy and AI-built codebases | Zubair Noor | site=Zubair Noor
+ok | dist/writing/lead-developer-leaving-knowledge-transfer/index.html | Your lead developer is leaving: what to capture | Zubair Noor | og:title=Your lead developer is leaving: what to capture | Zubair Noor | site=Zubair Noor
+ok | dist/writing/mcp-server-legacy-application-permissions/index.html | MCP on an old product is a permissions problem | Zubair Noor | og:title=MCP on an old product is a permissions problem | Zubair Noor | site=Zubair Noor
+ok | dist/writing/software-project-takeover-first-30-days/index.html | First 30 days of taking over a software project | Zubair Noor | og:title=First 30 days of taking over a software project | Zubair Noor | site=Zubair Noor
+ok | dist/writing/vibe-coding-cleanup-checklist/index.html | Vibe-coded cleanup: count lines, pin behaviour | Zubair Noor | og:title=Vibe-coded cleanup: count lines, pin behaviour | Zubair Noor | site=Zubair Noor

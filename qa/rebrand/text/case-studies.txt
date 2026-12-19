@@ -1,0 +1,26 @@
+ ~ / case-studies Case studies: codebases I have taken over, rebuilt and extended
+ Led by me inside software companies and public-sector teams, from a few months to more than a decade. Company names are withheld; scale, stack and results are real.
+ All Takeover Cleanup AI integration Modernisation 
+ Case studies
+ leisure-membership-modernisation.md Health and leisure software · 650k lines · 12 yrs
+ Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one
+ 300 leisure operators on the platform 
+ Read 
+ attractions-venue-takeover.md Venue management software · 550k lines · 10 yrs
+ Took over an attractions-software codebase from another team, and kept venues selling tickets
+ 45 days to first release from the new team 
+ Read 
+ ai-agents-data-software.md Data quality and B2B software · 500k lines · 8 yrs
+ Put AI agents into production on top of an established data product
+ 6 AI workflows in production 
+ Read 
+ public-sector-erp-longevity.md Public sector · 800k lines · 12 yrs
+ Government ERP systems delivered and supported since 2014
+ 14 government systems delivered since 2014 
+ Read 
+ legal-software-handover.md Legal practice software · 600k lines · 15 yrs
+ Took over a legal-software codebase and kept releases going for US law firms
+ 12 releases shipped 
+ Read 
+ Nothing here yet. I add a study when a project of this kind is finished and the client agrees.
+ 

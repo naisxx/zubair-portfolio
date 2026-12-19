@@ -1,0 +1,6 @@
+H1 aria snapshot: - heading "I take over the legacy and AI-built codebases other teams left behind." [level=1]
+H1 dom: {"text":"I take over the legacy and AI-built codebases other teams left behind.I rewritetake over the legacy and AI-built codebases other teams left behind.","srOnly":"I take over the legacy and AI-built codebases other teams left behind.","hiddenPart":"I rewritetake over the legacy and AI-built codebases other teams left behind."}
+390/light motion-off class: true
+390/dark motion-off class: true
+1440/light motion-off class: true
+1440/dark motion-off class: true

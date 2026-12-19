@@ -1,0 +1,40 @@
+ ~ / case-studies / attractions-venue-takeover.md takeover Took over an attractions-software codebase from another team, and kept venues selling tickets
+ industry Venue management software · Australia 
+ codebase 550k lines 
+ age 10 yrs 
+ stack C# · .NET · SQL Server 
+ team Lead + 4 engineers 
+ duration 1 year 10 months (Mar 2019 – Dec 2020) 
+ 01 · situation 
+ The situation
+ An Australian maker of venue management software for tourism, leisure and attractions needed a new development team to take over its product. Venues used it for everything that touches a visitor: online and gate ticketing, point of sale, memberships and access control. If it stopped, so did the venue’s income.
+ The codebase had been built and run by another team for years. The previous team was moving on to other work. The new team had to learn a product it had never seen, from people who were moving on, while customers kept selling tickets every day.
+ I led the team that took it over, working from Karachi for an Australian business.
+ 02 · what-i-did 
+ What I did
+ Weeks 1–2 Read before touching Read-only first. Mapped how the product is built, released and deployed, and which parts venues touch every day: ticket sales, gate scans, point of sale. 
+ Weeks 3–4 Find the key-person gaps Wrote down what only the outgoing people knew: release steps, customer-specific settings and third-party integrations. 
+ Month 2 Shadow, then own Shipped 2 releases alongside the previous team, then took full ownership. 
+ 2020 Hold steady through the shutdowns When venues closed and reopened in 2020, the team shipped the changes venues needed to trade again: capacity limits and timed-entry tickets, with releases kept on schedule. 
+ · kept as is The gate and point-of-sale core Old, but correct and used at every gate. Changing it would have added risk for no gain. 
+ + added Checks on the money paths Ticket sales and payments were covered by checks before anything around them changed. 
+ − deferred Framework upgrades Stability first. Upgrades waited until releases were routine. 
+ 01 02 03 04 05 06
+ 03 · results · measured
+ Results
+ 120 venues using the product Customer count at the time, rounded down. 
+ 45 days to first release by the new team From first access to a release without the previous team. 
+ 2 critical incidents during handover Counted from the incident log over the handover period. 
+ 04 · for-you 
+ When a team leaves, the code is rarely the problem. The knowledge is. A takeover plan names the risks and the key-person gaps in two weeks, while the people who know the answers are still there.
+ Request a free codebase read → See the codebase takeover offer 
+ 05 · related 
+ Related
+ ~/services/ codebase-takeover 
+ Take over a codebase before you buy it, inherit it, or lose its team.
+ Codebase takeover from €3,000 
+ legal-software-handover.md Legal practice software · 600k lines · 15 yrs
+ Took over a legal-software codebase and kept releases going for US law firms
+ 12 releases shipped 
+ Read 
+ 

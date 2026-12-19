@@ -1,0 +1,37 @@
+ ~ / case-studies / legal-software-handover.md takeover Took over a legal-software codebase and kept releases going for US law firms
+ industry Legal practice software · United States 
+ codebase 600k lines 
+ age 15 yrs 
+ stack Java · Spring · SQL Server 
+ team Lead + 5 engineers 
+ duration 9 months (Dec 2022 – Aug 2023) 
+ 01 · situation 
+ The situation
+ A US supplier of document, docketing and case-management software for law firms needed a development lead to take over a product team. The product, its release process and its backlog were handed over by the previous development team.
+ Legal software has a particular risk. The code that calculates court deadlines and tracks filings has to be right every time, and the people who understood its edge cases were moving on to other work.
+ I led the development team for nine months, from handover to a steady release rhythm.
+ 02 · what-i-did 
+ What I did
+ Weeks 1–2 Map the product and its deadlines Law firms live by court deadlines, so the docketing and calendar rules came first: where they live, how they are tested, who changed them last. 
+ Month 1 Take over the release Builds and releases moved from the previous team's machines into a shared pipeline owned by the new team, with every release step written down. 
+ Months 2–9 Deliver the roadmap Shipped a module update, a database migration and an integration with an e-filing service, on a regular release rhythm. 
+ · kept as is Deadline calculation rules A wrong date in legal software is a missed court deadline. These rules were pinned by checks and left alone. 
+ + added A written release checklist One checklist for every release, so no step lives in one person's head. 
+ 01 02 03 04 05 06
+ 03 · results · measured
+ Results
+ 12 releases shipped Counted from the release notes over the nine months. 
+ −25% open defects in the backlog Backlog count at handover compared with month nine, from the issue tracker. 
+ 04 · for-you 
+ Some codebases carry rules where a mistake is expensive: money, health, legal deadlines. Taking them over safely means finding those rules first and putting checks around them before changing anything.
+ Request a free codebase read → See the codebase takeover offer 
+ 05 · related 
+ Related
+ ~/services/ codebase-takeover 
+ Take over a codebase before you buy it, inherit it, or lose its team.
+ Codebase takeover from €3,000 
+ attractions-venue-takeover.md Venue management software · 550k lines · 10 yrs
+ Took over an attractions-software codebase from another team, and kept venues selling tickets
+ 45 days to first release from the new team 
+ Read 
+ 

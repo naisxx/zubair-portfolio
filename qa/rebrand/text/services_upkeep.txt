@@ -1,0 +1,54 @@
+ ~ / services / upkeep 04 · upkeep plan
+ Keep the codebase clean as AI keeps writing code.
+ A monthly plan for teams I have already worked with, after a cleanup, a takeover or an AI integration. I keep the guardrails current and run the regression checks, so the gains from the project do not wear off.
+ Request a free codebase read → Book a 30-minute voice call 
+ New here? Upkeep follows a project. Start with a free codebase read or see the services .
+ price €500–1,500/mo 
+ paid monthly 
+ starts after a project with me 
+ I need read-only repo + CI access 
+ ~/ who-its-for 
+ Who it is for
+ I have just cleaned up , taken over or integrated something for you, and you want it to stay that way.
+ Your team keeps using AI assistants to write code, and the codebase starts to grow back.
+ You have no one on staff whose job is to watch the checks.
+ ~/ deliverables · each month
+ What you get each month
+ 01 Guardrails kept current CI checks, lint rules and agent instruction files updated as your code and tools change. 
+ 02 Regression checks Your behaviour checklist or acceptance tests run, and failures investigated. 
+ ~/ pricing 
+ Pricing
+ plan price · € EUR how it is paid 
+ Upkeep plan €500–1,500/mo Monthly, with a notice period 
+ Size sets price Where you sit in the range depends on the size of the codebase and how many checks there are to keep running. It is written into the proposal at the end of the project. 
+ Prices in EUR, excluding VAT.
+ ~/ proof · 1 file
+ Related case studies
+ The longest-running example: 14 government systems, 800k lines of code across them, delivered since 2014. One ERP has been in service since 2016.
+ public-sector-erp-longevity.md Public sector · 800k lines · 12 yrs
+ Government ERP systems delivered and supported since 2014
+ 14 government systems delivered since 2014 
+ Read 
+ All case studies 
+ ~/ limits 
+ What I will not do
+ − Lock you in You can stop with notice, and you keep every check and rule I installed. 
+ − Build features under this plan New work is scoped and priced separately. 
+ − Act as your security guarantor I report what the checks find. I do not certify that the system is secure. 
+ ~/ questions · 7
+ Questions
+ Who is it for? + 
+ Teams I have already worked with, after a cleanup, a takeover or an integration. It keeps what I put in place working. It is not a general maintenance contract for any codebase.
+ What is included each month? + 
+ The guardrails I installed (CI checks, lint rules, agent instruction files) kept current, a regression check against your behaviour checklist or acceptance tests, with failures investigated.
+ What decides the price? + 
+ The size of the codebase and how many checks and guardrails there are to keep up. The price is set in the proposal at the end of the project.
+ Can I stop at any time? + 
+ Yes, with the notice period written in the plan. You keep everything I installed.
+ Do you need production data? + 
+ No, never. Read-only access to the repository and CI.
+ Does it include new features? + 
+ No. If you want changes built, that is a separate scoped piece of work, or a codebase takeover if you want me to own the codebase.
+ Can we buy upkeep without a project with you first? + 
+ No. Upkeep keeps up guardrails and checks that I put in place and know. For a codebase I have not worked on, start with a free codebase read ; a cleanup or a takeover plan usually comes first.
+ 

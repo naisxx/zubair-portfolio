@@ -1,0 +1,22 @@
+ ~ / terms Terms
+ These cover this website and the free codebase read. Paid work is covered by a written proposal that I agree before it starts.
+ Draft, pending review. Not yet checked by a lawyer; bracketed items are still to be filled in.
+ Who these terms are with
+ Zubair Noor ( [Legal entity name] ), "I". See the legal notice for my details.
+ The free codebase read
+ A written read of two pages, from read-only access to your repository, with the delivery time agreed in my reply ( [turnaround to confirm] ). It is free and carries no obligation to buy anything. I may decline a request.
+ Professional opinion, not a guarantee
+ Every read, assessment and plan I write is a professional opinion based on what I could see. It is not a guarantee of how your software behaves, of its security, or of the result of any decision you make with it. I am not a security guarantor and I do not certify that any system is secure.
+ Paid work
+ Scope, price, timing and acceptance criteria are written in a proposal before work starts. Prices on this site are guides and are shown in EUR, excluding VAT. Delivery work carries a 2-week fix warranty: if something I delivered does not meet the agreed acceptance criteria, I fix it at no extra charge within two weeks of delivery.
+ Confidentiality and access
+ I sign an NDA on request, and work from read-only access that you grant from your side, and I do not take copies of production data. See security .
+ Liability
+ My total liability for any claim arising from my work is capped at the fee you paid for that work. Nothing here limits liability that the law does not allow me to limit.
+ Ownership
+ Your code stays yours. Who owns what I deliver is set out in the proposal: [IP ownership terms to confirm] .
+ This website
+ Case studies describe real work: scale, stack and results are real. Company names are withheld and no code, screenshots or internal documents are shown. Please do not copy the site's text or design without asking.
+ Governing law
+ [Governing law and venue] .
+ 

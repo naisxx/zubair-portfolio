@@ -1,0 +1,29 @@
+ ~ / security Security and confidentiality
+ Before I read a line of your code, you should know who sees it, what I keep, and what I will not promise. This page is the short answer.
+ Draft, pending review. Not yet checked by a lawyer; bracketed items are still to be filled in.
+ Access
+ Read-only access to your repository and CI, granted from your side through a named account.
+ You can see who has access and revoke it at any time.
+ No production data
+ I do not need your production data and I do not take copies of it. I work from the code and the tests, in a test environment where one is needed.
+ Who sees your code
+ Only me. I write the read myself. If AI tools are ever to be used on your code, I agree that with you first. [AI tool policy to confirm] 
+ Deletion
+ Anything I hold from you is deleted [retention period to confirm] after the read, unless we are working together, in which case it is deleted at the end of the engagement. Today the website form stores nothing; this applies to what you send me later.
+ My standard NDA
+ You can send me yours, or ask for mine. Mine is short and works in both directions. In plain terms, it will cover:
+ What it covers: your code, documents, data and the fact that I am looking at them.
+ What I may do with it: only what is needed to write the read or do the agreed work.
+ Who may see it: only me.
+ When it ends: I return or delete your materials as described above. The duty to keep them confidential continues for [NDA term] .
+ Public work: I name no client. Case studies on this site are anonymised and contain no code, screenshots or internal documents.
+ The full text will be published here, and sent to you with your confirmation, once it has been reviewed: [standard NDA text pending review] .
+ How I work on your code
+ Every change goes through your normal review process.
+ Agent actions I build run with the calling user's permissions and are logged.
+ When I leave, you keep the checks, tests and notes.
+ What I will not promise
+ I give a professional opinion, not a guarantee. I am not a security guarantor: I tell you the security risks I see, and I do not certify that a system is secure or free of vulnerabilities. My liability is capped at the fee, as set out in the terms .
+ Reporting a problem
+ If you find a security problem with this website, write to hello@[domain] . Please give me a reasonable time to fix it before you share it.
+ 

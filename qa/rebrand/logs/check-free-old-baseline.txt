@@ -1,0 +1,12 @@
+JS empty submit summary: 9 fields need a look. | name err: Please tell us your name.
+free-mail: Please use your work email so we can verify the company.
+counter: 40 / 300
+sending state label: Sending…
+API status: 200 {"ok":true,"firstName":"Ada"}
+thanks visible: true | heading: Got it, Ada. | form hidden: true
+noJS invalid -> url: /api/free-read | status page h1: Please check the form | items: 8
+back to form, kept name: Grace
+noJS valid -> url: /free-read/thanks/?n=Grace | h1: Got it, there.
+raw POST -> 422 undefined
+PASS same-origin JS submit -> API 200 (got 200)
+PASS JS submit reaches thank-you state

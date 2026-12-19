@@ -172,3 +172,12 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 .cards3 > [data-case-card] .in-case__foot { margin-top: auto; }
 .cards3 > [data-case-card] .in-case__title { margin-bottom: 0; }
 .cards3 > [data-case-card] .in-case__metric small { min-height: 2.8em; } /* reserve two label lines so number and "Read" align across cards */
+
+/* Rebrand: the longer wordmark ("Zubair Noor") must stay on one line. Between 768 and 999px the header is tight,
+   so the header CTA (also in the hero, band and footer) is hidden there and the gaps are reduced. */
+.in-wordmark { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 999px) {
+  .in-header { gap: 12px; padding: 0 16px; }
+  .in-header__end > .in-btn { display: none; }
+  .in-nav a { padding-left: 10px; padding-right: 10px; }
+}

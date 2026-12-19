@@ -1,0 +1,14 @@
+600: wordmark 83x26 ok; header rightmost 560/600; scrollW 600
+640: wordmark 83x26 ok; header rightmost 600/640; scrollW 640
+700: wordmark 83x26 ok; header rightmost 660/700; scrollW 700
+768: wordmark 83x26 ok; header rightmost 911/768 CLIPPED; scrollW 768
+800: wordmark 83x26 ok; header rightmost 911/800 CLIPPED; scrollW 800
+860: wordmark 83x26 ok; header rightmost 911/860 CLIPPED; scrollW 860
+900: wordmark 83x26 ok; header rightmost 911/900 CLIPPED; scrollW 900
+960: wordmark 83x26 ok; header rightmost 936/960; scrollW 960
+1000: wordmark 83x26 ok; header rightmost 976/1000; scrollW 1000
+1024: wordmark 83x26 ok; header rightmost 1000/1024; scrollW 1024
+1100: wordmark 83x26 ok; header rightmost 1076/1100; scrollW 1100
+1180: wordmark 83x26 ok; header rightmost 1156/1180; scrollW 1180
+1280: wordmark 83x26 ok; header rightmost 1256/1280; scrollW 1280
+1366: wordmark 83x26 ok; header rightmost 1342/1366; scrollW 1366

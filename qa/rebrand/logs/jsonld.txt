@@ -1,0 +1,45 @@
+info dist/about/index.html: types=Person,Place,WebSite,ProfilePage,BreadcrumbList,ListItem og:site_name=Zubair Noor title=About Zubair Noor, senior software architect
+stub dist/case-studies/ai-agents-data-software/index.html: Service stub (about/ItemList reference) AI integration for legacy software
+info dist/case-studies/ai-agents-data-software/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=AI agents in production on an existing data product | Zubair Noor
+stub dist/case-studies/attractions-venue-takeover/index.html: Service stub (about/ItemList reference) Codebase takeover
+info dist/case-studies/attractions-venue-takeover/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Venue ticketing software takeover case study | Zubair Noor
+info dist/case-studies/index.html: types=Person,Place,WebSite,CollectionPage,ItemList,ListItem,BreadcrumbList og:site_name=Zubair Noor title=Legacy software takeover case studies | Zubair Noor
+stub dist/case-studies/legal-software-handover/index.html: Service stub (about/ItemList reference) Codebase takeover
+info dist/case-studies/legal-software-handover/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Legal software handover: 12 releases in 9 months | Zubair Noor
+NOTE dist/case-studies/leisure-booking/index.html: no JSON-LD
+stub dist/case-studies/leisure-membership-modernisation/index.html: Service stub (about/ItemList reference) AI integration for legacy software
+info dist/case-studies/leisure-membership-modernisation/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Leisure membership software rebuilt for the web | Zubair Noor
+stub dist/case-studies/public-sector-erp-longevity/index.html: Service stub (about/ItemList reference) Upkeep plan
+info dist/case-studies/public-sector-erp-longevity/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Government ERP systems delivered since 2014 | Zubair Noor
+ok  dist/free-read/index.html: FAQ 7 Q&A match visible
+info dist/free-read/index.html: types=Person,Place,WebSite,Service,Offer,PriceSpecification,FAQPage,Question,Answer,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Free codebase review: a 2-page written read | Zubair Noor
+info dist/free-read/thanks/index.html: types=Person,Place,WebSite og:site_name=Zubair Noor title=Request received | Zubair Noor
+info dist/index.html: types=Person,Place,WebSite og:site_name=Zubair Noor title=Legacy and AI-built codebase takeover and cleanup | Zubair Noor
+info dist/legal/index.html: types=Person,Place,WebSite,WebPage,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Legal notice | Zubair Noor
+info dist/privacy/index.html: types=Person,Place,WebSite,WebPage,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Privacy policy | Zubair Noor
+info dist/security/index.html: types=Person,Place,WebSite,WebPage,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Security: how I handle your code | Zubair Noor
+ok  dist/services/ai-integration/index.html: FAQ 10 Q&A match visible
+info dist/services/ai-integration/index.html: types=Person,Place,WebSite,Service,Offer,PriceSpecification,FAQPage,Question,Answer,BreadcrumbList,ListItem og:site_name=Zubair Noor title=AI agents for legacy software, without a rewrite | Zubair Noor
+ok  dist/services/codebase-cleanup/index.html: FAQ 9 Q&A match visible
+info dist/services/codebase-cleanup/index.html: types=Person,Place,WebSite,Service,Offer,UnitPriceSpecification,FAQPage,Question,Answer,BreadcrumbList,ListItem og:site_name=Zubair Noor title=AI-generated code cleanup in one week, fixed price | Zubair Noor
+ok  dist/services/codebase-takeover/index.html: FAQ 9 Q&A match visible
+info dist/services/codebase-takeover/index.html: types=Person,Place,WebSite,Service,Offer,PriceSpecification,UnitPriceSpecification,FAQPage,Question,Answer,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Software project takeover: plan and handover | Zubair Noor
+stub dist/services/index.html: Service stub (about/ItemList reference) AI integration for legacy software
+stub dist/services/index.html: Service stub (about/ItemList reference) Codebase cleanup
+stub dist/services/index.html: Service stub (about/ItemList reference) Codebase takeover
+stub dist/services/index.html: Service stub (about/ItemList reference) Upkeep plan
+ok  dist/services/index.html: FAQ 4 Q&A match visible
+info dist/services/index.html: types=Person,Place,WebSite,CollectionPage,ItemList,ListItem,Service,FAQPage,Question,Answer,BreadcrumbList og:site_name=Zubair Noor title=Services for legacy and AI-built codebases | Zubair Noor
+ok  dist/services/upkeep/index.html: FAQ 7 Q&A match visible
+info dist/services/upkeep/index.html: types=Person,Place,WebSite,Service,Offer,UnitPriceSpecification,FAQPage,Question,Answer,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Codebase upkeep plan for AI-written code | Zubair Noor
+info dist/terms/index.html: types=Person,Place,WebSite,WebPage,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Terms of use and the free codebase read | Zubair Noor
+info dist/writing/index.html: types=Person,Place,WebSite,CollectionPage,Blog,BlogPosting,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Writing on legacy and AI-built codebases | Zubair Noor
+stub dist/writing/lead-developer-leaving-knowledge-transfer/index.html: Service stub (about/ItemList reference) Codebase takeover
+info dist/writing/lead-developer-leaving-knowledge-transfer/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Your lead developer is leaving: what to capture | Zubair Noor
+stub dist/writing/mcp-server-legacy-application-permissions/index.html: Service stub (about/ItemList reference) AI integration for legacy software
+info dist/writing/mcp-server-legacy-application-permissions/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=MCP on an old product is a permissions problem | Zubair Noor
+stub dist/writing/software-project-takeover-first-30-days/index.html: Service stub (about/ItemList reference) Codebase takeover
+info dist/writing/software-project-takeover-first-30-days/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=First 30 days of taking over a software project | Zubair Noor
+stub dist/writing/vibe-coding-cleanup-checklist/index.html: Service stub (about/ItemList reference) Codebase cleanup
+info dist/writing/vibe-coding-cleanup-checklist/index.html: types=Person,Place,WebSite,Article,Service,BreadcrumbList,ListItem og:site_name=Zubair Noor title=Vibe-coded cleanup: count lines, pin behaviour | Zubair Noor
+ALL JSON-LD CHECKS PASS

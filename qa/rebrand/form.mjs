@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const base='http://127.0.0.1:4321'; const b=await chromium.launch();
+let c=await b.newContext({viewport:{width:1000,height:1100}}); let p=await c.newPage(); await p.goto(base+'/free-read/');
+await p.click('[data-submit]'); await p.waitForTimeout(300);
+console.log('ERRORS(JS):',(await p.locator('.in-field__error,[id^=h-]').allInnerTexts()).filter(Boolean).join(' || '));
+await p.screenshot({path:'qa/rebrand/shots/form-invalid-js.png',fullPage:true});
+c=await b.newContext({javaScriptEnabled:false,viewport:{width:1000,height:900}}); p=await c.newPage(); await p.goto(base+'/free-read/');
+await p.fill('[name=name]','Grace'); await p.fill('[name=email]','grace@gmail.com');
+await Promise.all([p.waitForNavigation(),p.click('[data-submit]')]);
+console.log('NOJS ERROR PAGE:',(await p.locator('body').innerText()).replace(/\s+/g,' '));
+await p.screenshot({path:'qa/rebrand/shots/form-invalid-nojs.png'});
+await b.close();

@@ -1,0 +1,67 @@
+ ~ / free-read A free 2-page read of your codebase.
+ A written code audit of your repository, by me, in two pages. Read-only access, no production data. I take three a month.
+ Start the request ↓ How I handle your code 
+ codebase-read.pdf · page 1 of 2 [company] 
+ What it does well
+ The three biggest risks
+ What a fix would cost and take
+ Can I help?
+ Zubair Noor
+ Read-only access only NDA on request 
+ ~/ what-you-get 
+ What you get
+ 01 What the codebase does well So you know what to protect, not only what to fix. 
+ 02 The three biggest risks Ranked, with where in the code each one lives. 
+ 03 What a fix would cost and take A price range and a timeframe, in EUR, and which of my services fits, if any. 
+ 04 An honest "I can help" or "I can't" If I'm not the right person, the read says so. 
+ ~/ what-i-need 
+ What I need
+ 01 · access Read-only repository access GitHub, GitLab, Azure DevOps or Bitbucket, through a read-only invite to a named account. 
+ 02 · or An export If access isn't possible, a repository export works too. 
+ 03 · brief A 10-minute written brief The form below. No call needed unless you want one. 
+ No prod data ever I never ask for, or accept, production data. 
+ ~/ request · about 10 minutes
+ Request your free read
+ − 
+ // you required unless marked 
+ Name Work email Free-mail addresses are flagged; a work address gets a faster reply. Company Website Role Choose… CTO CEO Head of Engineering Investor or acquirer Other Country Choose… Germany Netherlands United Kingdom France Austria Switzerland Belgium Denmark Sweden Norway Finland Ireland Spain Italy Poland Australia United States Other // the codebase 
+ What do you need? AI integration Cleanup Takeover Not sure 
+ What the codebase does What it does and who uses it. 500 characters max. 0 / 500 Approximate size optional Choose… Under 20k lines 20–50k 50–100k 100k+ Don't know Main stack optional Repository host optional Choose… GitHub GitLab Azure DevOps Bitbucket Other 
+ What prompted this now? optional The most useful answer for me. 300 characters max. 0 / 300 // paperwork 
+ Tick if you want an NDA before you share access. Send yours, or I send mine. (optional) I agree to the privacy policy , so you can store these details to reply and deliver the read. 
+ Leave this empty 
+ I reply to every request by personal email.
+ Send request → 
+ ✓
+ ~/ request · received
+ Got it, there .
+ I have received your request. I will reply by personal email with the next steps. No confirmation email is sent automatically.
+ Read a case study meanwhile 
+ Read-only access only Access is a read-only invite to a named account. I do not copy production data, and I delete what I hold once the read is done.
+ NDA on request Want an NDA first? Send yours, or ask for mine.
+ Security and confidentiality 
+ ~/ next · 6 steps
+ What happens next
+ 01 You see a thank-you page. No automatic confirmation email is sent. right away 
+ 02 I reply personally by email with read-only access instructions and, if you asked, an NDA. after I read your request 
+ 03 You send a read-only invite to a named account, or an export. when you're ready 
+ 04 I write the read and sign it. turnaround agreed in the reply 
+ 05 You get two pages: strengths, three risks, cost and time, can I help. when the read is done 
+ 06 One follow-up, offering a voice call or a proposal. Then I leave it with you. afterwards 
+ ~/ questions · 7
+ Questions
+ Is it really free? + 
+ Yes. The read is two pages, written by me, a senior software architect, with no obligation. I take three a month so I can do each one properly.
+ Do you keep our code? + 
+ No. Access is read-only through a named account, and I delete what I hold from you once the read is done, on the schedule set out on the security page.
+ Do we need a call? + 
+ No. The written brief and read-only access are enough. If you'd like to talk it through, you can book a 30-minute voice call at any point.
+ What if you can't help? + 
+ I say so in the read, plainly, and tell you what kind of team could. You still keep the two pages.
+ Who sees the code? + 
+ Only me. I write the read myself. If I ever use AI tools on your code, I agree that with you first.
+ How is this different from an automated code scan? + 
+ A scanner lists findings. The read is written by a person who has taken over codebases for a living: what matters, what it would cost, and whether I would take the work. I use tools to count and search; the judgement is mine.
+ What size of codebase can you read for free? + 
+ Any size, but the read stays at two pages and looks at what matters most. For a very large codebase or several systems, the read says which part I looked at and what a fuller assessment would cost.
+ 

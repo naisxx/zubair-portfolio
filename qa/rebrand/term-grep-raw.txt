@@ -1,0 +1,363 @@
+HTML about/index.html |  About Zubair Noor, senior software architect Skip to content Zubair Noor Services Case studies Open sour
+HTML about/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / abou
+HTML about/index.html |  [Legal entity name] ~ / about Zubair Noor, senior software architect I'm Zubair Noor. I take over legacy and AI-built codebases 
+HTML about/index.html |  Noor. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly
+HTML about/index.html | mmer. European hours. In software 16+ years Led Distributed teams of up to 30 Public sector 12 years designing systems ~/ exp
+HTML about/index.html | e I took over five product codebases, each built by another team and already in customers' hands: health and leisure, attrac
+HTML about/index.html | e customers kept using it every day. I have led distributed teams of up to 30 people, across time zones and employing compani
+HTML about/index.html | ware 16+ years vertical software nearly 9 years distributed teams up to 30 people ~/ public-sector Systems that must last a d
+HTML about/index.html | urity check and a licence check before it merges. Given the architecture and conventions first, its output fits the codebase inst
+HTML about/index.html | , and do the work on every engagement. Where the client has engineers of their own, I work alongside them. I am based in Karachi 
+HTML about/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML about/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML about/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+HTML about/index.html | e established vertical-software businesses, led distributed teams of up to 30. Senior software architect. About Zubair Noor, 
+HTML about/index.html | inesses, led distributed teams of up to 30. Senior software architect. About Zubair Noor, senior software architect Zubair Noor: 
+HTML about/index.html | nior software architect. About Zubair Noor, senior software architect Zubair Noor: 16+ years in software, nearly 9 inside establi
+HTML about/index.html | e established vertical-software businesses, led distributed teams of up to 30. Senior software architect. website https://exa
+HTML about/index.html | inesses, led distributed teams of up to 30. Senior software architect. website https://example.com/about/ Zubair Noor en_GB summa
+HTML about/index.html | ubair Noor en_GB summary About Zubair Noor, senior software architect Zubair Noor: 16+ years in software, nearly 9 inside establi
+HTML about/index.html | e established vertical-software businesses, led distributed teams of up to 30. Senior software architect. #F4F2EC
+HTML about/index.html | inesses, led distributed teams of up to 30. Senior software architect. #F4F2EC
+LD   about/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   about/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   about/index.html | mple.com/about/","name":"About Zubair Noor, senior software architect","isPartOf":{"@id":"https://example.com/#website"},"mainEnt
+HTML case-studies/ai-agents-data-software/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / case
+HTML case-studies/ai-agents-data-software/index.html | ines age 8 yrs stack Python · TypeScript · an LLM API · MCP team Lead + 3 engineers duration 8 months 01 · situation The sit
+HTML case-studies/ai-agents-data-software/index.html |  stack Python · TypeScript · an LLM API · MCP team Lead + 3 engineers duration 8 months 01 · situation The situation A B2B softwa
+HTML case-studies/ai-agents-data-software/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML case-studies/ai-agents-data-software/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML case-studies/ai-agents-data-software/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   case-studies/ai-agents-data-software/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   case-studies/ai-agents-data-software/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML case-studies/attractions-venue-takeover/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / case
+HTML case-studies/attractions-venue-takeover/index.html | ver Took over an attractions-software codebase from another team, and kept venues selling tickets industry Venue management 
+HTML case-studies/attractions-venue-takeover/index.html | codebase 550k lines age 10 yrs stack C# · .NET · SQL Server team Lead + 4 engineers duration 1 year 10 months (Mar 2019 – De
+HTML case-studies/attractions-venue-takeover/index.html | lines age 10 yrs stack C# · .NET · SQL Server team Lead + 4 engineers duration 1 year 10 months (Mar 2019 – Dec 2020) 01 · situat
+HTML case-studies/attractions-venue-takeover/index.html | r tourism, leisure and attractions needed a new development team to take over its product. Venues used it for everything tha
+HTML case-studies/attractions-venue-takeover/index.html | ue’s income. The codebase had been built and run by another team for years. The previous team was moving on to other work. T
+HTML case-studies/attractions-venue-takeover/index.html |  been built and run by another team for years. The previous team was moving on to other work. The new team had to learn a pr
+HTML case-studies/attractions-venue-takeover/index.html | ars. The previous team was moving on to other work. The new team had to learn a product it had never seen, from people who w
+HTML case-studies/attractions-venue-takeover/index.html | , while customers kept selling tickets every day. I led the team that took it over, working from Karachi for an Australian b
+HTML case-studies/attractions-venue-takeover/index.html |  Shadow, then own Shipped 2 releases alongside the previous team, then took full ownership. 2020 Hold steady through the shu
+HTML case-studies/attractions-venue-takeover/index.html |  the shutdowns When venues closed and reopened in 2020, the team shipped the changes venues needed to trade again: capacity 
+HTML case-studies/attractions-venue-takeover/index.html | the time, rounded down. 45 days to first release by the new team From first access to a release without the previous team. 2
+HTML case-studies/attractions-venue-takeover/index.html | ew team From first access to a release without the previous team. 2 critical incidents during handover Counted from the inci
+HTML case-studies/attractions-venue-takeover/index.html |  incident log over the handover period. 04 · for-you When a team leaves, the code is rarely the problem. The knowledge is. A
+HTML case-studies/attractions-venue-takeover/index.html | / codebase-takeover Take over a codebase before you buy it, inherit it, or lose its team. Codebase takeover from €3,000 legal-s
+HTML case-studies/attractions-venue-takeover/index.html |  over a codebase before you buy it, inherit it, or lose its team. Codebase takeover from €3,000 legal-software-handover.md L
+HTML case-studies/attractions-venue-takeover/index.html |  over a legal-software codebase and kept releases going for US law firms 12 releases shipped Read $ git clone your-repo --
+HTML case-studies/attractions-venue-takeover/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML case-studies/attractions-venue-takeover/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML case-studies/attractions-venue-takeover/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+HTML case-studies/attractions-venue-takeover/index.html | a C# venue ticketing and point-of-sale product from another team: first release by the new team in 45 days, 2 critical incid
+HTML case-studies/attractions-venue-takeover/index.html | of-sale product from another team: first release by the new team in 45 days, 2 critical incidents in handover. Venue ticketi
+HTML case-studies/attractions-venue-takeover/index.html | a C# venue ticketing and point-of-sale product from another team: first release by the new team in 45 days, 2 critical incid
+HTML case-studies/attractions-venue-takeover/index.html | of-sale product from another team: first release by the new team in 45 days, 2 critical incidents in handover. article 2027-
+HTML case-studies/attractions-venue-takeover/index.html | a C# venue ticketing and point-of-sale product from another team: first release by the new team in 45 days, 2 critical incid
+HTML case-studies/attractions-venue-takeover/index.html | of-sale product from another team: first release by the new team in 45 days, 2 critical incidents in handover. #F4F2EC
+LD   case-studies/attractions-venue-takeover/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   case-studies/attractions-venue-takeover/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   case-studies/attractions-venue-takeover/index.html | e":"Took over an attractions-software codebase from another team, and kept venues selling tickets","description":"Taking ove
+LD   case-studies/attractions-venue-takeover/index.html | a C# venue ticketing and point-of-sale product from another team: first release by the new team in 45 days, 2 critical incid
+LD   case-studies/attractions-venue-takeover/index.html | of-sale product from another team: first release by the new team in 45 days, 2 critical incidents in handover.","url":"https
+LD   case-studies/attractions-venue-takeover/index.html | e":"Took over an attractions-software codebase from another team, and kept venues selling tickets","item":"https://example.c
+HTML case-studies/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / case
+HTML case-studies/index.html | ended Led by me inside software companies and public-sector teams, from a few months to more than a decade. Company names are
+HTML case-studies/index.html | yrs Took over an attractions-software codebase from another team, and kept venues selling tickets 45 days to first release f
+HTML case-studies/index.html | enues selling tickets 45 days to first release from the new team Read ai-agents-data-software.md Data quality and B2B softwa
+HTML case-studies/index.html |  over a legal-software codebase and kept releases going for US law firms 12 releases shipped Read Nothing here yet. I add 
+HTML case-studies/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML case-studies/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML case-studies/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   case-studies/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   case-studies/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   case-studies/index.html | e":"Took over an attractions-software codebase from another team, and kept venues selling tickets"},{"@type":"ListItem","pos
+LD   case-studies/index.html |  over a legal-software codebase and kept releases going for US law firms"}]}},{"@type":"BreadcrumbList","itemListElement":
+HTML case-studies/legal-software-handover/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / case
+HTML case-studies/legal-software-handover/index.html |  over a legal-software codebase and kept releases going for US law firms industry Legal practice software · United States 
+HTML case-studies/legal-software-handover/index.html | base 600k lines age 15 yrs stack Java · Spring · SQL Server team Lead + 5 engineers duration 9 months (Dec 2022 – Aug 2023) 
+HTML case-studies/legal-software-handover/index.html | s age 15 yrs stack Java · Spring · SQL Server team Lead + 5 engineers duration 9 months (Dec 2022 – Aug 2023) 01 · situation The 
+HTML case-studies/legal-software-handover/index.html | months (Dec 2022 – Aug 2023) 01 · situation The situation A US supplier of document, docketing and case-management softwar
+HTML case-studies/legal-software-handover/index.html |  law firms needed a development lead to take over a product team. The product, its release process and its backlog were hand
+HTML case-studies/legal-software-handover/index.html | nd its backlog were handed over by the previous development team. Legal software has a particular risk. The code that calcul
+HTML case-studies/legal-software-handover/index.html | e cases were moving on to other work. I led the development team for nine months, from handover to a steady release rhythm. 
+HTML case-studies/legal-software-handover/index.html | ver the release Builds and releases moved from the previous team's machines into a shared pipeline owned by the new team, wi
+HTML case-studies/legal-software-handover/index.html | ous team's machines into a shared pipeline owned by the new team, with every release step written down. Months 2–9 Deliver t
+HTML case-studies/legal-software-handover/index.html | / codebase-takeover Take over a codebase before you buy it, inherit it, or lose its team. Codebase takeover from €3,000 attract
+HTML case-studies/legal-software-handover/index.html |  over a codebase before you buy it, inherit it, or lose its team. Codebase takeover from €3,000 attractions-venue-takeover.m
+HTML case-studies/legal-software-handover/index.html | yrs Took over an attractions-software codebase from another team, and kept venues selling tickets 45 days to first release f
+HTML case-studies/legal-software-handover/index.html | enues selling tickets 45 days to first release from the new team Read $ git clone your-repo --read-only Send me your repo. G
+HTML case-studies/legal-software-handover/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML case-studies/legal-software-handover/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML case-studies/legal-software-handover/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   case-studies/legal-software-handover/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   case-studies/legal-software-handover/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   case-studies/legal-software-handover/index.html |  over a legal-software codebase and kept releases going for US law firms","description":"Taking over a 15-year-old legal p
+LD   case-studies/legal-software-handover/index.html |  over a legal-software codebase and kept releases going for US law firms","item":"https://example.com/case-studies/legal-s
+HTML case-studies/leisure-membership-modernisation/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / case
+HTML case-studies/leisure-membership-modernisation/index.html | stack C# · .NET · ASP.NET Web API · JavaScript · SQL Server team Lead + 7 engineers duration 4 years 4 months (Dec 2012 – Ma
+HTML case-studies/leisure-membership-modernisation/index.html | T · ASP.NET Web API · JavaScript · SQL Server team Lead + 7 engineers duration 4 years 4 months (Dec 2012 – Mar 2017) 01 · situat
+HTML case-studies/leisure-membership-modernisation/index.html | d to change it. Year 4 Lead the next-generation build Led a team of 7–8 building the next version of the product on a JavaSc
+HTML case-studies/leisure-membership-modernisation/index.html | g the product Customer count at the time, rounded down. 7–8 engineers led on the rebuild Team size during the next-generation bui
+HTML case-studies/leisure-membership-modernisation/index.html | at the time, rounded down. 7–8 engineers led on the rebuild Team size during the next-generation build. 50% of the business 
+HTML case-studies/leisure-membership-modernisation/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML case-studies/leisure-membership-modernisation/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML case-studies/leisure-membership-modernisation/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   case-studies/leisure-membership-modernisation/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   case-studies/leisure-membership-modernisation/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML case-studies/public-sector-erp-longevity/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / case
+HTML case-studies/public-sector-erp-longevity/index.html | ystems age 12 yrs stack C# · .NET · SQL Server · JavaScript team Technical consultant + 6 engineers duration Since June 2014
+HTML case-studies/public-sector-erp-longevity/index.html | NET · SQL Server · JavaScript team Technical consultant + 6 engineers duration Since June 2014, continuous 01 · situation The sit
+HTML case-studies/public-sector-erp-longevity/index.html | t departments need systems that keep working long after the team that built them has moved on: budgets, tax, payroll, court 
+HTML case-studies/public-sector-erp-longevity/index.html | , designed to be run by in-house staff long after the build team leaves. Run Change without breaking New rules, budgets and 
+HTML case-studies/public-sector-erp-longevity/index.html | ch system, so department staff can run it without the build team. 01 02 03 04 05 06 03 · results · measured Results 12 years
+HTML case-studies/public-sector-erp-longevity/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML case-studies/public-sector-erp-longevity/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML case-studies/public-sector-erp-longevity/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   case-studies/public-sector-erp-longevity/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   case-studies/public-sector-erp-longevity/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML free-read/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / free
+HTML free-read/index.html | es. The read is two pages, written by me, a senior software architect, with no obligation. I take three a month so I can do each 
+HTML free-read/index.html | ke three a month so I can do each one properly. Do you keep our code? + No. Access is read-only through a named account, an
+HTML free-read/index.html | d is done, on the schedule set out on the security page. Do we need a call? + No. The written brief and read-only access a
+HTML free-read/index.html |  + I say so in the read, plainly, and tell you what kind of team could. You still keep the two pages. Who sees the code? + O
+HTML free-read/index.html | ent would cost. Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML free-read/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML free-read/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+HTML free-read/index.html | t a 2-page written read from Zubair Noor, a senior software architect: strengths, three biggest risks, fix cost in EUR, and an ho
+HTML free-read/index.html | t a 2-page written read from Zubair Noor, a senior software architect: strengths, three biggest risks, fix cost in EUR, and an ho
+HTML free-read/index.html | t a 2-page written read from Zubair Noor, a senior software architect: strengths, three biggest risks, fix cost in EUR, and an ho
+LD   free-read/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   free-read/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   free-read/index.html | ritten read of a codebase by Zubair Noor, a senior software architect: what it does well, the three biggest risks, what a fix wou
+LD   free-read/index.html | es. The read is two pages, written by me, a senior software architect, with no obligation. I take three a month so I can do each 
+LD   free-read/index.html | ch one properly."}},{"@type":"Question","name":"Do you keep our code?","acceptedAnswer":{"@type":"Answer","text":"No. Acces
+LD   free-read/index.html | out on the security page."}},{"@type":"Question","name":"Do we need a call?","acceptedAnswer":{"@type":"Answer","text":"No
+LD   free-read/index.html | ":"I say so in the read, plainly, and tell you what kind of team could. You still keep the two pages."}},{"@type":"Question"
+HTML free-read/thanks/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / free
+HTML free-read/thanks/index.html | e cleanup offer Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML free-read/thanks/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML free-read/thanks/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   free-read/thanks/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   free-read/thanks/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~/index.
+HTML index.html |  Zubair I take over the legacy and AI-built codebases other teams left behind. I rewrite take over the legacy and AI-built co
+HTML index.html | I rewrite take over the legacy and AI-built codebases other teams left behind. I'm Zubair Noor, a senior software architect. 
+HTML index.html | other teams left behind. I'm Zubair Noor, a senior software architect. I make legacy and AI-built software clean, agent-ready, or
+HTML index.html | ck readable. Codebase cleanup 03 / handover You are buying, inheriting or losing a codebase and don't know what it costs. A tea
+HTML index.html | riting or losing a codebase and don't know what it costs. A team is leaving or a deal is closing. I read the code, name the 
+HTML index.html | 3 Codebase takeover Take over a codebase before you buy it, inherit it, or lose its team. from €3,000 04 Agent-readiness assess
+HTML index.html |  over a codebase before you buy it, inherit it, or lose its team. from €3,000 04 Agent-readiness assessment Know which workf
+HTML index.html | yrs Took over an attractions-software codebase from another team, and kept venues selling tickets 45 days to first release f
+HTML index.html | enues selling tickets 45 days to first release from the new team Read ai-agents-data-software.md Data quality and B2B softwa
+HTML index.html |  About About Zubair Noor I'm Zubair Noor, a senior software architect. I take over legacy and AI-built codebases that other teams
+HTML index.html | itect. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly
+HTML index.html | nesses, where I took over five product codebases that other teams had built: health and leisure, attractions, membership, ret
+HTML index.html | mbership, retail and legal software. I have led distributed teams of up to 30 people, and delivered remotely from Karachi for
+HTML index.html | ir Zubair Based in Karachi (PKT, UTC+5) Works with Software teams in Europe and Australia; worldwide welcome In software 16+ 
+HTML index.html | ia; worldwide welcome In software 16+ years Led Distributed teams of up to 30 Public sector 12 years designing systems Read b
+HTML index.html | reed in writing Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML legal/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / lega
+HTML legal/index.html | lo@[domain] Responsible person Zubair Noor, senior software architect More See the privacy page , the terms and the security page
+HTML legal/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML legal/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML legal/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   legal/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   legal/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML privacy/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / priv
+HTML privacy/index.html | efore a contract (the free read), based on your consent. If we work together, to carry out the contract and to keep the re
+HTML privacy/index.html | ept for [retention period to confirm] , then deleted unless we are working together. Code and materials you share are hand
+HTML privacy/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML privacy/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML privacy/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   privacy/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   privacy/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML security/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / secu
+HTML security/index.html | eleted [retention period to confirm] after the read, unless we are working together, in which case it is deleted at the en
+HTML security/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML security/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML security/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   security/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   security/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML services/ai-integration/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / serv
+HTML services/ai-integration/index.html | est, it is not in the scope. ~/ questions · 10 Questions Do we have to rewrite our product? + No. The agent layer sits bes
+HTML services/ai-integration/index.html | he scope. ~/ questions · 10 Questions Do we have to rewrite our product? + No. The agent layer sits beside the code you alr
+HTML services/ai-integration/index.html | s a permission scope, and every call is logged. Do you need our production data? + No, never. I work from read-only access 
+HTML services/ai-integration/index.html | it. Is the assessment a guarantee that agents will work for us? + No. It is a professional opinion, not a guarantee. It sa
+HTML services/ai-integration/index.html |  the upkeep plan covers that. What is an MCP server, and do we need one? + MCP (Model Context Protocol) is an open standar
+HTML services/ai-integration/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML services/ai-integration/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML services/ai-integration/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   services/ai-integration/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   services/ai-integration/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   services/ai-integration/index.html | ype":"FAQPage","mainEntity":[{"@type":"Question","name":"Do we have to rewrite our product?","acceptedAnswer":{"@type":"An
+LD   services/ai-integration/index.html | nEntity":[{"@type":"Question","name":"Do we have to rewrite our product?","acceptedAnswer":{"@type":"Answer","text":"No. Th
+LD   services/ai-integration/index.html |  call is logged."}},{"@type":"Question","name":"Do you need our production data?","acceptedAnswer":{"@type":"Answer","text"
+LD   services/ai-integration/index.html | e":"Is the assessment a guarantee that agents will work for us?","acceptedAnswer":{"@type":"Answer","text":"No. It is a pr
+LD   services/ai-integration/index.html | },{"@type":"Question","name":"What is an MCP server, and do we need one?","acceptedAnswer":{"@type":"Answer","text":"MCP (
+HTML services/codebase-cleanup/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / serv
+HTML services/codebase-cleanup/index.html | lar. Every new feature breaks an old one, and nobody on the team can say exactly why. Your engineers now spend more time rea
+HTML services/codebase-cleanup/index.html | n old one, and nobody on the team can say exactly why. Your engineers now spend more time reading the code than changing it. ~/ d
+HTML services/codebase-cleanup/index.html | place. 05 Agent instruction files So the AI assistants your team uses write code that fits the cleaned-up structure. ~/ how-
+HTML services/codebase-cleanup/index.html | m on it must still pass at the end of the week. Do you need our production data? + No, never. Read-only access to the repos
+HTML services/codebase-cleanup/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML services/codebase-cleanup/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML services/codebase-cleanup/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   services/codebase-cleanup/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   services/codebase-cleanup/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   services/codebase-cleanup/index.html | end of the week."}},{"@type":"Question","name":"Do you need our production data?","acceptedAnswer":{"@type":"Answer","text"
+HTML services/codebase-takeover/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / serv
+HTML services/codebase-takeover/index.html | · codebase takeover Take over a codebase before you buy it, inherit it, or lose its team. A software project takeover for acqui
+HTML services/codebase-takeover/index.html |  over a codebase before you buy it, inherit it, or lose its team. A software project takeover for acquirers, and for compani
+HTML services/codebase-takeover/index.html |  if you want it, I lead the takeover myself, alongside your engineers. Request a free codebase read → Book a 30-minute voice call
+HTML services/codebase-takeover/index.html | om takeovers I led: 45 days to the first release by the new team · 12 releases in nine months after a handover · 2 critical 
+HTML services/codebase-takeover/index.html | ed monthly. 07 A clean handback If you later build your own team, I hand over the codebase, the pipeline and the notes. ~/ h
+HTML services/codebase-takeover/index.html | akeover I start with a first release alongside the outgoing team where possible, then take full ownership. Billed monthly. O
+HTML services/codebase-takeover/index.html | yrs Took over an attractions-software codebase from another team, and kept venues selling tickets 45 days to first release f
+HTML services/codebase-takeover/index.html | enues selling tickets 45 days to first release from the new team Read legal-software-handover.md Legal practice software · 6
+HTML services/codebase-takeover/index.html |  over a legal-software codebase and kept releases going for US law firms 12 releases shipped Read All case studies ~/ limi
+HTML services/codebase-takeover/index.html | I can read, and it says what I could not check. Do you need our production data? + No, never. Read-only access to the repos
+HTML services/codebase-takeover/index.html | seller grants that access is between you and the seller. Do we have to take the hands-on takeover after the plan? + No. Th
+HTML services/codebase-takeover/index.html | No. The plan stands on its own. You can hand it to your own team, another vendor, or ask me to run the takeover. How long do
+HTML services/codebase-takeover/index.html | an myself and lead the takeover, working alongside your own engineers where you have them. Is the takeover plan the same as techn
+HTML services/codebase-takeover/index.html | ware acquisition, it is often the part a buyer needs first. Our vendor won't cooperate. Can you still take over? + Yes, if 
+HTML services/codebase-takeover/index.html | only access to the code and the build. Without the outgoing team the plan takes longer and says more about what I could not 
+HTML services/codebase-takeover/index.html | e first; the plan lists what is missing. How fast can a new team ship its first release? + It depends on the codebase and on
+HTML services/codebase-takeover/index.html | ? + It depends on the codebase and on how much the outgoing team can hand over. In a takeover I led, a new team shipped its 
+HTML services/codebase-takeover/index.html | the outgoing team can hand over. In a takeover I led, a new team shipped its first release without the previous team 45 days
+HTML services/codebase-takeover/index.html | , a new team shipped its first release without the previous team 45 days after first access. The plan gives you an estimate 
+HTML services/codebase-takeover/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML services/codebase-takeover/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML services/codebase-takeover/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   services/codebase-takeover/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   services/codebase-takeover/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   services/codebase-takeover/index.html |  key-person gaps, first 90 days) before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover led 
+LD   services/codebase-takeover/index.html |  90 days) before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover led by me.","url":"https
+LD   services/codebase-takeover/index.html | could not check."}},{"@type":"Question","name":"Do you need our production data?","acceptedAnswer":{"@type":"Answer","text"
+LD   services/codebase-takeover/index.html | tween you and the seller."}},{"@type":"Question","name":"Do we have to take the hands-on takeover after the plan?","accept
+LD   services/codebase-takeover/index.html | No. The plan stands on its own. You can hand it to your own team, another vendor, or ask me to run the takeover."}},{"@type"
+LD   services/codebase-takeover/index.html | an myself and lead the takeover, working alongside your own engineers where you have them."}},{"@type":"Question","name":"Is the 
+LD   services/codebase-takeover/index.html | he part a buyer needs first."}},{"@type":"Question","name":"Our vendor won't cooperate. Can you still take over?","accepted
+LD   services/codebase-takeover/index.html | only access to the code and the build. Without the outgoing team the plan takes longer and says more about what I could not 
+LD   services/codebase-takeover/index.html |  missing."}},{"@type":"Question","name":"How fast can a new team ship its first release?","acceptedAnswer":{"@type":"Answer"
+LD   services/codebase-takeover/index.html | t":"It depends on the codebase and on how much the outgoing team can hand over. In a takeover I led, a new team shipped its 
+LD   services/codebase-takeover/index.html | the outgoing team can hand over. In a takeover I led, a new team shipped its first release without the previous team 45 days
+LD   services/codebase-takeover/index.html | , a new team shipped its first release without the previous team 45 days after first access. The plan gives you an estimate 
+HTML services/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / serv
+HTML services/index.html | debase read A 2-page written read of your codebase. For any team that wants to know what its codebase will cost to change. R
+HTML services/index.html | portion to the reduction. How it works 03 for acquirers and teams losing a vendor Codebase takeover Take over a codebase befo
+HTML services/index.html | r Codebase takeover Take over a codebase before you buy it, inherit it, or lose its team. Acquirers, and companies whose vendor
+HTML services/index.html |  over a codebase before you buy it, inherit it, or lose its team. Acquirers, and companies whose vendor or lead developer is
+HTML services/index.html | an Then, if you want it, I lead the takeover alongside your engineers plan €3,000–6,000 takeover €4,000–8,000/month Plan: fixed f
+HTML services/index.html | keep plan Keep the codebase clean as AI keeps writing code. Teams I have already worked with. Guardrails kept current Regress
+HTML services/index.html | er plan, then optionally I lead the takeover alongside your engineers €3,000–6,000 plan €4,000–8,000/month takeover Plan fixed fe
+HTML services/index.html | month takeover Plan fixed fee; takeover monthly Upkeep plan Teams I have already worked with Guardrails kept current, regress
+HTML services/index.html | than anyone can read it: codebase cleanup . You are buying, inheriting or losing a codebase: codebase takeover . We have alread
+HTML services/index.html | uying, inheriting or losing a codebase: codebase takeover . We have already worked together and you want it to stay clean:
+HTML services/index.html | I lead every engagement and do the work myself. Do you need our production data? + No, never. Read-only access to the repos
+HTML services/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML services/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML services/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+HTML services/index.html | th a free 2-page codebase read. Prices in EUR, for software teams in Europe and Australia. Services for legacy and AI-built c
+HTML services/index.html | th a free 2-page codebase read. Prices in EUR, for software teams in Europe and Australia. website https://example.com/servic
+HTML services/index.html | th a free 2-page codebase read. Prices in EUR, for software teams in Europe and Australia. #F4F2EC
+LD   services/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   services/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   services/index.html | the work myself."}},{"@type":"Question","name":"Do you need our production data?","acceptedAnswer":{"@type":"Answer","text"
+HTML services/upkeep/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / serv
+HTML services/upkeep/index.html | codebase clean as AI keeps writing code. A monthly plan for teams I have already worked with, after a cleanup, a takeover or 
+HTML services/upkeep/index.html | d something for you, and you want it to stay that way. Your team keeps using AI assistants to write code, and the codebase s
+HTML services/upkeep/index.html | stem is secure. ~/ questions · 7 Questions Who is it for? + Teams I have already worked with, after a cleanup, a takeover or 
+HTML services/upkeep/index.html | a codebase takeover if you want me to own the codebase. Can we buy upkeep without a project with you first? + No. Upkeep k
+HTML services/upkeep/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML services/upkeep/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML services/upkeep/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   services/upkeep/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   services/upkeep/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   services/upkeep/index.html | "Who is it for?","acceptedAnswer":{"@type":"Answer","text":"Teams I have already worked with, after a cleanup, a takeover or 
+LD   services/upkeep/index.html |  me to own the codebase."}},{"@type":"Question","name":"Can we buy upkeep without a project with you first?","acceptedAnsw
+HTML terms/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / term
+HTML terms/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML terms/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML terms/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   terms/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   terms/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML writing/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / writ
+HTML writing/index.html | te-ups from real codebases: taking over software from other teams, cleaning up AI-built code, and putting AI agents on produc
+HTML writing/index.html | ftware project Read before touching, find what only the old team knows, ship alongside them, then own it. A week-by-week ord
+HTML writing/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML writing/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML writing/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   writing/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   writing/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / writ
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html | f a legal product for law firms, about 600k lines, from the team before me. Software like that calculates court deadlines. A
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html | de but is right? What looks right but worries you? What did we try that didn’t work? Who do you call at each supplier, and
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html | for your predecessor. What not to spend the time on A grand architecture document. It takes the leaver a week, describes the syst
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html | d how much of it you could live without. If you are the one inheriting the product, the first 30 days of a takeover sets out th
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html | t this looks like from the incoming side. If nobody in your team can take over the product, or you want an outside view of w
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html |  over a legal-software codebase and kept releases going for US law firms Request a free codebase read → $ git clone your-r
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML writing/lead-developer-leaving-knowledge-transfer/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   writing/lead-developer-leaving-knowledge-transfer/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   writing/lead-developer-leaving-knowledge-transfer/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML writing/mcp-server-legacy-application-permissions/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / writ
+HTML writing/mcp-server-legacy-application-permissions/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML writing/mcp-server-legacy-application-permissions/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML writing/mcp-server-legacy-application-permissions/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   writing/mcp-server-legacy-application-permissions/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   writing/mcp-server-legacy-application-permissions/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+HTML writing/software-project-takeover-first-30-days/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / writ
+HTML writing/software-project-takeover-first-30-days/index.html | ftware project Read before touching, find what only the old team knows, ship alongside them, then own it. A week-by-week ord
+HTML writing/software-project-takeover-first-30-days/index.html | eover. Zubair Noor · 7 January 2027 In March 2019 I led the team that took over a product of about 550k lines, built by anot
+HTML writing/software-project-takeover-first-30-days/index.html | t took over a product of about 550k lines, built by another team. It sold tickets, ran the tills, managed memberships and co
+HTML writing/software-project-takeover-first-30-days/index.html | ead-only. That is hard to defend in a status meeting. A new team has arrived, people want to see progress, and you are repor
+HTML writing/software-project-takeover-first-30-days/index.html | t stops, the venue stops taking money, and on day one a new team cannot tell which change would do it. Over nearly nine year
+HTML writing/software-project-takeover-first-30-days/index.html | ure the access Do this while the contract with the outgoing team is still in force, and before anyone opens the code. Source
+HTML writing/software-project-takeover-first-30-days/index.html | ard are on each account. Ask for proof rather than a list. “We have the backups” means little until somebody has restored 
+HTML writing/software-project-takeover-first-30-days/index.html | nowledge-transfer sessions for the first week, the outgoing team will talk and you will nod. After two weeks of reading, you
+HTML writing/software-project-takeover-first-30-days/index.html | ho to call when it stops. Don’t ask “is there anything else we should know?”. Nobody can answer that. Ask about events: th
+HTML writing/software-project-takeover-first-30-days/index.html | to. People remember incidents far better than they remember architecture. Write the answers in the repository next to the code th
+HTML writing/software-project-takeover-first-30-days/index.html | mmitting to the old roadmap. Dates promised by the previous team were based on knowledge you don’t have yet. Keep the list, 
+HTML writing/software-project-takeover-first-30-days/index.html | rtificate doesn’t wait for week 5. Fix it with the outgoing team in the room. Ship something small, alongside them A new tea
+HTML writing/software-project-takeover-first-30-days/index.html | eam in the room. Ship something small, alongside them A new team owns a product when it has released it, so plan a release w
+HTML writing/software-project-takeover-first-30-days/index.html | roduct when it has released it, so plan a release with both teams present. Pick a change so small that it is almost embarrass
+HTML writing/software-project-takeover-first-30-days/index.html |  embarrassing, and put it through the full process. The new team does the work. The outgoing team watches and speaks only wh
+HTML writing/software-project-takeover-first-30-days/index.html |  the full process. The new team does the work. The outgoing team watches and speaks only when something is about to go wrong
+HTML writing/software-project-takeover-first-30-days/index.html |  questions, each with a yes or a no: Can someone on the new team build and release the product from a clean machine, using o
+HTML writing/software-project-takeover-first-30-days/index.html | the product from a clean machine, using only the notes? Can we say where the money is calculated, and is it covered by a c
+HTML writing/software-project-takeover-first-30-days/index.html | e the money is calculated, and is it covered by a check? Do we hold every account, key and certificate in our own name? Is
+HTML writing/software-project-takeover-first-30-days/index.html | y a check? Do we hold every account, key and certificate in our own name? Is there a written list of what only one person k
+HTML writing/software-project-takeover-first-30-days/index.html | f what only one person knows, and is it getting shorter? Do we know what we are leaving alone, and why? Five yeses at day 
+HTML writing/software-project-takeover-first-30-days/index.html | ne person knows, and is it getting shorter? Do we know what we are leaving alone, and why? Five yeses at day 30 is a good 
+HTML writing/software-project-takeover-first-30-days/index.html |  you know about can be planned for. The worrying answer is “we think so”. If you have less time, or no outgoing team Somet
+HTML writing/software-project-takeover-first-30-days/index.html | wer is “we think so”. If you have less time, or no outgoing team Sometimes the vendor has gone, or goes quiet once the final
+HTML writing/software-project-takeover-first-30-days/index.html | eaves covers the same ground from the outgoing side. When a team leaves, the code is rarely the problem. The knowledge is, a
+HTML writing/software-project-takeover-first-30-days/index.html | takeover is written up as a case study. If you are about to inherit a codebase, my codebase takeover starts with a plan you can
+HTML writing/software-project-takeover-first-30-days/index.html | debase takeover starts with a plan you can hand to your own team or another vendor: the risks, the key-person gaps and the f
+HTML writing/software-project-takeover-first-30-days/index.html | r · Took over an attractions-software codebase from another team, and kept venues selling tickets Request a free codebase re
+HTML writing/software-project-takeover-first-30-days/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML writing/software-project-takeover-first-30-days/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML writing/software-project-takeover-first-30-days/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+HTML writing/software-project-takeover-first-30-days/index.html | nitial-scale=1 Read before touching, find what only the old team knows, ship alongside them, then own it. A week-by-week ord
+HTML writing/software-project-takeover-first-30-days/index.html |  | Zubair Noor Read before touching, find what only the old team knows, ship alongside them, then own it. A week-by-week ord
+HTML writing/software-project-takeover-first-30-days/index.html |  | Zubair Noor Read before touching, find what only the old team knows, ship alongside them, then own it. A week-by-week ord
+LD   writing/software-project-takeover-first-30-days/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   writing/software-project-takeover-first-30-days/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them
+LD   writing/software-project-takeover-first-30-days/index.html | "description":"Read before touching, find what only the old team knows, ship alongside them, then own it. A week-by-week ord
+HTML writing/vibe-coding-cleanup-checklist/index.html | quest a free codebase read → Book a voice call Working with teams in Europe and Australia © 2027 [Legal entity name] ~ / writ
+HTML writing/vibe-coding-cleanup-checklist/index.html | th AI assistants, because code can now arrive faster than a team can read it. Less code means less to review, less to search
+HTML writing/vibe-coding-cleanup-checklist/index.html | one tried to change it, it was made testable. Later I led a team of 7 to 8 people building the next version, and the busines
+HTML writing/vibe-coding-cleanup-checklist/index.html |  the code. A percentage quoted before that is a guess. Your team reviews every change. The engineers who keep the code shoul
+HTML writing/vibe-coding-cleanup-checklist/index.html | before that is a guess. Your team reviews every change. The engineers who keep the code should see it shrink. Some problems will 
+HTML writing/vibe-coding-cleanup-checklist/index.html |  NDA on request Zubair Noor I take over the codebases other teams left behind. Senior software architect, working on every co
+HTML writing/vibe-coding-cleanup-checklist/index.html | over the codebases other teams left behind. Senior software architect, working on every codebase myself. Working with teams in Eu
+HTML writing/vibe-coding-cleanup-checklist/index.html | e architect, working on every codebase myself. Working with teams in Europe and Australia // services All services AI integra
+LD   writing/vibe-coding-cleanup-checklist/index.html | m/#zubair","name":"Zubair Noor","jobTitle":"Senior software architect","url":"https://example.com/","description":"Senior softwar
+LD   writing/vibe-coding-cleanup-checklist/index.html | "url":"https://example.com/","description":"Senior software architect who takes over legacy and AI-built codebases and makes them

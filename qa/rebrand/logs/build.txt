@@ -1,0 +1,52 @@
+
+> inherit-website@0.1.0 build
+> astro build && node scripts/check-build.mjs
+
+[2m18:19:47[22m [34m[content][39m Syncing content
+[2m18:19:47[22m [34m[content][39m Synced content
+[2m18:19:47[22m [34m[types][39m Generated [2m548ms[22m
+[2m18:19:47[22m [34m[build][39m output: [34m"static"[39m
+[2m18:19:47[22m [34m[build][39m mode: [34m"static"[39m
+[2m18:19:47[22m [34m[build][39m directory: [34mC:\inherit-hq\projects\website\dist\[39m
+[2m18:19:47[22m [34m[build][39m Collecting build info...
+[2m18:19:47[22m [34m[build][39m [32m✓ Completed in 571ms.[39m
+[2m18:19:48[22m [34m[build][39m Building static entrypoints...
+[2m18:19:48[22m [34m[vite][39m [32m✓ built in 307ms[39m
+[2m18:19:48[22m [34m[vite][39m [32m✓ built in 29ms[39m
+[2m18:19:48[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[2m18:19:48[22m   [34m├─[39m [2m/about/index.html[22m [2m(+11ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/case-studies/leisure-booking/index.html[22m [2m(+2ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/case-studies/leisure-membership-modernisation/index.html[22m [2m(+6ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/case-studies/attractions-venue-takeover/index.html[22m [2m(+4ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/case-studies/ai-agents-data-software/index.html[22m [2m(+3ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/case-studies/public-sector-erp-longevity/index.html[22m [2m(+2ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/case-studies/legal-software-handover/index.html[22m [2m(+2ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/case-studies/index.html[22m [2m(+4ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/free-read/thanks/index.html[22m [2m(+4ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/free-read/index.html[22m [2m(+5ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/legal/index.html[22m [2m(+4ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/privacy/index.html[22m [2m(+3ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/robots.txt[22m [2m(+2ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/security/index.html[22m [2m(+3ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/services/ai-integration/index.html[22m [2m(+7ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/services/codebase-cleanup/index.html[22m [2m(+4ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/services/codebase-takeover/index.html[22m [2m(+3ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/services/upkeep/index.html[22m [2m(+5ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/services/index.html[22m [2m(+5ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/sitemap.xml[22m [2m(+3ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/terms/index.html[22m [2m(+3ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/writing/lead-developer-leaving-knowledge-transfer/index.html[22m [2m(+3ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/writing/mcp-server-legacy-application-permissions/index.html[22m [2m(+2ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/writing/software-project-takeover-first-30-days/index.html[22m [2m(+2ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/writing/vibe-coding-cleanup-checklist/index.html[22m [2m(+2ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/writing/index.html[22m [2m(+3ms)[22m 
+[2m18:19:48[22m   [34m├─[39m [2m/index.html[22m [2m(+7ms)[22m 
+[2m18:19:48[22m [32m✓ Completed in 139ms.
+[39m
+[2m18:19:48[22m [34m[build][39m [32m✓ Completed in 533ms.[39m
+[2m18:19:48[22m [34m[build][39m 24 page(s) built in [1m1.11s[22m
+[2m18:19:48[22m [34m[build][39m [1mComplete![22m
+[check-build] "example.com" (placeholder domain) found in 27 file(s). Set `site` in astro.config.mjs (or SITE_URL) before launch. (warning only; STRICT=1 makes this fatal)
+[check-build] case studies OK (no brackets, no forbidden names)

@@ -1,0 +1,81 @@
+ ~ / services / ai-integration 01 · ai integration
+ Let AI agents use your legacy product, without rewriting it.
+ For CTOs and CEOs of software vendors with a product that is ten years old or more. Your customers want AI assistants to look things up and act in your product. I add an agent layer beside the code you already trust, with permissions and an audit log, starting with an agent-readiness assessment of what is worth exposing.
+ Request a free codebase read → Book a 30-minute voice call 
+ assessment €2,500–4,000 
+ build €8,000–20,000 
+ paid fixed fee; build when tests pass 
+ I need read-only repo access, NDA on request 
+ From an AI agents project I led on a 500k-line data product in the United States: 6 AI workflows in production · 30% less time on repeated user tasks. Also led: the rebuild of a 12-year-old leisure platform for the web by exposing its existing business rules through an API instead of rewriting them. An agent layer makes the same move.
+ ~/ who-its-for 
+ Who it is for
+ Your customers ask whether an AI assistant can look things up or act in your product for them.
+ A rewrite would take years and put what works at risk, and you do not want to start one.
+ You want agents to act through controlled, logged actions, not through screen scraping or direct database access.
+ ~/ agent-readiness · step 1
+ Agent-readiness assessment
+ Find out which workflows AI agents should run in your product, how to expose your data safely, and what it would cost, before you commit to a build. A fixed fee of €2,500–4,000 .
+ 01 A shortlist of workflows Which tasks users repeat and agents could do safely, and which to leave alone. 
+ 02 How to expose data safely Which actions are read-only, which need a write scope, and where the permission checks go. 
+ 03 A risk list What could go wrong in your code and data model if an agent calls it, in plain language. 
+ 04 A costed plan The scoped set of actions for a build, the tests that prove them and a fixed price for each. 
+ ~/ agent-build · step 2
+ Agent integration build
+ A working agent layer for a scoped set of actions, priced at €8,000–20,000 by scope and paid when the acceptance tests pass.
+ 01 The agent layer An MCP server, an API facade or a retrieval layer, whichever fits your product. 
+ 02 Permissions Each action has a scope. Read is the default; writes need an explicit scope. 
+ 03 An audit log Every agent call recorded with who called what and when. 
+ 04 Acceptance tests Agreed before the build, run in your environment, kept after I leave. 
+ ~/ how-it-works 
+ How it works
+ week 0 · free Free codebase read A 2-page written read from read-only access, with an honest yes or no. 
+ step 1 Assessment Fixed fee. You get the shortlist, the risks and a costed plan. 
+ step 2 Agree scope and tests The set of actions and the acceptance tests are written down before any build work starts. 
+ build Build, with you watching Small steps, run against a test environment, reviewed through your normal process. 
+ acceptance Tests pass, you pay The fixed price is due when the agreed tests pass. 
+ ~/ pricing 
+ Pricing
+ offer price · € EUR how it is paid 
+ Agent-readiness assessment €2,500–4,000 Fixed fee 
+ Agent integration build €8,000–20,000 Fixed price per scoped set of actions, paid when acceptance tests pass 
+ Scope sets price The price depends on how many actions the agent layer exposes and how deep each one reaches into your product. The assessment gives you that number before you commit to the build. 
+ Prices in EUR, excluding VAT.
+ ~/ proof · 2 files
+ Related case studies
+ leisure-membership-modernisation.md Health and leisure software · 650k lines · 12 yrs
+ Rebuilt a 12-year-old leisure membership platform for the web, without stopping the old one
+ 300 leisure operators on the platform 
+ Read 
+ ai-agents-data-software.md Data quality and B2B software · 500k lines · 8 yrs
+ Put AI agents into production on top of an established data product
+ 6 AI workflows in production 
+ Read 
+ All case studies 
+ ~/ limits 
+ What I will not do
+ − Rewrite your product I add a layer beside it. Your code, your stack and your release process stay. 
+ − Give agents open access to your data Every action is scoped, read-only by default, and logged. 
+ − Promise a result I cannot test If an action cannot be proven by an acceptance test, it is not in the scope. 
+ ~/ questions · 10
+ Questions
+ Do we have to rewrite our product? + 
+ No. The agent layer sits beside the code you already trust and calls it through permissioned tools. Your stack stays as it is.
+ What is an agent layer? + 
+ A small service that exposes a limited set of actions in your product to AI assistants, for example an MCP server, an API facade or a retrieval layer. Each action has a permission scope, and every call is logged.
+ Do you need our production data? + 
+ No, never. I work from read-only access to the repository and a test environment. I do not copy production data, and I agree with you first how any AI tool is used on your code.
+ What does "paid when acceptance tests pass" mean? + 
+ Before the build I agree a set of actions and the tests that prove each one works. You pay the fixed price when those tests pass in your environment.
+ Do I need the assessment before the build? + 
+ It is the usual first step, because it decides which workflows are worth exposing and what the build costs. If you already know your scope, tell me in the free read and I will say whether I can skip it.
+ Is the assessment a guarantee that agents will work for us? + 
+ No. It is a professional opinion, not a guarantee. It says what I found, what I could not check and what I would do first.
+ What happens after the build? + 
+ You own the agent layer and the tests. If you want me to keep it working as your product and the agent tools change, the upkeep plan covers that.
+ What is an MCP server, and do we need one? + 
+ MCP (Model Context Protocol) is an open standard that lets AI assistants call tools in other software. An MCP server on your product exposes a short list of actions, each with a permission scope. You need one if your customers use assistants that speak MCP. If they do not, an API facade does the same job. The assessment tells you which.
+ Which workflows should agents get first? + 
+ Read-only ones: looking things up, summarising, checking. They are useful on day one and cannot change your data. Actions that write come later, one at a time, each with its own scope and test.
+ Can customer data leak between tenants through an agent? + 
+ It must not, and that is the first thing the assessment checks. Every agent action runs with the calling user's own permissions, so it can only see what that user can already see in your product. The risk list names any place where your current permission model would not hold.
+ 

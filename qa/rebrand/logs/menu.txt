@@ -1,0 +1,12 @@
+360/light open: {"inert":false,"expanded":"true","wm":"Zubair Noor","wmW":133.390625,"wmH":26,"wmR":149.390625,"closeL":250.0625,"vis":"visible"} => PASS
+360/light close button: {"inert":true,"expanded":"false"} => PASS
+360/light Escape: {"inert":true,"expanded":"false","focus":"in-menu-btn"} => PASS
+360/dark open: {"inert":false,"expanded":"true","wm":"Zubair Noor","wmW":133.390625,"wmH":26,"wmR":149.390625,"closeL":250.0625,"vis":"visible"} => PASS
+360/dark close button: {"inert":true,"expanded":"false"} => PASS
+360/dark Escape: {"inert":true,"expanded":"false","focus":"in-menu-btn"} => PASS
+390/light open: {"inert":false,"expanded":"true","wm":"Zubair Noor","wmW":133.390625,"wmH":26,"wmR":149.390625,"closeL":280.0625,"vis":"visible"} => PASS
+390/light close button: {"inert":true,"expanded":"false"} => PASS
+390/light Escape: {"inert":true,"expanded":"false","focus":"in-menu-btn"} => PASS
+390/dark open: {"inert":false,"expanded":"true","wm":"Zubair Noor","wmW":133.390625,"wmH":26,"wmR":149.390625,"closeL":280.0625,"vis":"visible"} => PASS
+390/dark close button: {"inert":true,"expanded":"false"} => PASS
+390/dark Escape: {"inert":true,"expanded":"false","focus":"in-menu-btn"} => PASS
