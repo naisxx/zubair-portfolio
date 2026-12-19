@@ -25,7 +25,7 @@ metrics:
   - { value: "45", label: "days to first release by the new team", note: "From first access to a release without the previous team." }
   - { value: "2", label: "critical incidents during handover", note: "Counted from the incident log over the handover period." }
 takeaway: "When a team leaves, the code is rarely the problem. The knowledge is. A takeover plan names the risks and the key-person gaps in two weeks, while the people who know the answers are still there."
-seo_title: "Venue ticketing software takeover case study | Inherit"
+seo_title: "Venue ticketing software takeover case study | Zubair Noor"
 seo_description: "Taking over a C# venue ticketing and point-of-sale product from another team: first release by the new team in 45 days, 2 critical incidents in handover."
 published_date: 2027-01-07
 placeholders: ["loc", "age_years", "stack", "team_size", "card_metric.value", "steps[1].text", "steps[2].text", "steps[3].text", "decisions[0].title", "metrics[0].value", "metrics[0].note", "metrics[1].value", "metrics[2].value", "metrics[2].label", "metrics[2].note", "body"]
@@ -35,4 +35,4 @@ An Australian maker of venue management software for tourism, leisure and attrac
 
 The codebase had been built and run by another team for years. The previous team was moving on to other work. The new team had to learn a product it had never seen, from people who were moving on, while customers kept selling tickets every day.
 
-Our founder led the team that took it over, working from Karachi for an Australian business.
+I led the team that took it over, working from Karachi for an Australian business.

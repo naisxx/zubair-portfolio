@@ -5,14 +5,14 @@ import '../styles/loud.css';
 interface Props { href: string }
 const { href } = Astro.props;
 ---
-<section class="loud" data-reveal="band" aria-label="Send us your repo">
+<section class="loud" data-reveal="band" aria-label="Send me your repo">
   <span class="loud__sentinel" aria-hidden="true" data-sentinel></span>
   <div class="loud__panel">
     <div class="wrap loud__grid">
-      <h2 class="loud__words"><span>Read</span> <span>before</span> <span>we</span> <span>touch.</span></h2>
+      <h2 class="loud__words"><span>Read</span> <span>before</span> <span>I</span> <span>touch.</span></h2>
       <div class="loud__side">
         <p class="loud__cmd" aria-hidden="true">$ git clone your-repo --read-only</p>
-        <p class="loud__body">Send us your repo. You get a 2-page written read of your codebase and an honest yes or no. Read-only access to a named account, no production data, and we delete what we hold after the read. No call needed unless you want one.</p>
+        <p class="loud__body">Send me your repo. You get a 2-page written read of your codebase and an honest yes or no. Read-only access to a named account, no production data, and I delete what I hold after the read. No call needed unless you want one.</p>
         <a class="loud__cta" href={href}>Request a free codebase read<i aria-hidden="true">→</i></a>
         <span><span class="loud__stamp">READ-ONLY</span></span>
       </div>

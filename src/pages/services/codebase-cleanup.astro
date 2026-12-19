@@ -11,14 +11,14 @@ import { serviceWith, offer } from '../../lib/service-ld';
 const leisure = (await getLiveCaseStudies()).find((c) => c.data.slug === 'leisure-membership-modernisation');
 
 const faqs: { q: string; a: string; upkeep?: boolean; link?: { text: string; href: string } }[] = [
-  { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before we start and once after. Generated files and vendored libraries are left out of both counts. Test code is counted separately, so tests we add never reduce the number we report. You get both reports, so you can run the count yourself.' },
-  { q: 'What if you miss the reduction target?', a: 'You pay in proportion. If we reach 60% of the agreed target, you pay 60% of the price. The target is agreed in writing after the free read, before any work starts.' },
-  { q: 'Will any features change?', a: 'No. Before we change anything we write a behaviour checklist with you, and every item on it must still pass at the end of the week.' },
-  { q: 'Do you need our production data?', a: "No, never. Read-only access to the repository and its CI is enough. We work from the code and the tests, not from your users' data." },
-  { q: 'Is one week really enough?', a: 'For one size band, yes. The free read tells us where the weight is, so the week is planned before it starts. Larger codebases move up a band, not into an open-ended project.' },
-  { q: 'What happens after the week?', a: 'You keep the CI checks, lint rules and agent instruction files, so the codebase stays smaller. If you want us to watch it, the upkeep plan starts at ', upkeep: true, link: { text: 'upkeep plan', href: '/services/upkeep/' } },
+  { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before I start and once after. Generated files and vendored libraries are left out of both counts. Test code is counted separately, so tests I add never reduce the number I report. You get both reports, so you can run the count yourself.' },
+  { q: 'What if you miss the reduction target?', a: 'You pay in proportion. If I reach 60% of the agreed target, you pay 60% of the price. The target is agreed in writing after the free read, before any work starts.' },
+  { q: 'Will any features change?', a: 'No. Before I change anything I write a behaviour checklist with you, and every item on it must still pass at the end of the week.' },
+  { q: 'Do you need our production data?', a: "No, never. Read-only access to the repository and its CI is enough. I work from the code and the tests, not from your users' data." },
+  { q: 'Is one week really enough?', a: 'For one size band, yes. The free read tells me where the weight is, so the week is planned before it starts. Larger codebases move up a band, not into an open-ended project.' },
+  { q: 'What happens after the week?', a: 'You keep the CI checks, lint rules and agent instruction files, so the codebase stays smaller. If you want me to watch it, the upkeep plan starts at ', upkeep: true, link: { text: 'upkeep plan', href: '/services/upkeep/' } },
   { q: "Isn't paying by lines removed a bad incentive?", a: 'It would be, on its own. That is why the behaviour checklist is written with you before any change: a line only counts as removed if every item on the checklist still passes. You review every change through your normal process.' },
-  { q: 'Can you clean up code written with Cursor, Lovable, Bolt or Copilot?', a: 'Yes. Which assistant wrote the code matters less than what the product does and how it is tested. We need read-only access to the repository and its CI.' },
+  { q: 'Can you clean up code written with Cursor, Lovable, Bolt or Copilot?', a: 'Yes. Which assistant wrote the code matters less than what the product does and how it is tested. I need read-only access to the repository and its CI.' },
   { q: 'How is a cleanup different from a rewrite?', a: 'A rewrite replaces the code and, with it, years of behaviour nobody wrote down. A cleanup keeps your stack and your behaviour, removes what is not needed, and leaves checks behind. If a rewrite really is the right answer, the free read will say so.', link: { text: 'free read', href: freeReadHref } },
 ];
 const faqText = faqs.map((f) => ({ q: f.q, a: f.a + (f.upkeep ? fmt.eur(prices.upkeepLong) + '.' : '') }));
@@ -34,8 +34,8 @@ const schema = [
 ];
 ---
 <BaseLayout
-  title="AI-generated code cleanup in one week, fixed price | Inherit"
-  description={`Vibe-coded codebase too big to read? We shrink it in one week with its behaviour pinned by checks. From ${fmt.eur(prices.cleanup)}, paid in proportion to the reduction.`}
+  title="AI-generated code cleanup in one week, fixed price | Zubair Noor"
+  description={`Vibe-coded codebase too big to read? I shrink it in one week with its behaviour pinned by checks. From ${fmt.eur(prices.cleanup)}, paid in proportion to the reduction.`}
   current="/services/"
   path={path}
   schema={schema}
@@ -47,7 +47,7 @@ const schema = [
         <div>
           <p class="in-sechead__path" data-reveal>02 · codebase cleanup</p>
           <h1 data-reveal style="--d: 80ms">Make your AI-built codebase smaller and readable again, in one week.</h1>
-          <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs of startups with paying users and a codebase written mostly with AI assistants (some call it vibe-coded). We pin what it does, cut what it doesn't need, and you pay in proportion to the reduction we deliver.</p>
+          <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs of startups with paying users and a codebase written mostly with AI assistants (some call it vibe-coded). I pin what it does, cut what it doesn't need, and you pay in proportion to the reduction I deliver.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
             <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
@@ -64,7 +64,7 @@ const schema = [
         <div class="in-facts__item"><span class="in-facts__k">price from</span><Price k="cleanup" class="in-facts__v" /></div>
         <div class="in-facts__item"><span class="in-facts__k">duration</span><span class="in-facts__v">1 week per size band</span></div>
         <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">in proportion to reduction</span></div>
-        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo + CI access</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">I need</span><span class="in-facts__v">read-only repo + CI access</span></div>
       </div>
     </div>
   </section>
@@ -86,7 +86,7 @@ const schema = [
       <ul class="deliv">
         <li data-reveal style="--d: 0ms"><i>01</i><b>A reduced codebase</b><span>Smaller by the agreed target, merged through your normal review process.</span></li>
         <li data-reveal style="--d: 80ms"><i>02</i><b>A behaviour checklist</b><span>Written with you before any change, so "nothing broke" is something you can check.</span></li>
-        <li data-reveal style="--d: 160ms"><i>03</i><b>CI checks</b><span>Run on every pull request, so the checklist keeps passing after we leave.</span></li>
+        <li data-reveal style="--d: 160ms"><i>03</i><b>CI checks</b><span>Run on every pull request, so the checklist keeps passing after I leave.</span></li>
         <li data-reveal style="--d: 240ms"><i>04</i><b>Lint rules</b><span>Tuned to stop the patterns that made the codebase grow in the first place.</span></li>
         <li data-reveal style="--d: 320ms"><i>05</i><b>Agent instruction files</b><span>So the AI assistants your team uses write code that fits the cleaned-up structure.</span></li>
       </ul>
@@ -97,8 +97,8 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b> · 1 week</p><h2>How it works, in one week</h2></div>
       <ol class="tl">
-        <li data-reveal style="--d: 0ms"><span class="tl__when">before</span><div><b>Free read and a target</b><span>We read the code, then agree a reduction target and the size band in writing.</span></div></li>
-        <li data-reveal style="--d: 80ms"><span class="tl__when">day 1</span><div><b>Behaviour checklist</b><span>We write down what the product must keep doing, and turn it into checks that run.</span></div></li>
+        <li data-reveal style="--d: 0ms"><span class="tl__when">before</span><div><b>Free read and a target</b><span>I read the code, then agree a reduction target and the size band in writing.</span></div></li>
+        <li data-reveal style="--d: 80ms"><span class="tl__when">day 1</span><div><b>Behaviour checklist</b><span>I write down what the product must keep doing, and turn it into checks that run.</span></div></li>
         <li data-reveal style="--d: 160ms"><span class="tl__when">days 2–4</span><div><b>Reduce</b><span>Duplicate code, dead paths and unused dependencies go. Each change is small and reviewed.</span></div></li>
         <li data-reveal style="--d: 240ms"><span class="tl__when">day 5</span><div><b>Guardrails</b><span>CI checks, lint rules and agent instruction files land, so the gains hold.</span></div></li>
         <li data-reveal style="--d: 320ms"><span class="tl__when">handover</span><div><b>Count and invoice</b><span>Lines are counted again with the same open-source counter and the same rules: generated files and vendored libraries left out, test code counted separately. You pay for what was delivered.</span></div></li>
@@ -118,7 +118,7 @@ const schema = [
             <tr><td>100,000+</td><td><Price k="cleanupL" class="price__amt" /></td><td class="muted">Agreed after the free read</td></tr>
           </tbody>
         </table>
-        <div class="price__note"><b>60% → 60%</b><span>If we hit 60% of the agreed target, you pay 60% of the price. Lines are counted with an open-source counter, before and after. Generated files and vendored libraries are left out, and test code is counted separately, so added tests never reduce the measured reduction.</span></div>
+        <div class="price__note"><b>60% → 60%</b><span>If I hit 60% of the agreed target, you pay 60% of the price. Lines are counted with an open-source counter, before and after. Generated files and vendored libraries are left out, and test code is counted separately, so added tests never reduce the measured reduction.</span></div>
         <div class="price__cur"><p class="muted mono" style="font-size: 13px">Prices in EUR, excluding VAT.</p></div>
       </div>
     </div>
@@ -139,9 +139,9 @@ const schema = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What I will not do</h2></div>
       <ul class="wont">
-        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Rewrite it in a new language</s><span>We keep your stack. A rewrite is a different, riskier project, and not what you need to move faster. If a rewrite is on the table, a <a class="in-link" href="/services/codebase-takeover/">takeover plan</a> is where that conversation starts.</span></div></li>
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Rewrite it in a new language</s><span>I keep your stack. A rewrite is a different, riskier project, and not what you need to move faster. If a rewrite is on the table, a <a class="in-link" href="/services/codebase-takeover/">takeover plan</a> is where that conversation starts.</span></div></li>
         <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Change your features</s><span>Behaviour stays exactly as it is. That's what the checklist is for.</span></div></li>
         <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Work without tests</s><span>If the checks don't exist yet, writing them is the first part of the week.</span></div></li>
       </ul>

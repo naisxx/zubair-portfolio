@@ -1,4 +1,6 @@
-# Inherit website
+# Zubair Noor's website
+
+The personal site of Zubair Noor, senior software architect (rebrand from the Inherit studio, 2026-12-19; see ops/rebrand-brief.md). Folder, class (`in-`) and package names keep the old working name on purpose.
 
 Astro, pure static output (`dist/` is HTML and assets only; no adapter, no server runtime). Hostable on Cloudflare Pages, Netlify or Vercel. Client JS is under 5 KB raw.
 The one server-side piece, the free-read form endpoint, is a serverless function kept in `functions/` (see `functions/README.md`).

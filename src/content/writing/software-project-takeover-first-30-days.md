@@ -31,7 +31,7 @@ Agree one more thing in writing: how many hours of the outgoing people's time yo
 
 The purpose of reading is to find out where a mistake would be expensive. You are not trying to understand the whole codebase. On a product of this size you won't, and you don't need to.
 
-On the attractions product we mapped two things. The first was how it was built, released and deployed. The second was which parts the venues touched every day: ticket sales, gate scans and point of sale. Those two maps told us where to be careful.
+On the attractions product I mapped two things. The first was how it was built, released and deployed. The second was which parts the venues touched every day: ticket sales, gate scans and point of sale. Those two maps told me where to be careful.
 
 For your own project, try to finish week 2 with these on paper:
 
@@ -109,4 +109,4 @@ If the person who holds that knowledge is still in the building but about to go,
 
 When a team leaves, the code is rarely the problem. The knowledge is, and it has a leaving date. The first 30 days are for moving as much of it as you can while someone can still answer.
 
-The [attractions takeover](/case-studies/attractions-venue-takeover/) is written up as a case study. If you are about to inherit a codebase, our [codebase takeover](/services/codebase-takeover/) starts with a plan you can hand to your own team or another vendor: the risks, the key-person gaps and the first 90 days. The [free 2-page read](/free-read/) is a sensible step before paying for either.
+The [attractions takeover](/case-studies/attractions-venue-takeover/) is written up as a case study. If you are about to inherit a codebase, my [codebase takeover](/services/codebase-takeover/) starts with a plan you can hand to your own team or another vendor: the risks, the key-person gaps and the first 90 days. The [free 2-page read](/free-read/) is a sensible step before paying for either.

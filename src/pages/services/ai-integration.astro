@@ -10,11 +10,11 @@ import { serviceWith, offer } from '../../lib/service-ld';
 const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
   { q: 'Do we have to rewrite our product?', a: 'No. The agent layer sits beside the code you already trust and calls it through permissioned tools. Your stack stays as it is.' },
   { q: 'What is an agent layer?', a: 'A small service that exposes a limited set of actions in your product to AI assistants, for example an MCP server, an API facade or a retrieval layer. Each action has a permission scope, and every call is logged.' },
-  { q: 'Do you need our production data?', a: 'No, never. We work from read-only access to the repository and a test environment. We do not copy production data, and we agree with you first how any AI tool is used on your code.', link: { text: 'read-only access', href: '/security/' } },
-  { q: 'What does "paid when acceptance tests pass" mean?', a: 'Before the build we agree a set of actions and the tests that prove each one works. You pay the fixed price when those tests pass in your environment.' },
-  { q: 'Do I need the assessment before the build?', a: 'It is the usual first step, because it decides which workflows are worth exposing and what the build costs. If you already know your scope, tell us in the free read and we will say whether we can skip it.' },
-  { q: 'Is the assessment a guarantee that agents will work for us?', a: 'No. It is a professional opinion, not a guarantee. It says what we found, what we could not check and what we would do first.' },
-  { q: 'What happens after the build?', a: 'You own the agent layer and the tests. If you want us to keep it working as your product and the agent tools change, the upkeep plan covers that.', link: { text: 'upkeep plan', href: '/services/upkeep/' } },
+  { q: 'Do you need our production data?', a: 'No, never. I work from read-only access to the repository and a test environment. I do not copy production data, and I agree with you first how any AI tool is used on your code.', link: { text: 'read-only access', href: '/security/' } },
+  { q: 'What does "paid when acceptance tests pass" mean?', a: 'Before the build I agree a set of actions and the tests that prove each one works. You pay the fixed price when those tests pass in your environment.' },
+  { q: 'Do I need the assessment before the build?', a: 'It is the usual first step, because it decides which workflows are worth exposing and what the build costs. If you already know your scope, tell me in the free read and I will say whether I can skip it.' },
+  { q: 'Is the assessment a guarantee that agents will work for us?', a: 'No. It is a professional opinion, not a guarantee. It says what I found, what I could not check and what I would do first.' },
+  { q: 'What happens after the build?', a: 'You own the agent layer and the tests. If you want me to keep it working as your product and the agent tools change, the upkeep plan covers that.', link: { text: 'upkeep plan', href: '/services/upkeep/' } },
   { q: 'What is an MCP server, and do we need one?', a: 'MCP (Model Context Protocol) is an open standard that lets AI assistants call tools in other software. An MCP server on your product exposes a short list of actions, each with a permission scope. You need one if your customers use assistants that speak MCP. If they do not, an API facade does the same job. The assessment tells you which.' },
   { q: 'Which workflows should agents get first?', a: 'Read-only ones: looking things up, summarising, checking. They are useful on day one and cannot change your data. Actions that write come later, one at a time, each with its own scope and test.' },
   { q: 'Can customer data leak between tenants through an agent?', a: 'It must not, and that is the first thing the assessment checks. Every agent action runs with the calling user\'s own permissions, so it can only see what that user can already see in your product. The risk list names any place where your current permission model would not hold.' },
@@ -30,7 +30,7 @@ const schema = [
 ];
 ---
 <BaseLayout
-  title="AI agents for legacy software, without a rewrite | Inherit"
+  title="AI agents for legacy software, without a rewrite | Zubair Noor"
   description={`Let AI agents use your 10-year-old product safely: agent-readiness assessment from ${fmt.eur(prices.ready)}, MCP or API agent layer from ${fmt.eur(prices.ai)}, paid when tests pass.`}
   current="/services/"
   path={path}
@@ -43,7 +43,7 @@ const schema = [
         <div>
           <p class="in-sechead__path" data-reveal>01 · ai integration</p>
           <h1 data-reveal style="--d: 80ms">Let AI agents use your legacy product, without rewriting it.</h1>
-          <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs and CEOs of software vendors with a product that is ten years old or more. Your customers want AI assistants to look things up and act in your product. We add an agent layer beside the code you already trust, with permissions and an audit log, starting with an agent-readiness assessment of what is worth exposing.</p>
+          <p class="phead__sub" data-reveal style="--d: 160ms">For CTOs and CEOs of software vendors with a product that is ten years old or more. Your customers want AI assistants to look things up and act in your product. I add an agent layer beside the code you already trust, with permissions and an audit log, starting with an agent-readiness assessment of what is worth exposing.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
             <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
@@ -54,9 +54,9 @@ const schema = [
         <div class="in-facts__item"><span class="in-facts__k">assessment</span><PriceRange lo="ready" hi="readyMax" class="in-facts__v" /></div>
         <div class="in-facts__item"><span class="in-facts__k">build</span><PriceRange lo="ai" hi="aiMax" class="in-facts__v" /></div>
         <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">fixed fee; build when tests pass</span></div>
-        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo access, NDA on request</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">I need</span><span class="in-facts__v">read-only repo access, NDA on request</span></div>
       </div>
-      <p class="muted" data-reveal style="--d: 400ms; margin-top: 28px; max-width: 52em; font-size: 16px; line-height: 1.55">From an AI agents project our founder led on a 500k-line data product in the United States: <b>6 AI workflows</b> in production · <b>30%</b> less time on repeated user tasks. Also led: the rebuild of a 12-year-old leisure platform for the web by exposing its existing business rules through an API instead of rewriting them. An agent layer makes the same move.</p>
+      <p class="muted" data-reveal style="--d: 400ms; margin-top: 28px; max-width: 52em; font-size: 16px; line-height: 1.55">From an AI agents project I led on a 500k-line data product in the United States: <b>6 AI workflows</b> in production · <b>30%</b> less time on repeated user tasks. Also led: the rebuild of a 12-year-old leisure platform for the web by exposing its existing business rules through an API instead of rewriting them. An agent layer makes the same move.</p>
     </div>
   </section>
 
@@ -95,7 +95,7 @@ const schema = [
           <li data-reveal style="--d: 0ms"><i>01</i><b>The agent layer</b><span>An MCP server, an API facade or a retrieval layer, whichever fits your product.</span></li>
           <li data-reveal style="--d: 80ms"><i>02</i><b>Permissions</b><span>Each action has a scope. Read is the default; writes need an explicit scope.</span></li>
           <li data-reveal style="--d: 160ms"><i>03</i><b>An audit log</b><span>Every agent call recorded with who called what and when.</span></li>
-          <li data-reveal style="--d: 240ms"><i>04</i><b>Acceptance tests</b><span>Agreed before the build, run in your environment, kept after we leave.</span></li>
+          <li data-reveal style="--d: 240ms"><i>04</i><b>Acceptance tests</b><span>Agreed before the build, run in your environment, kept after I leave.</span></li>
         </ul>
       </div>
     </div>
@@ -135,11 +135,11 @@ const schema = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What I will not do</h2></div>
       <ul class="wont">
-        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Rewrite your product</s><span>We add a layer beside it. Your code, your stack and your release process stay.</span></div></li>
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Rewrite your product</s><span>I add a layer beside it. Your code, your stack and your release process stay.</span></div></li>
         <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Give agents open access to your data</s><span>Every action is scoped, read-only by default, and logged.</span></div></li>
-        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Promise a result we cannot test</s><span>If an action cannot be proven by an acceptance test, it is not in the scope.</span></div></li>
+        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Promise a result I cannot test</s><span>If an action cannot be proven by an acceptance test, it is not in the scope.</span></div></li>
       </ul>
     </div>
   </section>

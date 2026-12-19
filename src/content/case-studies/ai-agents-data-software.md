@@ -23,7 +23,7 @@ metrics:
   - { value: "6", label: "AI automations, workflows and agents in production", note: "Count at the time of writing." }
   - { value: "30%", label: "less time spent on repeated user tasks", note: "Task timings before and after rollout, on a sample of users." }
 takeaway: "Customers will soon expect their software to be usable by AI agents. You don't need a new product for that. You need safe, permissioned actions on the one you have."
-seo_title: "AI agents in production on an existing data product | Inherit"
+seo_title: "AI agents in production on an existing data product | Zubair Noor"
 seo_description: "Six AI workflows put into production on an established B2B data product: safe, permissioned actions on the existing codebase, no rewrite."
 published_date: 2027-01-07
 placeholders: ["region", "loc", "age_years", "stack", "team_size", "duration", "card_metric.value", "steps[0].text", "steps[3].text", "metrics[0].value", "metrics[0].note", "metrics[1].value", "metrics[1].label", "metrics[1].note", "body"]
@@ -33,4 +33,4 @@ A B2B software company with an established data product wanted AI agents inside 
 
 The hard parts were the usual ones: a codebase that had grown over several years, data that must never leak between customers, and users who need to trust every action the agent takes.
 
-Our founder designed and led the work, and the agents are in production use today.
+I designed and led the work, and the agents are in production use today.

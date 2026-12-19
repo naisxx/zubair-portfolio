@@ -31,11 +31,11 @@ export function clean(k: string, val: string): string {
 export function validate(v: Partial<Values>): Errors {
   const e: Errors = {};
   const get = (k: keyof Values) => (v[k] ?? '').trim();
-  if (!get('name')) e.name = 'Please tell us your name.';
+  if (!get('name')) e.name = 'Please tell me your name.';
   const email = get('email');
-  if (!email) e.email = 'We need an email to send the read to.';
+  if (!email) e.email = 'I need an email to send the read to.';
   else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) e.email = 'That email address looks incomplete.';
-  else if (FREE_MAIL.includes(email.split('@')[1].toLowerCase())) e.email = 'Please use your work email so we can verify the company.';
+  else if (FREE_MAIL.includes(email.split('@')[1].toLowerCase())) e.email = 'Please use your work email so I can verify the company.';
   if (!get('company')) e.company = 'Which company is the codebase for?';
   const site = get('website');
   const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(site);
@@ -48,7 +48,7 @@ export function validate(v: Partial<Values>): Errors {
   if (get('size') && !sizes.includes(get('size'))) e.size = 'Choose one of the listed sizes.';
   if (get('host') && !hosts.includes(get('host'))) e.host = 'Choose one of the listed hosts.';
   if (!get('what')) e.what = 'One or two sentences is plenty.';
-  if (v.consent !== 'yes') e.consent = 'We need your consent to reply.';
+  if (v.consent !== 'yes') e.consent = 'I need your consent to reply.';
   if (v.nda && v.nda !== 'yes') e.nda = 'Invalid value.';
   for (const [k, max] of Object.entries(maxLen)) if ((v[k as keyof Values] ?? '').length > max) e[k as keyof Values] = `Keep this under ${max} characters.`;
   return e;
@@ -57,6 +57,6 @@ export function validate(v: Partial<Values>): Errors {
 export const helpText: Partial<Record<keyof Values, string>> = {
   email: 'Free-mail addresses are flagged; a work address gets a faster reply.',
   what: 'What it does and who uses it. 500 characters max.',
-  why: 'The most useful answer for us. 300 characters max.',
+  why: 'The most useful answer for me. 300 characters max.',
 };
 export const summary = (n: number) => (n === 1 ? '1 field needs a look.' : `${n} fields need a look.`);

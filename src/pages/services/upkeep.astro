@@ -8,13 +8,13 @@ import { breadcrumbs, faqPage } from '../../lib/jsonld';
 import { serviceWith, offer } from '../../lib/service-ld';
 
 const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
-  { q: 'Who is it for?', a: 'Teams we have already worked with, after a cleanup, a takeover or an integration. It keeps what we put in place working. It is not a general maintenance contract for any codebase.' },
-  { q: 'What is included each month?', a: 'The guardrails we installed (CI checks, lint rules, agent instruction files) kept current, a regression check against your behaviour checklist or acceptance tests, with failures investigated.' },
+  { q: 'Who is it for?', a: 'Teams I have already worked with, after a cleanup, a takeover or an integration. It keeps what I put in place working. It is not a general maintenance contract for any codebase.' },
+  { q: 'What is included each month?', a: 'The guardrails I installed (CI checks, lint rules, agent instruction files) kept current, a regression check against your behaviour checklist or acceptance tests, with failures investigated.' },
   { q: 'What decides the price?', a: 'The size of the codebase and how many checks and guardrails there are to keep up. The price is set in the proposal at the end of the project.' },
-  { q: 'Can I stop at any time?', a: 'Yes, with the notice period written in the plan. You keep everything we installed.' },
+  { q: 'Can I stop at any time?', a: 'Yes, with the notice period written in the plan. You keep everything I installed.' },
   { q: 'Do you need production data?', a: 'No, never. Read-only access to the repository and CI.', link: { text: 'Read-only access', href: '/security/' } },
-  { q: 'Does it include new features?', a: 'No. If you want changes built, that is a separate scoped piece of work, or a codebase takeover if you want us to own the codebase.', link: { text: 'codebase takeover', href: '/services/codebase-takeover/' } },
-  { q: 'Can we buy upkeep without a project with you first?', a: 'No. Upkeep keeps up guardrails and checks that we put in place and know. For a codebase we have not worked on, start with a free codebase read; a cleanup or a takeover plan usually comes first.', link: { text: 'free codebase read', href: freeReadHref } },
+  { q: 'Does it include new features?', a: 'No. If you want changes built, that is a separate scoped piece of work, or a codebase takeover if you want me to own the codebase.', link: { text: 'codebase takeover', href: '/services/codebase-takeover/' } },
+  { q: 'Can we buy upkeep without a project with you first?', a: 'No. Upkeep keeps up guardrails and checks that I put in place and know. For a codebase I have not worked on, start with a free codebase read; a cleanup or a takeover plan usually comes first.', link: { text: 'free codebase read', href: freeReadHref } },
 ];
 const path = '/services/upkeep/';
 const schema = [
@@ -24,7 +24,7 @@ const schema = [
 ];
 ---
 <BaseLayout
-  title="Codebase upkeep plan for AI-written code | Inherit"
+  title="Codebase upkeep plan for AI-written code | Zubair Noor"
   description={`Monthly upkeep after a cleanup, takeover or integration: CI checks, lint rules and agent instruction files kept current. ${range.eur(prices.upkeep, prices.upkeepMax).replace('/mo', '')} a month.`}
   current="/services/"
   path={path}
@@ -37,7 +37,7 @@ const schema = [
         <div>
           <p class="in-sechead__path" data-reveal>04 · upkeep plan</p>
           <h1 data-reveal style="--d: 80ms">Keep the codebase clean as AI keeps writing code.</h1>
-          <p class="phead__sub" data-reveal style="--d: 160ms">A monthly plan for teams we have already worked with, after a cleanup, a takeover or an AI integration. We keep the guardrails current and run the regression checks, so the gains from the project do not wear off.</p>
+          <p class="phead__sub" data-reveal style="--d: 160ms">A monthly plan for teams I have already worked with, after a cleanup, a takeover or an AI integration. I keep the guardrails current and run the regression checks, so the gains from the project do not wear off.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
             <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
@@ -48,8 +48,8 @@ const schema = [
       <div class="in-facts" data-reveal style="--d: 320ms">
         <div class="in-facts__item"><span class="in-facts__k">price</span><PriceRange lo="upkeep" hi="upkeepMax" class="in-facts__v" /></div>
         <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">monthly</span></div>
-        <div class="in-facts__item"><span class="in-facts__k">starts</span><span class="in-facts__v">after a project with us</span></div>
-        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo + CI access</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">starts</span><span class="in-facts__v">after a project with me</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">I need</span><span class="in-facts__v">read-only repo + CI access</span></div>
       </div>
     </div>
   </section>
@@ -58,7 +58,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>who-its-for</b></p><h2>Who it is for</h2></div>
       <ul class="bullets">
-        <li data-reveal style="--d: 0ms">We have just <a class="in-link" href="/services/codebase-cleanup/">cleaned up</a>, <a class="in-link" href="/services/codebase-takeover/">taken over</a> or <a class="in-link" href="/services/ai-integration/">integrated</a> something for you, and you want it to stay that way.</li>
+        <li data-reveal style="--d: 0ms">I have just <a class="in-link" href="/services/codebase-cleanup/">cleaned up</a>, <a class="in-link" href="/services/codebase-takeover/">taken over</a> or <a class="in-link" href="/services/ai-integration/">integrated</a> something for you, and you want it to stay that way.</li>
         <li data-reveal style="--d: 100ms">Your team keeps using AI assistants to write code, and the codebase starts to grow back.</li>
         <li data-reveal style="--d: 200ms">You have no one on staff whose job is to watch the checks.</li>
       </ul>
@@ -95,11 +95,11 @@ const schema = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What I will not do</h2></div>
       <ul class="wont">
-        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Lock you in</s><span>You can stop with notice, and you keep every check and rule we installed.</span></div></li>
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Lock you in</s><span>You can stop with notice, and you keep every check and rule I installed.</span></div></li>
         <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Build features under this plan</s><span>New work is scoped and priced separately.</span></div></li>
-        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Act as your security guarantor</s><span>We report what the checks find. We do not certify that the system is secure.</span></div></li>
+        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Act as your security guarantor</s><span>I report what the checks find. I do not certify that the system is secure.</span></div></li>
       </ul>
     </div>
   </section>

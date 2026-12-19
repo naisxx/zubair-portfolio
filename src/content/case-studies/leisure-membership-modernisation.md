@@ -24,8 +24,8 @@ metrics:
   - { value: "300", label: "operators running the product", note: "Customer count at the time, rounded down." }
   - { value: "7–8", label: "engineers led on the rebuild", note: "Team size during the next-generation build." }
   - { value: "50%", label: "of the business layer covered by automated tests", note: "Line coverage reported by the build server at the first release of the new version." }
-takeaway: "Most legacy products don't need a rewrite to work with modern clients, and now AI agents. They need their business rules made safe to call. That is what our AI-integration work does: an agent layer on top of the rules you already trust."
-seo_title: "Leisure membership software rebuilt for the web | Inherit"
+takeaway: "Most legacy products don't need a rewrite to work with modern clients, and now AI agents. They need their business rules made safe to call. That is what my AI-integration work does: an agent layer on top of the rules you already trust."
+seo_title: "Leisure membership software rebuilt for the web | Zubair Noor"
 seo_description: "A 12-year-old leisure membership platform rebuilt for the web while the old one kept shipping. 300 operators; business rules kept, not rewritten."
 published_date: 2027-01-07
 placeholders: ["title", "loc", "age_years", "card_metric.value", "steps[3].text", "decisions[2].title", "decisions[2].text", "metrics[0].value", "metrics[0].note", "metrics[2].value", "metrics[2].label", "metrics[2].note", "body"]
@@ -35,4 +35,4 @@ A UK supplier of membership and booking software to gyms, leisure centres and he
 
 The risk was the usual one. A rewrite would throw away years of edge cases in billing and membership rules that no specification described. Standing still meant losing customers to newer, web-first competitors.
 
-Our founder spent four years on this codebase, first as an engineer in the core product, then as the owner of its business application layer, then as lead of the next-generation build.
+I spent four years on this codebase, first as an engineer in the core product, then as the owner of its business application layer, then as lead of the next-generation build.

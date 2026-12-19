@@ -107,7 +107,7 @@ if (form) {
       else { summaryEl.hidden = false; summaryText.textContent = data.errors?._ || 'Something went wrong. Please try again.'; }
     } catch {
       summaryEl.hidden = false;
-      summaryText.textContent = 'We could not reach the server. Check your connection and try again.';
+      summaryText.textContent = 'I could not reach the server. Check your connection and try again.';
     }
     reset();
   });

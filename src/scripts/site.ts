@@ -1,4 +1,4 @@
-// Inherit site behaviour: theme, motion, header, reveals, phone menu. Vanilla, no dependencies.
+// Site behaviour: theme, motion, header, reveals, phone menu. Vanilla, no dependencies.
 const root = document.documentElement;
 const $$ = <T extends HTMLElement = HTMLElement>(s: string) => Array.from(document.querySelectorAll<T>(s));
 const store = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };

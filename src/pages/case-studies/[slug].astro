@@ -27,10 +27,10 @@ const related = live.find((c) => c.data.offer_tag === d.offer_tag) ?? live[0];
 
 const industry = d.industry.replace(/\s*\(.*\)$/, '');
 const path = `/case-studies/${d.slug}/`;
-const title = d.seo_title ?? `Case study: ${industry}, ${d.region} | Inherit`;
-const description = d.seo_description ?? `Case study: ${industry.charAt(0).toLowerCase() + industry.slice(1)}, ${d.region}. ${d.card_metric.value} ${d.card_metric.label}. Led by our founder; company name withheld.`;
+const title = d.seo_title ?? `Case study: ${industry}, ${d.region} | Zubair Noor`;
+const description = d.seo_description ?? `Case study: ${industry.charAt(0).toLowerCase() + industry.slice(1)}, ${d.region}. ${d.card_metric.value} ${d.card_metric.label}. Led by me; company name withheld.`;
 const schema = [
-  article({ headline: d.title, description, path, published: d.published_date, aboutPath: offer?.built ? `/services/${d.related_offer}/` : undefined }),
+  article({ headline: d.title, description, path, published: d.published_date, aboutPath: offer?.built ? `/services/${d.related_offer}/` : undefined, aboutName: offer?.name }),
   breadcrumbs([['Case studies', '/case-studies/'], [d.title, path]]),
 ];
 ---
@@ -70,7 +70,7 @@ const schema = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">02 · <b>what-we-did</b></p><h2>What our founder did</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">02 · <b>what-i-did</b></p><h2>What I did</h2></div>
       <div>
         <ol class="tl">
           {d.steps.map((s, i) => (

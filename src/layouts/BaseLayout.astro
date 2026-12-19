@@ -9,7 +9,7 @@ import Header from '../components/Header.astro';
 import PhoneMenu from '../components/PhoneMenu.astro';
 import Footer from '../components/Footer.astro';
 import { siteUrl } from '../settings';
-import { organization, graph } from '../lib/jsonld';
+import { person, website, graph } from '../lib/jsonld';
 import fontSans from '../styles/fonts/ibm-plex-sans-latin-400-normal.woff2?url';
 import fontSans6 from '../styles/fonts/ibm-plex-sans-latin-600-normal.woff2?url';
 import fontCond from '../styles/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2?url';
@@ -24,7 +24,7 @@ interface Props {
   /** Absolute path or URL of a 1200x627 image. Not set until the designer supplies one. */
   ogImage?: string; ogImageAlt?: string;
   ogType?: 'website' | 'article'; publishedTime?: Date;
-  /** Extra JSON-LD nodes for this page. The Organization node is added to every page. */
+  /** Extra JSON-LD nodes for this page. The Person node is added to every page. */
   schema?: Record<string, unknown>[];
 }
 const { title, description, current = "", path = Astro.url.pathname, progress = false, band = true, noindex = false,
@@ -32,7 +32,7 @@ const { title, description, current = "", path = Astro.url.pathname, progress = 
 const canonical = new URL(canonicalPath ?? path, siteUrl + '/').href;
 const image = ogImage ? new URL(ogImage, siteUrl + '/').href : undefined;
 const robotsValue = robots ?? (noindex ? 'noindex,follow' : undefined);
-const ld = graph([organization(), ...schema]);
+const ld = graph([person(), website(), ...schema]);
 ---
 <!doctype html>
 <html lang="en">
@@ -48,7 +48,7 @@ const ld = graph([organization(), ...schema]);
   <meta property="og:type" content={ogType}>
   {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()}>}
   <meta property="og:url" content={canonical}>
-  <meta property="og:site_name" content="Inherit">
+  <meta property="og:site_name" content="Zubair Noor">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}>
   <meta name="twitter:title" content={title}>

@@ -4,21 +4,20 @@ import PenFilter from '../components/pen/PenFilter.astro';
 import PenNote from '../components/pen/PenNote.astro';
 import PenUnderline from '../components/pen/PenUnderline.astro';
 import { freeReadHref, ext } from '../settings';
-import { breadcrumbs, person, abs, ids } from '../lib/jsonld';
+import { breadcrumbs, abs, ids } from '../lib/jsonld';
 import '../styles/about.css';
 
 // D13 gate: degrees and the PSEB registration stay off the page, and out of the JSON-LD, until Zubair confirms.
 const showEducation = false;
 
 const schema = [
-  { '@type': 'ProfilePage', '@id': abs('/about/') + '#page', url: abs('/about/'), name: 'About Zubair Noor, founder of Inherit', isPartOf: { '@id': ids.site }, mainEntity: { '@id': ids.person } },
-  person(),
+  { '@type': 'ProfilePage', '@id': abs('/about/') + '#page', url: abs('/about/'), name: 'About Zubair Noor, senior software architect', isPartOf: { '@id': ids.site }, mainEntity: { '@id': ids.person } },
   breadcrumbs([['About', '/about/']]),
 ];
 ---
 <BaseLayout
-  title="About Zubair Noor, founder of Inherit"
-  description="Zubair Noor: 16+ years in software, nearly 9 inside established vertical-software businesses, led distributed teams of up to 30. Founder of Inherit."
+  title="About Zubair Noor, senior software architect"
+  description="Zubair Noor: 16+ years in software, nearly 9 inside established vertical-software businesses, led distributed teams of up to 30. Senior software architect."
   current="/about/"
   path="/about/"
   schema={schema}
@@ -29,8 +28,8 @@ const schema = [
       <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">~</a>/<b>about</b></nav>
       <div class="founder">
         <div class="founder__text">
-          <h1 data-reveal style="--d: 80ms">Zubair Noor, founder</h1>
-          <p data-reveal style="--d: 160ms; margin-top: 28px">I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.</p>
+          <h1 data-reveal style="--d: 80ms">Zubair Noor, senior software architect</h1>
+          <p data-reveal style="--d: 160ms; margin-top: 28px">I'm Zubair Noor. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
             <a class="in-link" href={ext.linkedin} data-placeholder="linkedin">Zubair on LinkedIn</a>
@@ -44,7 +43,6 @@ const schema = [
           <div><dt>In software</dt><dd>16+ years</dd></div>
           <div><dt>Led</dt><dd>Distributed teams of up to 30</dd></div>
           <div><dt>Public sector</dt><dd>12 years designing systems</dd></div>
-          <div><dt>Team</dt><dd>Three full-time engineers</dd></div>
         </dl>
       </div>
     </div>
@@ -70,7 +68,7 @@ const schema = [
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>public-sector</b></p><h2>Systems that must last a decade</h2></div>
       <div class="about__text">
         <p data-reveal>For twelve years, alongside those product roles, I have been technical consultant on 14 government systems, 800k lines of code across them: ERP, tax administration, justice-sector case management, health and social-protection information systems, exam automation and an ERP that has run across a head office and three regional offices since 2016. They are built to be run by the client's own staff long after hand-over.</p>
-        <p class="in-note" data-reveal style="--d: 100ms">My rule there is simple: hand-over is complete when the client's staff <PenUnderline at={400}>do a real task unaided</PenUnderline>, in front of you.<span class="in-note__by" aria-hidden="true">founder</span></p>
+        <p class="in-note" data-reveal style="--d: 100ms">My rule there is simple: hand-over is complete when the client's staff <PenUnderline at={400}>do a real task unaided</PenUnderline>, in front of you.<span class="in-note__by" aria-hidden="true">Zubair</span></p>
       </div>
     </div>
   </section>
@@ -86,9 +84,9 @@ const schema = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>studio</b></p><h2>How Inherit works</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-i-work</b></p><h2>How I work</h2></div>
       <div class="about__text">
-        <p data-reveal>Inherit is founder-led and small on purpose: me, and three full-time engineers. I read every codebase, sign every read and plan, and lead every engagement. The engineers do the work. We are a studio, not an agency, and we do not pretend to be one.</p>
+        <p data-reveal>I work on my own, on purpose. I read every codebase myself, write and sign every read and plan, and do the work on every engagement. Where the client has engineers of their own, I work alongside them.</p>
         <p data-reveal style="--d: 100ms">I am based in Karachi (PKT, UTC+5): four hours ahead of Central European Time in winter, three in summer, and used to working European hours.</p>
         <p class="fact about__fact" data-reveal style="--d: 150ms">PKT = CET + 4 (winter) · CET + 3 (summer)</p>
       </div>
@@ -99,8 +97,8 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>rule</b></p><h2>The one rule</h2></div>
       <div class="about__text">
-        <p class="about__quote" data-reveal>Read before we touch. Measure before touching anything.</p>
-        <p data-reveal style="--d: 100ms">Every engagement starts read-only, and nothing changes until we know what the code does.</p>
+        <p class="about__quote" data-reveal>Read before I touch. Measure before touching anything.</p>
+        <p data-reveal style="--d: 100ms">Every engagement starts read-only, and nothing changes until I know what the code does.</p>
         <span class="in-stamp about__stamp" style="--tilt: -5deg" aria-hidden="true">Read-only<small>first, always</small></span>
       </div>
     </div>

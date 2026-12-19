@@ -22,8 +22,8 @@ metrics:
   - { value: "12", label: "years working on these systems", note: "June 2014 to today." }
   - { value: "14", label: "government systems delivered", note: "Including tax administration, law-department ERP, social security health MIS and university ERP." }
   - { value: "4", label: "offices on one ERP", note: "One ERP for a head office and three regional offices, in service since 2016." }
-takeaway: "Systems that run a business for ten years need someone who plans for year ten on day one. Our upkeep plan keeps a codebase clean and changeable long after the project ends."
-seo_title: "Government ERP systems delivered since 2014 | Inherit"
+takeaway: "Systems that run a business for ten years need someone who plans for year ten on day one. My upkeep plan keeps a codebase clean and changeable long after the project ends."
+seo_title: "Government ERP systems delivered since 2014 | Zubair Noor"
 seo_description: "Public-sector ERP, tax and case-management systems built to run for a decade and delivered since 2014. One ERP runs across 4 offices."
 published_date: 2027-01-07
 placeholders: ["loc", "stack", "team_size", "decisions[1].title", "decisions[1].text", "metrics[1].value"]
@@ -31,4 +31,4 @@ placeholders: ["loc", "stack", "team_size", "decisions[1].title", "decisions[1].
 
 Government departments need systems that keep working long after the team that built them has moved on: budgets, tax, payroll, court cases and payments across several offices. Rules change every year, and the people using the system are not software experts.
 
-Since 2014 our founder has worked as a part-time technical consultant to a software firm that held the contracts for these systems, from requirements to deployment to long-term support, including the tax administration system of a provincial revenue board, the ERP of a provincial law department, and a field-monitoring app and dashboard for a development-bank-financed education programme.
+Since 2014 I have worked as a part-time technical consultant to a software firm that held the contracts for these systems, from requirements to deployment to long-term support, including the tax administration system of a provincial revenue board, the ERP of a provincial law department, and a field-monitoring app and dashboard for a development-bank-financed education programme.

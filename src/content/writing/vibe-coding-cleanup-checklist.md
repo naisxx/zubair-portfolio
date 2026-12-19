@@ -2,7 +2,7 @@
 slug: vibe-coding-cleanup-checklist
 draft: false
 title: "Vibe-coded cleanup: count lines, pin behaviour"
-description: "Paying by lines removed rewards deleting the wrong code. The behaviour checklist we write before any AI-built codebase gets smaller."
+description: "Paying by lines removed rewards deleting the wrong code. The behaviour checklist I write before any AI-built codebase gets smaller."
 published_date: 2027-01-07
 related_case: leisure-membership-modernisation
 related_offer: codebase-cleanup
@@ -10,7 +10,7 @@ related_offer: codebase-cleanup
 
 If you pay someone to delete code, they will find code to delete. Whether it was the right code is a separate question, and the invoice doesn't ask it.
 
-That is the case against a service I sell, so it deserves a proper answer. Our codebase cleanup is priced in proportion to the reduction we deliver. A clear criticism of that model is Konstantin Klyagin's piece in SD Times, [Vibe code cleanup is measuring the wrong thing](https://sdtimes.com/vibe-coding/vibe-code-cleanup-is-measuring-the-wrong-thing/). He founded a software company that sells cleanup work too, so he has a side in this, as I do. His point still stands: counting deletions "assumes the dangerous code was the code you deleted, and that the code you kept is safe".
+That is the case against a service I sell, so it deserves a proper answer. My codebase cleanup is priced in proportion to the reduction I deliver. A clear criticism of that model is Konstantin Klyagin's piece in SD Times, [Vibe code cleanup is measuring the wrong thing](https://sdtimes.com/vibe-coding/vibe-code-cleanup-is-measuring-the-wrong-thing/). He founded a software company that sells cleanup work too, so he has a side in this, as I do. His point still stands: counting deletions "assumes the dangerous code was the code you deleted, and that the code you kept is safe".
 
 I agree with that sentence. I still think the count is worth having, as long as something else decides whether a line was allowed to go. This is how I would set that up, whoever does the work.
 
@@ -93,4 +93,4 @@ The bar for AI-written code is then the same as for any other: review, tests, a 
 
 Use the line count to measure how much went. Use the checklist to decide whether it was allowed to go. If you only have the patience for one of them, take the checklist: a large codebase that does what you expect is a better place to be than a small one that surprises you.
 
-This is how our one-week [codebase cleanup](/services/codebase-cleanup/) is set up: the checklist is written with you first, and you pay in proportion to the agreed reduction. If you would like an opinion before that, the [free codebase read](/free-read/) is 2 written pages, and it will say so if a cleanup is the wrong answer.
+This is how my one-week [codebase cleanup](/services/codebase-cleanup/) is set up: the checklist is written with you first, and you pay in proportion to the agreed reduction. If you would like an opinion before that, the [free codebase read](/free-read/) is 2 written pages, and it will say so if a cleanup is the wrong answer.

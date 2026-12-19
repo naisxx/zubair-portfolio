@@ -8,19 +8,19 @@ import { breadcrumbs, faqPage } from '../../lib/jsonld';
 import { serviceWith, offer } from '../../lib/service-ld';
 
 const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
-  { q: 'Is the plan an opinion or a guarantee?', a: 'A professional opinion, not a guarantee. It is written from the code, the tests and the history we can read, and it says what we could not check.' },
-  { q: 'Do you need our production data?', a: 'No, never. Read-only access to the repository and CI is enough. We do not copy production data.', link: { text: 'Read-only access', href: '/security/' } },
-  { q: 'Can you do the plan before a deal closes?', a: 'Yes. That is the main use. We work from read-only access to the repository, so the plan can be ready before signing. Whether the seller grants that access is between you and the seller.' },
-  { q: 'Do we have to take the hands-on takeover after the plan?', a: 'No. The plan stands on its own. You can hand it to your own team, another vendor, or ask us to run the takeover.' },
+  { q: 'Is the plan an opinion or a guarantee?', a: 'A professional opinion, not a guarantee. It is written from the code, the tests and the history I can read, and it says what I could not check.' },
+  { q: 'Do you need our production data?', a: 'No, never. Read-only access to the repository and CI is enough. I do not copy production data.', link: { text: 'Read-only access', href: '/security/' } },
+  { q: 'Can you do the plan before a deal closes?', a: 'Yes. That is the main use. I work from read-only access to the repository, so the plan can be ready before signing. Whether the seller grants that access is between you and the seller.' },
+  { q: 'Do we have to take the hands-on takeover after the plan?', a: 'No. The plan stands on its own. You can hand it to your own team, another vendor, or ask me to run the takeover.' },
   { q: 'How long does a takeover run?', a: 'As long as the plan says it needs to. The monthly fee covers a fixed scope of ownership, and you can end it with notice. The notice period is written in the proposal.' },
-  { q: 'Who does the work?', a: 'Our founder leads every engagement and writes the plan himself, with three full-time engineers doing the work alongside him.' },
+  { q: 'Who does the work?', a: 'I do, personally. I write the plan myself and lead the takeover, working alongside your own engineers where you have them.' },
   { q: 'Is the takeover plan the same as technical due diligence?', a: 'It covers the part of technical due diligence that decides what happens after the deal: what is fragile, who holds the knowledge, and what the first 90 days cost. It is not a legal, IP or security audit, and it is written as a professional opinion. For a small software acquisition, it is often the part a buyer needs first.' },
-  { q: "Our vendor won't cooperate. Can you still take over?", a: 'Yes, if you can give us read-only access to the code and the build. Without the outgoing team the plan takes longer and says more about what we could not check. Secure your repositories, build pipeline and hosting accounts in your own name first; the plan lists what is missing.' },
-  { q: 'How fast can a new team ship its first release?', a: 'It depends on the codebase and on how much the outgoing team can hand over. In a takeover our founder led, a new team shipped its first release without the previous team 45 days after first access. The plan gives you an estimate for yours.' },
+  { q: "Our vendor won't cooperate. Can you still take over?", a: 'Yes, if you can give me read-only access to the code and the build. Without the outgoing team the plan takes longer and says more about what I could not check. Secure your repositories, build pipeline and hosting accounts in your own name first; the plan lists what is missing.' },
+  { q: 'How fast can a new team ship its first release?', a: 'It depends on the codebase and on how much the outgoing team can hand over. In a takeover I led, a new team shipped its first release without the previous team 45 days after first access. The plan gives you an estimate for yours.' },
 ];
 const path = '/services/codebase-takeover/';
 const schema = [
-  serviceWith({ name: 'Codebase takeover', type: 'Software project takeover', path, description: 'A takeover plan (risks, key-person gaps, first 90 days) before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover by our team.', offers: [
+  serviceWith({ name: 'Codebase takeover', type: 'Software project takeover', path, description: 'A takeover plan (risks, key-person gaps, first 90 days) before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover led by me.', offers: [
     offer('Takeover plan', path, 'takeover', 'takeoverMax'),
     offer('Hands-on takeover', path, 'takeoverMonth', 'takeoverMonthMax'),
   ] }),
@@ -29,7 +29,7 @@ const schema = [
 ];
 ---
 <BaseLayout
-  title="Software project takeover: plan and handover | Inherit"
+  title="Software project takeover: plan and handover | Zubair Noor"
   description={`Vendor leaving, lead developer giving notice, or buying a software company? A takeover plan from ${fmt.eur(prices.takeover)}: risks, key-person gaps, first 90 days.`}
   current="/services/"
   path={path}
@@ -42,7 +42,7 @@ const schema = [
         <div>
           <p class="in-sechead__path" data-reveal>03 · codebase takeover</p>
           <h1 data-reveal style="--d: 80ms">Take over a codebase before you buy it, inherit it, or lose its team.</h1>
-          <p class="phead__sub" data-reveal style="--d: 160ms">A software project takeover for acquirers, and for companies whose vendor or lead developer is leaving. First a plan: the risks, the key-person gaps and the first 90 days. Then, if you want it, our team runs the codebase for you.</p>
+          <p class="phead__sub" data-reveal style="--d: 160ms">A software project takeover for acquirers, and for companies whose vendor or lead developer is leaving. First a plan: the risks, the key-person gaps and the first 90 days. Then, if you want it, I lead the takeover myself, alongside your engineers.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
             <a class="in-btn in-btn--secondary" href={voiceCallHref} data-placeholder="voice-call"><span class="in-btn__label">Book a 30-minute voice call</span></a>
@@ -53,9 +53,9 @@ const schema = [
         <div class="in-facts__item"><span class="in-facts__k">plan</span><PriceRange lo="takeover" hi="takeoverMax" class="in-facts__v" /></div>
         <div class="in-facts__item"><span class="in-facts__k">hands-on takeover</span><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" class="in-facts__v" /></div>
         <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">fixed fee, then monthly</span></div>
-        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo access, NDA on request</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">I need</span><span class="in-facts__v">read-only repo access, NDA on request</span></div>
       </div>
-      <p class="muted" data-reveal style="--d: 400ms; margin-top: 28px; max-width: 48em; font-size: 16px; line-height: 1.55">From takeovers our founder led: <b>45 days</b> to the first release by the new team · <b>12 releases</b> in nine months after a handover · <b>2 critical incidents</b> during a handover.</p>
+      <p class="muted" data-reveal style="--d: 400ms; margin-top: 28px; max-width: 48em; font-size: 16px; line-height: 1.55">From takeovers I led: <b>45 days</b> to the first release by the new team · <b>12 releases</b> in nine months after a handover · <b>2 critical incidents</b> during a handover.</p>
     </div>
   </section>
 
@@ -78,14 +78,14 @@ const schema = [
         <ul class="deliv deliv--3">
           <li data-reveal style="--d: 0ms"><i>01</i><b>A risk register</b><span>What is fragile, what is undocumented, and what a buyer or new owner should price in.</span></li>
           <li data-reveal style="--d: 80ms"><i>02</i><b>A key-person gap list</b><span>What only one or two people know, and how to get it written down before they leave.</span></li>
-          <li data-reveal style="--d: 160ms"><i>03</i><b>A 90-day plan</b><span>The first releases, the access to secure, the tests to add. In the order we would do them.</span></li>
+          <li data-reveal style="--d: 160ms"><i>03</i><b>A 90-day plan</b><span>The first releases, the access to secure, the tests to add. In the order I would do them.</span></li>
         </ul>
         <p class="in-sechead__path" data-reveal style="margin: 40px 0 12px">// the hands-on takeover (optional)</p>
         <ul class="deliv">
-          <li data-reveal style="--d: 0ms"><i>04</i><b>Ownership of releases</b><span>Our team builds, tests and ships on your release schedule, through your normal review process.</span></li>
+          <li data-reveal style="--d: 0ms"><i>04</i><b>Ownership of releases</b><span>I build, test and ship on your release schedule, through your normal review process.</span></li>
           <li data-reveal style="--d: 80ms"><i>05</i><b>Written knowledge</b><span>Release steps, customer-specific settings and integrations, written down so no step lives in one person's head.</span></li>
           <li data-reveal style="--d: 160ms"><i>06</i><b>Defects and small changes</b><span>Triage and fixes within the agreed scope, reported monthly.</span></li>
-          <li data-reveal style="--d: 240ms"><i>07</i><b>A clean handback</b><span>If you later build your own team, we hand over the codebase, the pipeline and the notes.</span></li>
+          <li data-reveal style="--d: 240ms"><i>07</i><b>A clean handback</b><span>If you later build your own team, I hand over the codebase, the pipeline and the notes.</span></li>
         </ul>
       </div>
     </div>
@@ -95,10 +95,10 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b></p><h2>How a software project takeover works</h2></div>
       <ol class="tl">
-        <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access. It also tells us whether we are the right people.</span></div></li>
+        <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access. It also tells me whether I am the right person.</span></div></li>
         <li data-reveal style="--d: 80ms"><span class="tl__when">after the read</span><div><b>Fixed proposal</b><span>The scope and the price of the plan, in writing.</span></div></li>
-        <li data-reveal style="--d: 160ms"><span class="tl__when">the plan</span><div><b>Read, test, write up</b><span>We read the code and the history, run what runs, and write the plan. You get a call to walk through it if you want one.</span></div></li>
-        <li data-reveal style="--d: 240ms"><span class="tl__when">optional</span><div><b>Hands-on takeover</b><span>We start with a first release alongside the outgoing team where possible, then take full ownership. Billed monthly. Once the codebase is stable, <a class="in-link" href="/services/ai-integration/">AI agents can use it</a>.</span></div></li>
+        <li data-reveal style="--d: 160ms"><span class="tl__when">the plan</span><div><b>Read, test, write up</b><span>I read the code and the history, run what runs, and write the plan. You get a call to walk through it if you want one.</span></div></li>
+        <li data-reveal style="--d: 240ms"><span class="tl__when">optional</span><div><b>Hands-on takeover</b><span>I start with a first release alongside the outgoing team where possible, then take full ownership. Billed monthly. Once the codebase is stable, <a class="in-link" href="/services/ai-integration/">AI agents can use it</a>.</span></div></li>
       </ol>
     </div>
   </section>
@@ -114,7 +114,7 @@ const schema = [
             <tr><td>Hands-on takeover</td><td><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" class="price__amt" /></td><td class="muted">Monthly, by agreed scope</td></tr>
           </tbody>
         </table>
-        <div class="price__note"><b>Plan first</b><span>The plan is priced on its own and does not commit you to the takeover. Where in the range you land depends on the size and age of the codebase, which the free read tells us.</span></div>
+        <div class="price__note"><b>Plan first</b><span>The plan is priced on its own and does not commit you to the takeover. Where in the range you land depends on the size and age of the codebase, which the free read tells me.</span></div>
         <div class="price__cur"><p class="muted mono" style="font-size: 13px">Prices in EUR, excluding VAT.</p></div>
       </div>
     </div>
@@ -124,11 +124,11 @@ const schema = [
 
   <section class="sec">
     <div class="wrap split">
-      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What we will not do</h2></div>
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>limits</b></p><h2>What I will not do</h2></div>
       <ul class="wont">
-        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Guarantee the outcome</s><span>The plan is a professional opinion. We say what we found and what we could not check.</span></div></li>
-        <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Copy your production data</s><span>We work from the code and the tests, from the read-only access you grant.</span></div></li>
-        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Sign off as your security guarantor</s><span>We note security risks we see. We do not certify that a system is secure.</span></div></li>
+        <li data-reveal style="--d: 0ms"><i aria-hidden="true">−</i><div><s>Guarantee the outcome</s><span>The plan is a professional opinion. I say what I found and what I could not check.</span></div></li>
+        <li data-reveal style="--d: 100ms"><i aria-hidden="true">−</i><div><s>Copy your production data</s><span>I work from the code and the tests, from the read-only access you grant.</span></div></li>
+        <li data-reveal style="--d: 200ms"><i aria-hidden="true">−</i><div><s>Sign off as your security guarantor</s><span>I note security risks I see. I do not certify that a system is secure.</span></div></li>
       </ul>
     </div>
   </section>

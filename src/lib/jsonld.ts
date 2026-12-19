@@ -1,34 +1,27 @@
 // JSON-LD builders (schema.org) for the SEO plan, section 5. Pages pass nodes through BaseLayout's `schema` prop;
-// the layout adds the shared Organization node to every page. All URLs derive from siteUrl in settings.ts.
+// the layout adds the shared Person node (Zubair Noor) to every page. All URLs derive from siteUrl in settings.ts.
 import { siteUrl, studio, ext } from '../settings';
 
 type Node = Record<string, unknown>;
 export const abs = (path: string) => new URL(path, siteUrl + '/').href;
-export const ids = { org: abs('/#organization'), person: abs('/#zubair'), site: abs('/#website') };
+export const ids = { person: abs('/#zubair'), site: abs('/#website') };
 
 const knowsAbout = ['legacy software', 'codebase cleanup', 'software project takeover', 'AI agents', 'Model Context Protocol'];
 // sameAs only lists real profile URLs. Until they exist, settings.ext holds '#'.
 const sameAs = () => [ext.linkedin, ext.github, ext.clutch].filter((u) => /^https?:\/\//.test(u));
 
-export function organization(): Node {
-  const s = sameAs();
-  return {
-    '@type': ['Organization', 'ProfessionalService'], '@id': ids.org, name: studio.name, url: abs('/'),
-    logo: abs('/favicon.svg'), description: 'Founder-led studio that takes over legacy and AI-built codebases and makes them clean, agent-ready, or correctly valued.',
-    founder: { '@id': ids.person }, areaServed: { '@type': 'Place', name: 'Europe, Australia and worldwide' }, knowsAbout, ...(s.length ? { sameAs: s } : {}),
-  };
-}
-
+/** The one Person node. BaseLayout adds it to every page, so every `{ '@id': ids.person }` reference resolves. */
 export function person(): Node {
   const s = sameAs();
   return {
-    '@type': 'Person', '@id': ids.person, name: 'Zubair Noor', jobTitle: 'Founder', worksFor: { '@id': ids.org }, url: abs('/about/'),
+    '@type': 'Person', '@id': ids.person, name: 'Zubair Noor', jobTitle: 'Senior software architect', url: abs('/'),
+    description: 'Senior software architect who takes over legacy and AI-built codebases and makes them clean, agent-ready, or correctly valued.',
     homeLocation: { '@type': 'Place', name: 'Karachi, Pakistan' }, knowsAbout, ...(s.length ? { sameAs: s } : {}),
   };
 }
 
 export function website(): Node {
-  return { '@type': 'WebSite', '@id': ids.site, url: abs('/'), name: studio.name, publisher: { '@id': ids.org }, inLanguage: 'en' };
+  return { '@type': 'WebSite', '@id': ids.site, url: abs('/'), name: studio.name, publisher: { '@id': ids.person }, inLanguage: 'en' };
 }
 
 /** items: [label, path]. Home is added first. Mirrors the ~/a/b crumbs. */
@@ -50,16 +43,16 @@ export function service(o: { name: string; type: string; path: string; descripti
     : { '@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: p.min, ...(p.max != null ? { maxPrice: p.max } : {}), valueAddedTaxIncluded: false };
   return {
     '@type': 'Service', '@id': abs(o.path) + '#service', name: o.name, serviceType: o.type, description: o.description, url: abs(o.path),
-    provider: { '@id': ids.org }, areaServed: { '@type': 'Place', name: 'Europe, Australia and worldwide' },
+    provider: { '@id': ids.person }, areaServed: { '@type': 'Place', name: 'Europe, Australia and worldwide' },
     ...(spec ? { offers: { '@type': 'Offer', url: abs(o.path), priceCurrency: 'EUR', priceSpecification: spec } } : {}),
   };
 }
 
-export function article(o: { headline: string; description: string; path: string; published: Date; modified?: Date; aboutPath?: string; image?: string }): Node {
+export function article(o: { headline: string; description: string; path: string; published: Date; modified?: Date; aboutPath?: string; aboutName?: string; image?: string }): Node {
   return {
     '@type': 'Article', headline: o.headline, description: o.description, url: abs(o.path), mainEntityOfPage: abs(o.path),
     datePublished: o.published.toISOString(), dateModified: (o.modified ?? o.published).toISOString(),
-    author: { '@id': ids.person }, publisher: { '@id': ids.org }, ...(o.aboutPath ? { about: { '@id': abs(o.aboutPath) + '#service' } } : {}),
+    author: { '@id': ids.person }, publisher: { '@id': ids.person }, ...(o.aboutPath ? { about: { '@type': 'Service', '@id': abs(o.aboutPath) + '#service', ...(o.aboutName ? { name: o.aboutName } : {}), url: abs(o.aboutPath) } } : {}),
     ...(o.image ? { image: o.image } : {}),
   };
 }

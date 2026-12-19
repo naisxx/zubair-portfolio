@@ -116,4 +116,4 @@ All of this is easier without a leaving date. Once a quarter, ask someone other 
 
 If you are the one inheriting the product, [the first 30 days of a takeover](/writing/software-project-takeover-first-30-days/) sets out the order I follow once the handover begins.
 
-The [legal-software takeover](/case-studies/legal-software-handover/) shows what this looks like from the incoming side. If nobody in your team can take over the product, or you want an outside view of what is at risk, our [codebase takeover](/services/codebase-takeover/) begins with a plan that lists the key-person gaps and how to get them written down before the person leaves. If time is short, begin with the [free 2-page read](/free-read/).
+The [legal-software takeover](/case-studies/legal-software-handover/) shows what this looks like from the incoming side. If nobody in your team can take over the product, or you want an outside view of what is at risk, my [codebase takeover](/services/codebase-takeover/) begins with a plan that lists the key-person gaps and how to get them written down before the person leaves. If time is short, begin with the [free 2-page read](/free-read/).

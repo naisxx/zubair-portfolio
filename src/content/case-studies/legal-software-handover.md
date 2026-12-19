@@ -22,7 +22,7 @@ metrics:
   - { value: "12", label: "releases shipped", note: "Counted from the release notes over the nine months." }
   - { value: "−25%", label: "open defects in the backlog", note: "Backlog count at handover compared with month nine, from the issue tracker." }
 takeaway: "Some codebases carry rules where a mistake is expensive: money, health, legal deadlines. Taking them over safely means finding those rules first and putting checks around them before changing anything."
-seo_title: "Legal software handover: 12 releases in 9 months | Inherit"
+seo_title: "Legal software handover: 12 releases in 9 months | Zubair Noor"
 seo_description: "Taking over a 15-year-old legal practice codebase (docketing, documents, case management): 12 releases in nine months and 25% fewer open defects."
 published_date: 2027-01-07
 placeholders: ["loc", "age_years", "stack", "team_size", "card_metric.value", "steps[1].text", "steps[2].text", "decisions[1].title", "decisions[1].text", "metrics[0].value", "metrics[0].note", "metrics[1].value", "metrics[1].label", "metrics[1].note", "body"]
@@ -32,4 +32,4 @@ A US supplier of document, docketing and case-management software for law firms 
 
 Legal software has a particular risk. The code that calculates court deadlines and tracks filings has to be right every time, and the people who understood its edge cases were moving on to other work.
 
-Our founder led the development team for nine months, from handover to a steady release rhythm.
+I led the development team for nine months, from handover to a steady release rhythm.

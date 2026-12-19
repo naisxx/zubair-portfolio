@@ -1,6 +1,6 @@
-// Single settings file: studio name, prices, links. Change a price here and every page updates.
+// Single settings file: site name, prices, links. Change a price here and every page updates.
 export const studio = {
-  name: 'Inherit', // working name
+  name: 'Zubair Noor',
   email: 'hello@[domain]',
   legalEntity: '[Legal entity name]',
   year: 2027,

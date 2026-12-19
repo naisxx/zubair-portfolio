@@ -8,7 +8,7 @@ const { band = true } = Astro.props;
     <section class="in-band" data-reveal aria-labelledby="band-title">
       <div>
         <p class="in-band__prompt" aria-hidden="true">$ git clone your-repo --read-only</p>
-        <h2 class="in-band__title" id="band-title">Send us your repo.</h2>
+        <h2 class="in-band__title" id="band-title">Send me your repo.</h2>
       </div>
       <div>
         <p class="in-band__body">Get a 2-page written read of your codebase. Read-only access, NDA on request. No call needed unless you want one.</p>
@@ -20,16 +20,16 @@ const { band = true } = Astro.props;
   <footer class="wrap">
     <div class="foot__grid" id="footer-nav">
       <div>
-        <a class="in-wordmark" href="/">Inherit<span class="in-wordmark__caret" aria-hidden="true"></span></a>
-        <p class="foot__pitch">We take over the codebases other teams left behind. Founder-led. A senior architect and three full-time engineers.</p>
+        <a class="in-wordmark" href="/">Zubair Noor<span class="in-wordmark__caret" aria-hidden="true"></span></a>
+        <p class="foot__pitch">I take over the codebases other teams left behind. Senior software architect, working on every codebase myself.</p>
         <p class="foot__pitch mono" style="font-size: 13px">Working with teams in Europe and Australia</p>
       </div>
       <div><p class="foot__h">// services</p><ul>
         <li><a href={servicesHref}>All services</a></li><li><a href="/services/ai-integration/">AI integration for legacy software</a></li><li><a href="/services/codebase-cleanup/">Codebase cleanup</a></li><li><a href="/services/codebase-takeover/">Codebase takeover</a></li><li><a href={readinessHref}>Agent-readiness assessment</a></li><li><a href="/services/upkeep/">Upkeep plan</a></li></ul></div>
       <div><p class="foot__h">// proof</p><ul>
-        <li><a href="/case-studies/">Case studies</a></li><li><a href="/#open-source">Open source</a></li><li><a href={writingHref}>Writing</a></li><li><a href={aboutHref}>About</a></li><li><a href={ext.github} data-placeholder="github">GitHub organisation</a></li><li><a href={ext.clutch} data-placeholder="clutch">Clutch profile</a></li></ul></div>
+        <li><a href="/case-studies/">Case studies</a></li><li><a href="/#open-source">Open source</a></li><li><a href={writingHref}>Writing</a></li><li><a href={aboutHref}>About</a></li><li><a href={ext.github} data-placeholder="github">GitHub</a></li><li><a href={ext.clutch} data-placeholder="clutch">Clutch profile</a></li></ul></div>
       <div><p class="foot__h">// contact</p><ul>
-        <li><a href={ext.email} data-placeholder="email">{studio.email}</a></li><li><a href={ext.linkedin} data-placeholder="linkedin">Founder on LinkedIn</a></li><li><a href={ext.voiceCall} data-placeholder="voice-call">Book a voice call</a></li><li><a href={legal.privacy}>Privacy</a> · <a href={legal.terms}>Terms</a></li><li><a href={legal.notice}>Legal notice</a> · <a href={legal.security}>Security</a></li>
+        <li><a href={ext.email} data-placeholder="email">{studio.email}</a></li><li><a href={ext.linkedin} data-placeholder="linkedin">Zubair on LinkedIn</a></li><li><a href={ext.voiceCall} data-placeholder="voice-call">Book a voice call</a></li><li><a href={legal.privacy}>Privacy</a> · <a href={legal.terms}>Terms</a></li><li><a href={legal.notice}>Legal notice</a> · <a href={legal.security}>Security</a></li>
         <li><button class="foot__theme" type="button" data-theme-toggle><span class="when-light">Switch to dark mode</span><span class="when-dark">Switch to light mode</span></button></li></ul></div>
     </div>
     <div class="foot__bar"><span>© {studio.year} {studio.legalEntity}</span></div>

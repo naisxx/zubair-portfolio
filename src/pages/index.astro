@@ -19,7 +19,6 @@ import { freeReadHref, caseHref, ext, readinessHref, prices, fmt } from '../sett
 import '../styles/syntax.css';
 import { highlightCs } from '../lib/csharp';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
-import { website, person } from '../lib/jsonld';
 
 const live = await getLiveCaseStudies();
 const featured = featuredSlugs.map((slug) => live.find((c) => c.data.slug === slug)).filter((c) => !!c);
@@ -52,11 +51,11 @@ const offers = [
 ] as const;
 ---
 <BaseLayout
-  title="Legacy and AI-built codebase takeover and cleanup | Inherit"
-  description="Founder-led studio that takes over legacy and AI-built codebases: cleanup, takeover, AI agent integration. Fixed prices in EUR. Free 2-page codebase read."
+  title="Legacy and AI-built codebase takeover and cleanup | Zubair Noor"
+  description="Zubair Noor takes over legacy and AI-built codebases: cleanup, takeover, AI agent integration. Fixed prices in EUR. Free 2-page codebase read."
   path="/"
   band={false}
-  schema={[website(), person()]}
+  schema={[]}
 >
   <CaseVtStyle slot="head" />
   <link slot="head" rel="preload" as="font" type="font/woff2" href={caveat6} crossorigin>
@@ -64,10 +63,10 @@ const offers = [
   <section class="h2x">
     <div class="wrap h2x__grid" data-reveal="pen">
       <div class="h2x__draft">
-        <p class="h2x__path">~/index.md · draft 3 · reviewed by the founder</p>
-        <h1 class="h2x__h"><span class="in-diffhead__sr">We take over the legacy and AI-built codebases other teams left behind.</span><span aria-hidden="true">We <PenStrike at={300} reveal={false}>rewrite<PenInsert text="take over" at={1100} /></PenStrike> the legacy and <span style="white-space: nowrap">AI-built</span> codebases other teams <PenUnderline at={2200} reveal={false}>left behind.</PenUnderline></span></h1>
-        <p class="h2x__sub">Founder-led: a senior architect and three full-time engineers. We make legacy and AI-built software clean, agent-ready, or correctly valued. <PenCircle at={3300} padX={16} padY={8} reveal={false} class="h2x__promise">Fixed prices, agreed in writing.</PenCircle></p>
-        <ul class="h2x__facts" aria-label="How we work">
+        <p class="h2x__path">~/index.md · draft 3 · reviewed by Zubair</p>
+        <h1 class="h2x__h"><span class="in-diffhead__sr">I take over the legacy and AI-built codebases other teams left behind.</span><span aria-hidden="true">I <PenStrike at={300} reveal={false}>rewrite<PenInsert text="take over" at={1100} /></PenStrike> the legacy and <span style="white-space: nowrap">AI-built</span> codebases other teams <PenUnderline at={2200} reveal={false}>left behind.</PenUnderline></span></h1>
+        <p class="h2x__sub">I'm Zubair Noor, a senior software architect. I make legacy and AI-built software clean, agent-ready, or correctly valued. <PenCircle at={3300} padX={16} padY={8} reveal={false} class="h2x__promise">Fixed prices, agreed in writing.</PenCircle></p>
+        <ul class="h2x__facts" aria-label="How I work">
           <li>read-only access<PenTick at={4400} /></li>
           <li>NDA on request<PenTick at={4600} /></li>
           <li>no production data<PenTick at={4800} /></li>
@@ -77,18 +76,18 @@ const offers = [
           <a class="in-link" href="#cases">See the case studies</a>
         </div>
       </div>
-      <aside class="h2x__margin" aria-label="Notes from the founder">
+      <aside class="h2x__margin" aria-label="Notes from Zubair">
         <p class="h2x__label">// review notes</p>
         <PenNote size={31} rot={-2} at={1500} dur={900}>Nobody rewrites a 15-year-old system and keeps their weekends.</PenNote>
         <PenNote size={31} rot={1.5} at={2700} dur={800}><PenArrow dir="left" at={2600} />the whole business, in two words</PenNote>
-        <PenNote size={31} rot={-1.5} at={3900} dur={900}>Price and target in writing, before we start.</PenNote>
-        <PenNote size={31} rot={2} at={5000} dur={900}>We read before we touch. Always.</PenNote>
+        <PenNote size={31} rot={-1.5} at={3900} dur={900}>Price and target in writing, before I start.</PenNote>
+        <PenNote size={31} rot={2} at={5000} dur={900}>I read before I touch. Always.</PenNote>
         <PenNote size={38} rot={-3} at={5700} dur={900} align="right">Zubair</PenNote>
       </aside>
     </div>
   </section>
 
-  <div class="in-marquee" role="group" aria-label="Stacks we work with">
+  <div class="in-marquee" role="group" aria-label="Stacks I work with">
     <div class="in-marquee__track">
       <div class="in-marquee__set">
         {stacks.map((s) => <span>{s}</span>)}
@@ -103,26 +102,26 @@ const offers = [
 
   <section class="sec sec--flush">
     <div class="wrap">
-      <SectionHead path="symptoms" meta="3 files" word="Symptoms" label="Three situations we are built for" />
-      <p class="in-sechead__dek dek-in" data-reveal>Three situations we are built for. If one of them is yours, the free read is the fastest way to find out what it would cost to fix.</p>
+      <SectionHead path="symptoms" meta="3 files" word="Symptoms" label="Three situations I am built for" />
+      <p class="in-sechead__dek dek-in" data-reveal>Three situations I am built for. If one of them is yours, the free read is the fastest way to find out what it would cost to fix.</p>
       <div class="cols3">
         <div class="prob" data-reveal style="--d: 0ms">
           <span class="prob__n">01 / legacy</span>
           <h3 class="prob__h">Your product is 15 years old and your customers want AI agents to use it.</h3>
-          <p class="prob__p">A rewrite would take years and break what works. We add an agent layer beside the code you already trust, with permissions and an audit log.</p>
+          <p class="prob__p">A rewrite would take years and break what works. I add an agent layer beside the code you already trust, with permissions and an audit log.</p>
           <a class="in-link" href="/services/ai-integration/">AI integration for legacy software</a>
         </div>
         <div class="prob" data-reveal style="--d: 120ms">
           <span class="prob__n">02 / ai-built</span>
           <span class="pen-wrap" data-reveal="pen" style="margin: -6px 0 -4px"><PenNote size={27} rot={-2} at={700} dur={900}>one week, fixed price</PenNote></span>
           <h3 class="prob__h">Your AI-built codebase grew faster than anyone can read it.</h3>
-          <p class="prob__p">Features shipped, but every change now breaks something. We shrink it, pin its behaviour with checks, and hand it back readable.</p>
+          <p class="prob__p">Features shipped, but every change now breaks something. I shrink it, pin its behaviour with checks, and hand it back readable.</p>
           <a class="in-link" href="/services/codebase-cleanup/">Codebase cleanup</a>
         </div>
         <div class="prob" data-reveal style="--d: 240ms">
           <span class="prob__n">03 / handover</span>
           <h3 class="prob__h">You are buying, inheriting or losing a codebase and don't know what it costs.</h3>
-          <p class="prob__p">A team is leaving or a deal is closing. We read the code, name the risks and the key-person gaps, and price what comes next.</p>
+          <p class="prob__p">A team is leaving or a deal is closing. I read the code, name the risks and the key-person gaps, and price what comes next.</p>
           <a class="in-link" href="/services/codebase-takeover/">Codebase takeover</a>
         </div>
       </div>
@@ -156,8 +155,8 @@ const offers = [
       <ol class="steps">
         <li class="steps__line" data-reveal="line" aria-hidden="true"></li>
         <li class="step step--key" data-reveal style="--d: 100ms"><span class="step__n">01</span><span class="step__when">week 0 · free</span><h3 class="step__h"><PenCircle at={900} padX={14} padY={10}>Free codebase read</PenCircle></h3><p class="step__p">Read-only access. A 2-page written read and an honest yes or no.</p><span class="pen-wrap" data-reveal="pen"><PenNote size={26} rot={-2} at={1500} dur={900} style="margin-top: 10px">You can stop after this one. Really.</PenNote></span></li>
-        <li class="step" data-reveal style="--d: 250ms"><span class="step__n">02</span><span class="step__when">after the read</span><h3 class="step__h">Fixed proposal</h3><p class="step__p">A scope and a price in writing, and for cleanups and builds, the result we commit to.</p></li>
-        <li class="step" data-reveal style="--d: 400ms"><span class="step__n">03</span><span class="step__when">as scoped</span><h3 class="step__h">Delivery</h3><p class="step__p">Founder-led and accountable, with three full-time engineers doing the work.</p></li>
+        <li class="step" data-reveal style="--d: 250ms"><span class="step__n">02</span><span class="step__when">after the read</span><h3 class="step__h">Fixed proposal</h3><p class="step__p">A scope and a price in writing, and for cleanups and builds, the result I commit to.</p></li>
+        <li class="step" data-reveal style="--d: 400ms"><span class="step__n">03</span><span class="step__when">as scoped</span><h3 class="step__h">Delivery</h3><p class="step__p">I do the work myself, and I answer for it.</p></li>
         <li class="step" data-reveal style="--d: 550ms"><span class="step__n">04</span><span class="step__when">on acceptance</span><h3 class="step__h">Paid on the agreed terms</h3><p class="step__p">Cleanups in proportion to the reduction. Builds when acceptance tests pass. Plans and assessments for a fixed fee.</p></li>
       </ol>
     </div>
@@ -169,7 +168,7 @@ const offers = [
         <SectionHead path="case-studies" meta={`${featured.length} files`} word="Cases" label="Case studies" />
         <a class="in-btn in-btn--secondary" href={caseHref} data-reveal><span class="in-btn__label">All case studies</span></a>
       </div>
-      <p class="in-sechead__dek dek-in" data-reveal>Real codebases our founder took over, rebuilt or kept running. Company names withheld; scale, stack and results are real.</p>
+      <p class="in-sechead__dek dek-in" data-reveal>Real codebases I took over, rebuilt or kept running. Company names withheld; scale, stack and results are real.</p>
       <div class="cards3">
         {featured.map((c, i) => <CaseCard study={c} delay={i * 120} underline={i === 0 ? 'without stopping' : undefined} />)}
       </div>
@@ -183,7 +182,7 @@ const offers = [
         <div>
           <p class="in-sechead__path" style="margin: 0">~/open-source · in progress</p>
           <h3 class="oss__name">An open-source agent layer for a legacy .NET application</h3>
-          <p style="font-size: 18px; line-height: 1.6">We are building, in public, an agent layer for an open-source legacy .NET application. AI assistants will look things up and act through permissioned tools, with every call logged. The code panel shows the pattern we use.</p>
+          <p style="font-size: 18px; line-height: 1.6">I am building, in public, an agent layer for an open-source legacy .NET application. AI assistants will look things up and act through permissioned tools, with every call logged. The code panel shows the pattern I use.</p>
         </div>
         <div class="in-code" role="img" aria-label="Illustrative code diff: orders.lookup now writes an audit log entry instead of reading the database directly">
           <div class="in-code__bar"><span>src/Agent/Tools/OrderTools.cs · illustrative</span><span>C#</span></div>
@@ -195,15 +194,15 @@ const offers = [
 
   <section class="sec" id="about">
     <div class="wrap">
-      <SectionHead path="about" meta="founder-led" word="Founder" label="About the founder, Zubair Noor" />
+      <SectionHead path="about" meta="one person" word="About" label="About Zubair Noor" />
       <div class="founder" id="founder">
         <div class="founder__text" data-reveal>
-          <p>I'm Zubair Noor, the founder of Inherit. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.</p>
+          <p>I'm Zubair Noor, a senior software architect. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued.</p>
           <p>I have worked in software for more than 16 years. Nearly nine of them were inside a group of established vertical-software businesses, where I took over five product codebases that other teams had built: health and leisure, attractions, membership, retail and legal software. I have led distributed teams of up to 30 people, and delivered remotely from Karachi for companies in the USA, the UK and Australia.</p>
           <p>For twelve years I have also been technical consultant on public-sector systems: ERP, tax administration, case management and health information systems, built to be run by the client's own staff for a decade or more. I build AI automations, workflows and agents that are in production use.</p>
-          <p>Inherit is founder-led and small on purpose. I read every codebase, sign every read and plan, and lead every engagement, with a senior architect and three full-time engineers behind me. We are a studio, not an agency.</p>
+          <p>I work on my own, on purpose. I read every codebase myself, sign every read and plan, and do the work on every engagement.</p>
           <div class="founder__foot">
-            <p class="in-note">Read before we touch. It's the first rule on every codebase.<span class="in-note__by">founder</span></p>
+            <p class="in-note">Read before I touch. It's the first rule on every codebase.<span class="in-note__by">Zubair</span></p>
             <a class="in-link" href={ext.linkedin} data-placeholder="linkedin">Zubair on LinkedIn</a>
             <a class="in-link" href="/about/">More about Zubair</a>
           </div>
@@ -215,7 +214,6 @@ const offers = [
           <div><dt>In software</dt><dd>16+ years</dd></div>
           <div><dt>Led</dt><dd>Distributed teams of up to 30</dd></div>
           <div><dt>Public sector</dt><dd>12 years designing systems</dd></div>
-          <div><dt>Team</dt><dd>Senior architect and three full-time engineers</dd></div>
         </dl>
       </div>
     </div>

@@ -8,27 +8,27 @@ import PenNote from '../../components/pen/PenNote.astro';
 import PenArrow from '../../components/pen/PenArrow.astro';
 import PenCircle from '../../components/pen/PenCircle.astro';
 import { freeReadHref, voiceCallHref, caseHref, offers } from '../../settings';
-import { breadcrumbs, faqPage, abs } from '../../lib/jsonld';
+import { breadcrumbs, faqPage, abs, ids } from '../../lib/jsonld';
 import { itemList } from '../../lib/service-ld';
 import '../../styles/services-hub.css';
 
 const faqs = [
-  { q: 'Why a free read before every service?', a: 'Because the price depends on the codebase. The read tells us its size, its weak points and whether we can help, so the proposal has a real number in it.' },
+  { q: 'Why a free read before every service?', a: 'Because the price depends on the codebase. The read tells me its size, its weak points and whether I can help, so the proposal has a real number in it.' },
   { q: 'Are the prices fixed?', a: 'Yes, once agreed in the written proposal. The ranges on this site are guides; the proposal gives the exact figure. Prices are in EUR, excluding VAT.' },
-  { q: 'Who does the work?', a: 'Our founder, Zubair Noor, leads every engagement, with three full-time engineers doing the work.' },
+  { q: 'Who does the work?', a: 'I do, personally. I lead every engagement and do the work myself.' },
   { q: 'Do you need our production data?', a: 'No, never. Read-only access to the repository and CI is enough.' },
 ];
 
 const services = (['ai-integration', 'codebase-cleanup', 'codebase-takeover', 'upkeep'] as const).map((s) => ({ id: abs(`/services/${s}/`) + '#service', name: offers[s].name, url: abs(`/services/${s}/`) }));
 const schema = [
-  { '@type': 'CollectionPage', '@id': abs('/services/') + '#page', url: abs('/services/'), name: 'Services for legacy and AI-built codebases', isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#organization') } },
-  itemList('Inherit services', services),
+  { '@type': 'CollectionPage', '@id': abs('/services/') + '#page', url: abs('/services/'), name: 'Services for legacy and AI-built codebases', isPartOf: { '@id': abs('/#website') }, about: { '@id': ids.person } },
+  itemList('Services by Zubair Noor', services),
   faqPage(faqs),
   breadcrumbs([['Services', '/services/']]),
 ];
 ---
 <BaseLayout
-  title="Services for legacy and AI-built codebases | Inherit"
+  title="Services for legacy and AI-built codebases | Zubair Noor"
   description="Four services with fixed prices for legacy and AI-built codebases, each starting with a free 2-page codebase read. Prices in EUR, for software teams in Europe and Australia."
   current="/services/"
   path="/services/"
@@ -40,7 +40,7 @@ const schema = [
       <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">~</a>/<b>services</b></nav>
       <div class="hub-hero">
         <div>
-          <h1 data-reveal style="--d: 80ms">Four ways we work on a codebase, one way to start</h1>
+          <h1 data-reveal style="--d: 80ms">Four ways I work on a codebase, one way to start</h1>
           <p class="phead__sub" data-reveal style="--d: 160ms">Every service rests on the same skill: reading an unfamiliar codebase fast and judging what it will cost to change. Each one starts with a free 2-page read, and each has a fixed price in EUR, quoted per week, per month or per project.</p>
           <div class="hero__ctas" data-reveal style="--d: 240ms">
             <a class="in-btn in-btn--primary" href={freeReadHref}><span class="in-btn__label">Request a free codebase read</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
@@ -54,8 +54,8 @@ const schema = [
       <div class="in-facts" data-reveal style="--d: 320ms">
         <div class="in-facts__item"><span class="in-facts__k">services</span><span class="in-facts__v">4 + a free read</span></div>
         <div class="in-facts__item"><span class="in-facts__k">prices</span><span class="in-facts__v">fixed, in EUR</span></div>
-        <div class="in-facts__item"><span class="in-facts__k">we need</span><span class="in-facts__v">read-only repo access</span></div>
-        <div class="in-facts__item"><span class="in-facts__k">we never take</span><span class="in-facts__v">production data</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">I need</span><span class="in-facts__v">read-only repo access</span></div>
+        <div class="in-facts__item"><span class="in-facts__k">I never take</span><span class="in-facts__v">production data</span></div>
       </div>
     </div>
   </section>
@@ -77,7 +77,7 @@ const schema = [
           <dl class="ledger__prices">
             <div class="ledger__price ledger__price--free"><dt>price</dt><dd>€0</dd></div>
           </dl>
-            <p class="ledger__terms">A 2-page written read. We take three a month.</p>
+            <p class="ledger__terms">A 2-page written read. I take three a month.</p>
           <a class="in-btn in-btn--primary in-btn--sm" href={freeReadHref}><span class="in-btn__label">How the free read works</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
           <span class="in-stamp ledger__stamp" style="--tilt: -4deg" aria-hidden="true">Read-only<small>access only</small></span>
         </li>
@@ -130,7 +130,7 @@ const schema = [
           </div>
           <div class="ledger__body">
             <p class="ledger__who">Acquirers, and companies whose vendor or lead developer is leaving.</p>
-            <ul class="hub-get"><li>A takeover plan</li><li>Then, if you want it, our team runs the code</li></ul>
+            <ul class="hub-get"><li>A takeover plan</li><li>Then, if you want it, I lead the takeover alongside your engineers</li></ul>
           </div>
           <dl class="ledger__prices">
             <div class="ledger__price"><dt>plan</dt><dd><PriceRange lo="takeover" hi="takeoverMax" /></dd></div>
@@ -143,12 +143,12 @@ const schema = [
         <li class="ledger__row" data-reveal style="--d: 320ms" id="upkeep">
           <p class="ledger__n">04</p>
           <div class="ledger__main">
-            <span class="ledger__tag">after a project with us</span>
+            <span class="ledger__tag">after a project with me</span>
             <h2 class="ledger__name"><a class="ledger__link" href="/services/upkeep/">{offers.upkeep.name}</a></h2>
             <p class="ledger__out">{offers.upkeep.out}</p>
           </div>
           <div class="ledger__body">
-            <p class="ledger__who">Teams we have already worked with.</p>
+            <p class="ledger__who">Teams I have already worked with.</p>
             <ul class="hub-get"><li>Guardrails kept current</li><li>Regression checks each month</li></ul>
           </div>
           <dl class="ledger__prices">
@@ -172,8 +172,8 @@ const schema = [
           <tbody>
             <tr><th scope="row"><a href="/services/ai-integration/">AI integration for legacy software</a></th><td data-label="for">Software vendors with products 10+ years old</td><td data-label="you get">An agent-readiness assessment, then an agent layer with permissions and an audit log</td><td data-label="price · € EUR"><PriceRange lo="ready" hi="readyMax" class="price__amt" /> assessment<br><PriceRange lo="ai" hi="aiMax" class="price__amt" /> build</td><td class="muted" data-label="paid">Assessment fixed fee; build when acceptance tests pass</td></tr>
             <tr><th scope="row"><a href="/services/codebase-cleanup/">Codebase cleanup</a></th><td data-label="for">Startups with paying users and an AI-built codebase</td><td data-label="you get">A smaller codebase with the same behaviour, plus guardrails</td><td data-label="price · € EUR"><PriceRange lo="cleanupWk" hi="cleanupLWk" class="price__amt" /><br><span class="muted">by size</span></td><td class="muted" data-label="paid">In proportion to the reduction</td></tr>
-            <tr><th scope="row"><a href="/services/codebase-takeover/">Codebase takeover</a></th><td data-label="for">Acquirers; companies whose vendor or lead developer is leaving</td><td data-label="you get">A takeover plan, then optionally our team runs the code</td><td data-label="price · € EUR"><PriceRange lo="takeover" hi="takeoverMax" class="price__amt" /> plan<br><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" class="price__amt" /> takeover</td><td class="muted" data-label="paid">Plan fixed fee; takeover monthly</td></tr>
-            <tr><th scope="row"><a href="/services/upkeep/">Upkeep plan</a></th><td data-label="for">Teams we have already worked with</td><td data-label="you get">Guardrails kept current, regression checks each month</td><td data-label="price · € EUR"><PriceRange lo="upkeep" hi="upkeepMax" class="price__amt" /></td><td class="muted" data-label="paid">Monthly</td></tr>
+            <tr><th scope="row"><a href="/services/codebase-takeover/">Codebase takeover</a></th><td data-label="for">Acquirers; companies whose vendor or lead developer is leaving</td><td data-label="you get">A takeover plan, then optionally I lead the takeover alongside your engineers</td><td data-label="price · € EUR"><PriceRange lo="takeover" hi="takeoverMax" class="price__amt" /> plan<br><PriceRange lo="takeoverMonth" hi="takeoverMonthMax" class="price__amt" /> takeover</td><td class="muted" data-label="paid">Plan fixed fee; takeover monthly</td></tr>
+            <tr><th scope="row"><a href="/services/upkeep/">Upkeep plan</a></th><td data-label="for">Teams I have already worked with</td><td data-label="you get">Guardrails kept current, regression checks each month</td><td data-label="price · € EUR"><PriceRange lo="upkeep" hi="upkeepMax" class="price__amt" /></td><td class="muted" data-label="paid">Monthly</td></tr>
           </tbody>
         </table>
       </div>
@@ -187,8 +187,8 @@ const schema = [
         <li data-reveal style="--d: 0ms"><span>Your customers want AI assistants to use your product: <a href="/services/ai-integration/">AI integration</a>.</span></li>
         <li data-reveal style="--d: 80ms"><span>Your AI-built code grew faster than anyone can read it: <a href="/services/codebase-cleanup/">codebase cleanup</a>.</span></li>
         <li data-reveal style="--d: 160ms"><span>You are buying, inheriting or losing a codebase: <a href="/services/codebase-takeover/">codebase takeover</a>.</span></li>
-        <li data-reveal style="--d: 240ms"><span>We already worked together and you want it to stay clean: <a href="/services/upkeep/">upkeep plan</a>.</span></li>
-        <li data-reveal style="--d: 320ms"><span>None of these, or more than one: <span class="pen-wrap" data-reveal="pen" style="display: inline"><PenCircle at={500} padX={12} padY={8} reveal={false}><a href={freeReadHref}>the free read decides</a></PenCircle></span>. It says which one, or that we are not the right team.</span></li>
+        <li data-reveal style="--d: 240ms"><span>We have already worked together and you want it to stay clean: <a href="/services/upkeep/">upkeep plan</a>.</span></li>
+        <li data-reveal style="--d: 320ms"><span>None of these, or more than one: <span class="pen-wrap" data-reveal="pen" style="display: inline"><PenCircle at={500} padX={12} padY={8} reveal={false}><a href={freeReadHref}>the free read decides</a></PenCircle></span>. It says which one, or that I am not the right person.</span></li>
       </ul>
     </div>
   </section>

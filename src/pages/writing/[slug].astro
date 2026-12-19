@@ -3,7 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { freeReadHref, offers, offerHref, type OfferSlug } from '../../settings';
-import { article, breadcrumbs, person } from '../../lib/jsonld';
+import { article, breadcrumbs } from '../../lib/jsonld';
 import { getLiveCaseStudies } from '../../lib/case-studies';
 
 export async function getStaticPaths() {
@@ -19,12 +19,11 @@ const path = `/writing/${d.slug}/`;
 const date = d.published_date.toISOString().slice(0, 10);
 const human = d.published_date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const schema = [
-  article({ headline: d.title, description: d.description, path, published: d.published_date, modified: d.updated_date, aboutPath: offer ? `/services/${d.related_offer}/` : undefined }),
-  person(),
+  article({ headline: d.title, description: d.description, path, published: d.published_date, modified: d.updated_date, aboutPath: offer ? `/services/${d.related_offer}/` : undefined, aboutName: offer?.name }),
   breadcrumbs([['Writing', '/writing/'], [d.title, path]]),
 ];
 ---
-<BaseLayout title={`${d.title} | Inherit`} description={d.description} current="/writing/" path={path} ogType="article" publishedTime={d.published_date} schema={schema}>
+<BaseLayout title={`${d.title} | Zubair Noor`} description={d.description} current="/writing/" path={path} ogType="article" publishedTime={d.published_date} schema={schema}>
   <section class="phead">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">~</a>/<a href="/writing/">writing</a>/<b>{d.slug}</b></nav>
