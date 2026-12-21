@@ -31,7 +31,7 @@ published_date: 2027-01-07
 placeholders: ["title", "loc", "age_years", "card_metric.value", "steps[3].text", "decisions[2].title", "decisions[2].text", "metrics[0].value", "metrics[0].note", "metrics[2].value", "metrics[2].label", "metrics[2].note", "body"]
 ---
 
-A UK supplier of membership and booking software to gyms, leisure centres and health clubs had a product that its customers ran their whole business on: memberships, class bookings, direct debits and front-desk sales. The product was old, desktop-first and deeply trusted. Customers wanted to use it from a browser, and the company wanted a product it could keep selling for another decade.
+A UK supplier of membership and booking software to gyms, leisure centres and health clubs had a product that its customers ran their whole business on: memberships, class bookings, direct debits and front-desk sales. The product was old and deeply trusted. Customers wanted to use it from a browser, and the company wanted a product it could keep selling for another decade.
 
 The risk was the usual one. A rewrite would throw away years of edge cases in billing and membership rules that no specification described. Standing still meant losing customers to newer, web-first competitors.
 

@@ -7,7 +7,7 @@ industry: Legal practice software (documents, docketing, case management)
 region: United States
 loc: "600k lines"
 age_years: "15"
-stack: [Java, Spring, SQL Server]
+stack: [SQL Server]
 team_size: "Lead + 5 engineers"
 duration: "9 months (Dec 2022 – Aug 2023)"
 card_metric: { value: "12", label: "releases shipped" }
