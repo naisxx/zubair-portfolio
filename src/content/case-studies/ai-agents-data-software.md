@@ -7,8 +7,8 @@ industry: Data quality and B2B software
 region: United States
 loc: "500k lines"
 age_years: "8"
-stack: [Python, TypeScript, an LLM API, MCP]
-team_size: "Lead + 3 engineers"
+stack: [MCP]
+team_size: "Lead + 4 engineers"
 duration: "8 months"
 card_metric: { value: "6", label: "AI workflows in production" }
 steps:
@@ -21,15 +21,15 @@ decisions:
   - { type: added, title: "Acceptance tests for agent actions", text: "Each tool has tests that run before every release." }
 metrics:
   - { value: "6", label: "AI automations, workflows and agents in production", note: "Count at the time of writing." }
-  - { value: "30%", label: "less time spent on repeated user tasks", note: "Task timings before and after rollout, on a sample of users." }
+  - { value: "30%", label: "less time spent on repeated user tasks", note: "Reduction in time spent on repeated tasks." }
 takeaway: "Customers will soon expect their software to be usable by AI agents. You don't need a new product for that. You need safe, permissioned actions on the one you have."
 seo_title: "AI agents in production on an existing data product | Zubair Noor"
-seo_description: "Six AI workflows put into production on an established B2B data product: safe, permissioned actions on the existing codebase, no rewrite."
+seo_description: "Six AI workflows in production on an established 500k-line B2B data product, built on MCP over eight months and used by customers."
 published_date: 2027-01-07
-placeholders: ["region", "loc", "age_years", "stack", "team_size", "duration", "card_metric.value", "steps[0].text", "steps[3].text", "metrics[0].value", "metrics[0].note", "metrics[1].value", "metrics[1].label", "metrics[1].note", "body"]
+placeholders: ["age_years", "team_size", "steps[0].text", "steps[2].text", "steps[3].text", "decisions[1].text", "body"]
 ---
 
-A B2B software company with an established data product wanted AI agents inside it, so that its users could hand repeated tasks to an assistant instead of clicking through the same screens every day.
+A B2B software company with an established data product wanted AI agents inside it, so that its customers could hand repeated tasks to an assistant instead of clicking through the same screens every day.
 
 The hard parts were the usual ones: a codebase that had grown over several years, data that must never leak between customers, and users who need to trust every action the agent takes.
 
