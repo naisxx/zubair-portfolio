@@ -1,0 +1,177 @@
+[
+ {
+  "w": 360,
+  "path": "/free-read/",
+  "scheme": "light",
+  "kind": "interactive",
+  "label": "hp_url",
+  "issue": "viewport",
+  "el": "input",
+  "over": 9999
+ },
+ {
+  "w": 360,
+  "path": "/free-read/",
+  "scheme": "light",
+  "kind": "interactive",
+  "label": "hp_url",
+  "issue": "clipped-x",
+  "el": "input",
+  "clip": "div.hp",
+  "over": 176
+ },
+ {
+  "w": 360,
+  "path": "/free-read/",
+  "scheme": "light",
+  "kind": "interactive",
+  "label": "hp_url",
+  "issue": "clipped-x",
+  "el": "input",
+  "clip": "div.site",
+  "over": 9999
+ },
+ {
+  "w": 360,
+  "path": "/services/ai-integration/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "offer",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 37.4
+ },
+ {
+  "w": 360,
+  "path": "/services/ai-integration/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "price · € EUR",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 91.8
+ },
+ {
+  "w": 360,
+  "path": "/services/ai-integration/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "how it is paid",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 130.9
+ },
+ {
+  "w": 360,
+  "path": "/services/codebase-takeover/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "offer",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 37.4
+ },
+ {
+  "w": 360,
+  "path": "/services/codebase-takeover/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "price · € EUR",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 91.8
+ },
+ {
+  "w": 360,
+  "path": "/services/codebase-takeover/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "how it is paid",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 130.9
+ },
+ {
+  "w": 360,
+  "path": "/services/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "service",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 52.8
+ },
+ {
+  "w": 360,
+  "path": "/services/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "you get",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 91.8
+ },
+ {
+  "w": 360,
+  "path": "/services/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "price · € EUR",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 146.2
+ },
+ {
+  "w": 360,
+  "path": "/services/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "paid",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 193
+ },
+ {
+  "w": 360,
+  "path": "/services/upkeep/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "plan",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 29.7
+ },
+ {
+  "w": 360,
+  "path": "/services/upkeep/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "price · € EUR",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 84.1
+ },
+ {
+  "w": 360,
+  "path": "/services/upkeep/",
+  "scheme": "light",
+  "kind": "text",
+  "label": "how it is paid",
+  "issue": "clipped-x",
+  "el": "th",
+  "clip": "thead",
+  "over": 123.2
+ }
+]

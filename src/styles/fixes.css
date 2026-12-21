@@ -204,8 +204,35 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
   .price__note { flex-direction: column; gap: 8px; }
 }
 
-/* Buttons never outgrow their panel: on narrow screens the label wraps and the arrow circle stays whole.
-   (bundle.css sets white-space: nowrap on the label; unchanged wherever the button already fits.) */
+/* Buttons never outgrow their panel: on narrow screens the label wraps and the arrow disc stays a true circle.
+   Single-line buttons keep their original size: label line-height 1.2 is offset by padding-block of (16px - 0.1em),
+   so 16px text still measures 48px high (header buttons 34px); the disc is fixed at 40px (header 28px) and centred. */
 html .in-btn { max-width: 100%; box-sizing: border-box; }
-html .in-btn .in-btn__label { white-space: normal; min-width: 0; line-height: 1.2; text-align: left; }
-html .in-btn .in-btn__arrow { flex: none; }
+html .in-btn .in-btn__label { white-space: normal; min-width: 0; line-height: 1.2; padding-block: calc(16px - 0.1em); text-align: left; text-wrap: balance; }
+html .in-btn--sm .in-btn__label { padding-block: calc(10px - 0.1em); }
+html .in-btn .in-btn__arrow { flex: none; align-self: center; height: 40px; }
+html .in-btn--sm .in-btn__arrow { height: 28px; }
+
+/* Price table stacked on phones: the longest amount ("EUR 4,000-8,000/month") fits down to 320px. */
+@media (max-width: 431px) { .price--stack .price__amt { font-size: min(32px, 7.4vw); } }
+
+/* Home code panel on phones: wrap long code lines instead of cutting them off; keep file name and language tag apart. */
+.in-code__bar { gap: 12px; }
+.in-code__bar > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.in-code__bar > span:last-child { flex: none; }
+@media (max-width: 640px) {
+  .in-code { font-size: 13px; }
+  .in-code__ln { grid-template-columns: 32px 16px minmax(0, 1fr); padding-right: 12px; }
+  .in-code__ln > span { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+}
+
+/* /free-read/ document mock on phones: header items wrap instead of colliding. */
+.doc__head { flex-wrap: wrap; gap: 6px 12px; }
+
+/* Phone menu CTA has its own padding (18px) and a 48px disc: same size-neutral treatment. */
+html .in-menu .in-btn .in-btn__label { padding-block: calc(18px - 0.1em); }
+html .in-menu .in-btn .in-btn__arrow { height: 44px; }
+@media (max-width: 600px) { .docstack .doc { padding: 56px 24px 60px; } }
+
+/* Home cleanup panel on phones: a little right padding so the last glyph of a wrapped code line is never shaved by the line's own clip. */
+@media (max-width: 900px) { .cl__ln { padding-right: 8px; box-sizing: border-box; } }
