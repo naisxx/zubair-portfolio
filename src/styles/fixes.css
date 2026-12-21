@@ -218,7 +218,8 @@ html .in-btn--sm .in-btn__arrow { height: 28px; }
 
 /* Home code panel on phones: wrap long code lines instead of cutting them off; keep file name and language tag apart. */
 .in-code__bar { gap: 12px; }
-.in-code__bar > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.in-code__bar > span:first-child { min-width: 0; overflow-wrap: normal; }
+@media (max-width: 400px) { .in-code__bar { flex-wrap: wrap; row-gap: 4px; font-size: 11px; letter-spacing: 0.02em; padding-inline: 14px; } .in-code__bar > span:first-child { flex: 1 1 100%; } .in-code__bar > span:last-child { margin-left: auto; } }
 .in-code__bar > span:last-child { flex: none; }
 @media (max-width: 640px) {
   .in-code { font-size: 13px; }
@@ -232,6 +233,8 @@ html .in-btn--sm .in-btn__arrow { height: 28px; }
 /* Phone menu CTA has its own padding (18px) and a 48px disc: same size-neutral treatment. */
 html .in-menu .in-btn .in-btn__label { padding-block: calc(18px - 0.1em); }
 html .in-menu .in-btn .in-btn__arrow { height: 44px; }
+/* Stickers overhang the top-right and bottom-left corners: give the mock room so header and signature stay readable at every width. */
+.docstack .doc { padding: 60px 36px 64px; }
 @media (max-width: 600px) { .docstack .doc { padding: 56px 24px 60px; } }
 
 /* Home cleanup panel on phones: a little right padding so the last glyph of a wrapped code line is never shaved by the line's own clip. */
