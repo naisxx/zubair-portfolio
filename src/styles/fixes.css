@@ -181,3 +181,25 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
   .in-header__end > .in-btn { display: none; }
   .in-nav a { padding-left: 10px; padding-right: 10px; }
 }
+
+/* Bullet lists: the arrow column must not be a grid column. As a grid, every bare text run and every inline link
+   inside an <li> became its own grid item and auto-placed into the 32px arrow column (broke /services/upkeep/).
+   A block <li> with left padding and an absolutely placed arrow looks the same and lets copy mix text, links,
+   <strong>, <code> and <em> freely. Same box metrics as before: 32px indent, 20px vertical padding. */
+.bullets li { display: block; position: relative; padding-left: 32px; }
+.bullets li::before { position: absolute; left: 0; top: 20px; }
+/* Links inside a bullet: keep the trailing arrow glued to the last word so it never wraps onto its own line. */
+.bullets .in-link::after { content: "\00a0→"; }
+
+/* Facts strip on case studies: long values (stack, dates) were forced onto one line and clipped at 360px.
+   Let them wrap on phones; desktop and tablet keep the single-line values. */
+@media (max-width: 640px) {
+  .in-facts__v { white-space: normal; }
+  .in-facts__item { max-width: 100%; box-sizing: border-box; }
+}
+
+/* Price note: on phones the nowrap lead-in ("Scope sets price") left the sentence a ~45px column and pushed
+   the box 2px past the viewport on the AI integration page. Stack lead-in above the sentence. */
+@media (max-width: 640px) {
+  .price__note { flex-direction: column; gap: 8px; }
+}
