@@ -1,0 +1,1594 @@
+[
+ {
+  "w": 320,
+  "u": "/about/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/about/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 48
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 48
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 48
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 48
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 48
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 48
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/free-read/thanks/",
+  "el": "in-btn in-btn--secondary \"Read a case study meanwhile\"",
+  "panel": "DIV.formcard",
+  "level": "HARD(padding box)",
+  "over": 17
+ },
+ {
+  "w": 320,
+  "u": "/legal/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/legal/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/privacy/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/privacy/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/security/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/security/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/services/ai-integration/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/services/ai-integration/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/services/codebase-cleanup/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/services/codebase-cleanup/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/services/codebase-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/services/codebase-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/services/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/services/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/services/upkeep/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/services/upkeep/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/terms/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/terms/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/writing/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/writing/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/writing/lead-developer-leaving-knowledge-transfer/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/writing/lead-developer-leaving-knowledge-transfer/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/writing/mcp-server-legacy-application-permissions/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/writing/mcp-server-legacy-application-permissions/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/writing/software-project-takeover-first-30-days/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/writing/software-project-takeover-first-30-days/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 320,
+  "u": "/writing/vibe-coding-cleanup-checklist/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 52
+ },
+ {
+  "w": 320,
+  "u": "/writing/vibe-coding-cleanup-checklist/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/about/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/about/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 24
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 24
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 24
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 24
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 24
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 24
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/free-read/thanks/",
+  "el": "in-btn in-btn--secondary \"Read a case study meanwhile\"",
+  "panel": "DIV.formcard",
+  "level": "soft(content box)",
+  "over": 21
+ },
+ {
+  "w": 344,
+  "u": "/legal/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/legal/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/privacy/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/privacy/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/security/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/security/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/services/ai-integration/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/services/ai-integration/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/services/codebase-cleanup/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/services/codebase-cleanup/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/services/codebase-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/services/codebase-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/services/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/services/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/services/upkeep/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/services/upkeep/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/terms/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/terms/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/writing/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/writing/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/writing/lead-developer-leaving-knowledge-transfer/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/writing/lead-developer-leaving-knowledge-transfer/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/writing/mcp-server-legacy-application-permissions/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/writing/mcp-server-legacy-application-permissions/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/writing/software-project-takeover-first-30-days/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/writing/software-project-takeover-first-30-days/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 344,
+  "u": "/writing/vibe-coding-cleanup-checklist/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 28
+ },
+ {
+  "w": 344,
+  "u": "/writing/vibe-coding-cleanup-checklist/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "viewport",
+  "level": "HARD",
+  "over": 0
+ },
+ {
+  "w": 360,
+  "u": "/about/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 8
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 8
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 8
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 8
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 8
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "HARD(padding box)",
+  "over": 8
+ },
+ {
+  "w": 360,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/free-read/thanks/",
+  "el": "in-btn in-btn--secondary \"Read a case study meanwhile\"",
+  "panel": "DIV.formcard",
+  "level": "soft(content box)",
+  "over": 5
+ },
+ {
+  "w": 360,
+  "u": "/legal/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/privacy/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/security/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/services/ai-integration/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/services/codebase-cleanup/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/services/codebase-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/services/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/services/upkeep/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/terms/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/writing/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/writing/lead-developer-leaving-knowledge-transfer/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/writing/mcp-server-legacy-application-permissions/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/writing/software-project-takeover-first-30-days/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 360,
+  "u": "/writing/vibe-coding-cleanup-checklist/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "HARD(padding box)",
+  "over": 12
+ },
+ {
+  "w": 375,
+  "u": "/about/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 21
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 21
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 21
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 21
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 21
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 21
+ },
+ {
+  "w": 375,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/legal/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/privacy/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/security/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/services/ai-integration/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/services/codebase-cleanup/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/services/codebase-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/services/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/services/upkeep/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/terms/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/writing/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/writing/lead-developer-leaving-knowledge-transfer/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/writing/mcp-server-legacy-application-permissions/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/writing/software-project-takeover-first-30-days/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 375,
+  "u": "/writing/vibe-coding-cleanup-checklist/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 29
+ },
+ {
+  "w": 390,
+  "u": "/about/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 6
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/ai-agents-data-software/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 6
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/attractions-venue-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 6
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/legal-software-handover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 6
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/leisure-booking/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 6
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/leisure-membership-modernisation/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "DIV.takeaway",
+  "level": "soft(content box)",
+  "over": 6
+ },
+ {
+  "w": 390,
+  "u": "/case-studies/public-sector-erp-longevity/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/legal/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/privacy/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/security/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/services/ai-integration/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/services/codebase-cleanup/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/services/codebase-takeover/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/services/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/services/upkeep/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/terms/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/writing/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/writing/lead-developer-leaving-knowledge-transfer/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/writing/mcp-server-legacy-application-permissions/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/writing/software-project-takeover-first-30-days/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ },
+ {
+  "w": 390,
+  "u": "/writing/vibe-coding-cleanup-checklist/",
+  "el": "in-btn in-btn--primary \"Request a free codebase read→\"",
+  "panel": "SECTION.in-band",
+  "level": "soft(content box)",
+  "over": 14
+ }
+]

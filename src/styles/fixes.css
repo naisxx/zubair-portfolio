@@ -203,3 +203,9 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 @media (max-width: 640px) {
   .price__note { flex-direction: column; gap: 8px; }
 }
+
+/* Buttons never outgrow their panel: on narrow screens the label wraps and the arrow circle stays whole.
+   (bundle.css sets white-space: nowrap on the label; unchanged wherever the button already fits.) */
+html .in-btn { max-width: 100%; box-sizing: border-box; }
+html .in-btn .in-btn__label { white-space: normal; min-width: 0; line-height: 1.2; text-align: left; }
+html .in-btn .in-btn__arrow { flex: none; }
