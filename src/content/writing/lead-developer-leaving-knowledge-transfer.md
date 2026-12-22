@@ -3,7 +3,7 @@ slug: lead-developer-leaving-knowledge-transfer
 draft: false
 title: "Your lead developer is leaving: what to capture"
 description: "Notice periods end before the knowledge is written down. What to capture first, and how to test that someone else can release."
-published_date: 2027-01-07
+published_date: 2026-12-21
 related_case: legal-software-handover
 related_offer: codebase-takeover
 ---

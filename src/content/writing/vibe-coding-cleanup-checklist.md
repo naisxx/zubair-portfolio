@@ -3,7 +3,7 @@ slug: vibe-coding-cleanup-checklist
 draft: false
 title: "Vibe-coded cleanup: count lines, pin behaviour"
 description: "Paying by lines removed rewards deleting the wrong code. The behaviour checklist I write before any AI-built codebase gets smaller."
-published_date: 2027-01-07
+published_date: 2026-12-21
 related_case: leisure-membership-modernisation
 related_offer: codebase-cleanup
 ---

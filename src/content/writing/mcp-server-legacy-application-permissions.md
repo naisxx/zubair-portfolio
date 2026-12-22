@@ -3,7 +3,7 @@ slug: mcp-server-legacy-application-permissions
 draft: false
 title: "MCP on an old product is a permissions problem"
 description: "Putting AI agents on a 15-year-old product is mostly about who may do what. Read-only first, then scoped writes, every call logged."
-published_date: 2027-01-07
+published_date: 2026-12-21
 related_case: ai-agents-data-software
 related_offer: ai-integration
 ---

@@ -3,7 +3,7 @@ slug: software-project-takeover-first-30-days
 draft: false
 title: "First 30 days of taking over a software project"
 description: "Read before touching, find what only the old team knows, ship alongside them, then own it. A week-by-week order for the first 30 days of a takeover."
-published_date: 2027-01-07
+published_date: 2026-12-21
 related_case: attractions-venue-takeover
 related_offer: codebase-takeover
 ---
