@@ -125,7 +125,8 @@ if (form) {
     let url = buildMailto(form.dataset.mailto || '', subject, details);
     const long = url.length > MAX_URL;
     if (long) url = buildMailto(form.dataset.mailto || '', subject, LONG_BODY);
-    thanks.querySelector('[data-first-name]')!.textContent = v.name.trim().split(/\s+/)[0] || 'there';
+    const first = v.name.trim().split(/\s+/)[0] || 'there';
+    thanks.querySelector('[data-first-name]')!.textContent = first.length > 30 ? first.slice(0, 30) + '…' : first;
     thanks.querySelector<HTMLElement>('[data-note-short]')!.hidden = long;
     thanks.querySelector<HTMLElement>('[data-note-long]')!.hidden = !long;
     fallback.hidden = true;
