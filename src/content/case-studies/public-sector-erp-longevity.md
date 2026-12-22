@@ -27,7 +27,7 @@ seo_title: "Government ERP systems worked on since 2014 | Zubair Noor"
 seo_description: "Public-sector ERP, tax and case-management systems, worked on since 2014 as technical consultant to a software firm. One ERP runs across 4 offices."
 summary: "Since June 2014 I have been technical consultant to a software firm on 14 government systems in Pakistan, 800k lines of code across them, with a team of 6 engineers. One ERP has run across a head office and three regional offices since 2016."
 published_date: 2026-12-21
-last_updated: 2026-12-22
+last_updated: 2026-12-21
 placeholders: ["stack"]
 ---
 

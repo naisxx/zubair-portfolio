@@ -29,7 +29,7 @@ seo_title: "Leisure membership software rebuilt for the web | Zubair Noor"
 seo_description: "A 12-year-old leisure membership platform rebuilt for the web while the old one kept shipping. 300 operators; business rules kept, not rewritten."
 summary: "I spent four years and four months on a 12-year-old, 650k-line UK leisure membership platform used by 300 operators, from the core product to owning its business layer to leading the next-generation build for the web. The business rules were exposed through an API, not rewritten, and 80% of the business layer was covered by automated tests."
 published_date: 2026-12-21
-last_updated: 2026-12-22
+last_updated: 2026-12-21
 placeholders: ["team_size", "steps[3].text", "decisions[2].title", "decisions[2].text", "body"]
 ---
 
