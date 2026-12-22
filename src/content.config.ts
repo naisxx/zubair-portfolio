@@ -34,7 +34,7 @@ const caseStudies = defineCollection({
   }),
 });
 
-// Long write-ups (1,200-1,800 words, one per case study or open-source project). Empty until the first one is approved: no placeholder posts.
+// Long write-ups (1,200-1,800 words, one per case study). Empty until the first one is approved: no placeholder posts.
 const writing = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/writing' }),
   schema: z.object({

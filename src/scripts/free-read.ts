@@ -67,14 +67,51 @@ if (form) {
     if (t.name === 'need') setError('need', '');
   });
 
-  // Plain-text body: one "Label: value" line per answered field, CRLF line breaks (what mail programs expect in mailto: URLs).
-  const labels: Record<string, string> = { name: 'Name', email: 'Work email', company: 'Company', website: 'Website', role: 'Role', country: 'Country', need: 'What do you need?', what: 'What the codebase does', size: 'Approximate size', stack: 'Main stack', host: 'Repository host', why: 'What prompted this now?', nda: 'NDA before access', consent: 'Privacy policy' };
-  const display = (k: string, val: string) => (k === 'nda' ? 'Yes, please' : k === 'consent' ? 'Agreed' : val.replace(/\r?\n/g, ' '));
-  const buildMailto = (to: string, v: Values) => {
-    const lines = fieldNames.filter((k) => v[k].trim()).map((k) => `${labels[k]}: ${display(k, v[k].trim())}`);
-    const subject = `Free codebase read: ${v.company.trim()}`;
-    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+  // Compact plain-text body. The consent line comes first so truncation can never cut it. Empty fields are skipped.
+  // Textarea line breaks are kept as CRLF (what mail programs expect in mailto: URLs).
+  const labels: Record<string, string> = { name: 'Name', email: 'Email', company: 'Company', website: 'Site', role: 'Role', country: 'Country', need: 'Need', what: 'Codebase', size: 'Size', stack: 'Stack', host: 'Host', why: 'Why now', nda: 'NDA' };
+  const MAX_URL = 2000;
+  const crlf = (t: string) => t.replace(/\r\n|\r|\n/g, '\r\n');
+  const display = (k: string, val: string) => (k === 'nda' ? 'yes' : crlf(val));
+  const buildDetails = (v: Values) => {
+    const lines = ['Privacy policy: agreed'];
+    for (const k of fieldNames) {
+      if (k === 'consent' || !v[k].trim()) continue;
+      const val = display(k, v[k].trim());
+      lines.push(val.includes('\r\n') ? `${labels[k]}:\r\n${val}` : `${labels[k]}: ${val}`);
+    }
+    return lines.join('\r\n');
   };
+  const buildMailto = (to: string, subject: string, body: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const LONG_BODY = 'Details pasted below (copied from the form).\r\n\r\n';
+
+  const thanks = document.querySelector<HTMLElement>('[data-thanks]')!;
+  const copyBtn = thanks.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const copyLabel = thanks.querySelector<HTMLElement>('[data-copy-label]')!;
+  const copyStatus = thanks.querySelector<HTMLElement>('[data-copy-status]')!;
+  const fallback = thanks.querySelector<HTMLElement>('[data-copy-fallback]')!;
+  const copyText = thanks.querySelector<HTMLTextAreaElement>('[data-copy-text]')!;
+  let copyTimer: number | undefined;
+  const flash = (ok: boolean) => {
+    clearTimeout(copyTimer);
+    copyLabel.textContent = ok ? 'Copied' : 'Copy details';
+    copyStatus.textContent = ok ? 'Copied to clipboard.' : 'Could not copy. Select the text below and copy it.';
+    if (ok) copyTimer = window.setTimeout(() => { copyLabel.textContent = 'Copy details'; copyStatus.textContent = ''; }, 3000);
+  };
+  const doCopy = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(copyText.value);
+      fallback.hidden = true;
+      flash(true);
+    } catch {
+      fallback.hidden = false;
+      copyText.focus();
+      copyText.select();
+      flash(false);
+    }
+  };
+  copyBtn.addEventListener('click', doCopy);
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -82,10 +119,18 @@ if (form) {
     const errs = validate(v);
     showErrors(errs);
     if (Object.keys(errs).length) return;
-    const url = buildMailto(form.dataset.mailto || '', v);
-    const thanks = document.querySelector<HTMLElement>('[data-thanks]')!;
+    const subject = `Free codebase read: ${v.company.trim()}`;
+    const details = buildDetails(v);
+    copyText.value = `Subject: ${subject}\r\n\r\n${details}`;
+    let url = buildMailto(form.dataset.mailto || '', subject, details);
+    const long = url.length > MAX_URL;
+    if (long) url = buildMailto(form.dataset.mailto || '', subject, LONG_BODY);
     thanks.querySelector('[data-first-name]')!.textContent = v.name.trim().split(/\s+/)[0] || 'there';
-    document.querySelector<HTMLElement>('[data-form-pane]')!.hidden = true;
+    thanks.querySelector<HTMLElement>('[data-note-short]')!.hidden = long;
+    thanks.querySelector<HTMLElement>('[data-note-long]')!.hidden = !long;
+    fallback.hidden = true;
+    copyLabel.textContent = 'Copy details';
+    copyStatus.textContent = '';
     thanks.hidden = false;
     thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
     thanks.focus({ preventScroll: true });

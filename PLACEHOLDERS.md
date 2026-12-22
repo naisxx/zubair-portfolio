@@ -240,8 +240,8 @@ Pen-note copy was built exactly as in the design and must be approved or edited 
 
 - **"deleted within 30 days"** (band body): conflicts with `/security/` Deletion, which says "deleted [retention period to confirm] after the read", and with `/privacy/` ("[retention period to confirm]"). No page commits to 30 days. Needs a decision, then all pages must match.
 - **"under NDA"** (hero pill, band, band promise row): consistent with `/security/`, `/privacy/`, `/terms/` and the free-read page, which all say work is under NDA. BUT the NDA text does not exist yet (`/security/#nda`: "[standard NDA text pending review]", "[NDA term]").
-- **Thanks page** (`/free-read/thanks/`): INH-5 QA removed its NDA and confirmation-email promise. It now says "I will reply by personal email... No confirmation email is sent automatically." It does not mention the NDA. The free-read page step 02 still says we reply "with read-only access instructions and the NDA", and the band says "No call needed"; neither is contradicted by thanks, but the thanks page is silent on the NDA while every other page promises it.
-- **"2-page written read in 5 working days"** (band body; also the design's step 01 text, which was not added to Home): no live page states a 5-day turnaround (INH-5 QA removed time promises; `/free-read/thanks/` makes none). Confirm before using it.
+- **After-submit note** (on `/free-read/`; the separate thanks page was deleted when the form moved to a mailto): it says "I will reply by personal email" and makes no NDA or confirmation-email promise. Free-read step 02 says I reply "with read-only access instructions and, if you asked, an NDA", and the band says "No call needed"; neither is contradicted by the note.
+- **"2-page written read in 5 working days"** (band body; also the design's step 01 text, which was not added to Home): no live page states a 5-day turnaround (INH-5 QA removed time promises; the free-read page says "turnaround agreed in the reply"). Confirm before using it.
 
 ## SEO infrastructure (INH-25 stage 1)
 

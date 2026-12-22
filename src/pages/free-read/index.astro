@@ -93,6 +93,19 @@ const schema = [
   <section class="sec" id="form">
     <div class="wrap fr-grid">
       <div class="formcard" data-reveal>
+        <div class="thanks" role="status" tabindex="-1" hidden data-thanks>
+          <div class="thanks__tick" aria-hidden="true">✓</div>
+          <p class="in-sechead__path">~/<b>request</b> · email ready</p>
+          <h2 style="font: 600 40px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 8px 0 16px">One more step, <span data-first-name>there</span>.</h2>
+          <p style="font-size: 19px; line-height: 1.6; max-width: 34em" data-note-short>Your email app should open with the details filled in. Press send and I will reply by personal email. Nothing opened? Copy the details and paste them into an email to <a class="in-link" href={mailTo}>{studio.email}</a>.</p>
+          <p style="font-size: 19px; line-height: 1.6; max-width: 34em" data-note-long hidden>Your request is too long to fill in automatically. Copy the details and paste them into the email that opened, or into a new one to <a class="in-link" href={mailTo}>{studio.email}</a>.</p>
+          <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 24px">
+            <button class="in-btn in-btn--secondary" type="button" data-copy><span class="in-btn__label" data-copy-label>Copy details</span></button>
+            <span class="muted" data-copy-status role="status" style="font-size: 15px"></span>
+          </div>
+          <label class="in-field" data-copy-fallback hidden style="margin-top: 16px"><span class="in-field__label">Select and copy this text</span><textarea class="in-field__input in-field__input--area" readonly rows="8" data-copy-text></textarea></label>
+          <p class="muted" style="font-size: 15px; margin-top: 20px">Your answers are still in the form below.</p>
+        </div>
         <div data-form-pane>
           <p class="in-sechead__path">~/<b>request</b> · about 10 minutes</p>
           <h2 style="font: 600 36px/1.1 var(--font-sans); letter-spacing: -0.02em; margin-bottom: 36px">Request your free read</h2>
@@ -134,15 +147,6 @@ const schema = [
               <button class="in-btn in-btn--primary" type="submit" data-submit><span class="in-btn__label" data-submit-label>Open email to send</span><span class="in-btn__arrow" aria-hidden="true">→</span></button>
             </div>
           </form>
-        </div>
-        <div class="thanks" role="status" tabindex="-1" hidden data-thanks>
-          <div class="thanks__tick" aria-hidden="true">✓</div>
-          <p class="in-sechead__path">~/<b>request</b> · email ready</p>
-          <h2 style="font: 600 40px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 8px 0 16px">One more step, <span data-first-name>there</span>.</h2>
-          <p style="font-size: 19px; line-height: 1.6; max-width: 34em">Your email app should open with the details filled in. Press send and I will reply by personal email with the next steps. If nothing opened, email me at <a class="in-link" href={mailTo}>{studio.email}</a>.</p>
-          <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 36px">
-            <a class="in-btn in-btn--secondary" href="/case-studies/"><span class="in-btn__label">Read a case study meanwhile</span></a>
-          </div>
         </div>
       </div>
       <aside class="fr-side" data-reveal style="--d: 150ms" aria-label="How your code is handled">
