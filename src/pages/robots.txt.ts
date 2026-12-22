@@ -11,5 +11,5 @@ const searchBots = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexit
 const group = (bots: string[], rule: string) => bots.map((b) => `User-agent: ${b}\n${rule}: /\n`).join('\n');
 
 export const GET: APIRoute = () => new Response(
-  `User-agent: *\nAllow: /\n\n# AI search and user-triggered crawlers: allowed.\n${group(searchBots, 'Allow')}\n# AI training crawlers: ${training === 'Allow' ? 'allowed' : 'blocked'}. Switch them all in one place (the \`training\` constant in src/pages/robots.txt.ts).\n${group(trainingBots, training)}\nSitemap: ${siteUrl}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\n\n# AI search and user-triggered crawlers: allowed.\n${group(searchBots, 'Allow')}\n# AI training crawlers: ${training === 'Allow' ? 'allowed' : 'blocked'}.\n${group(trainingBots, training)}\nSitemap: ${siteUrl}/sitemap.xml\n`,
   { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -27,7 +27,7 @@ metrics:
 takeaway: "Most legacy products don't need a rewrite to work with modern clients, and now AI agents. They need their business rules made safe to call. That is what my AI-integration work does: an agent layer on top of the rules you already trust."
 seo_title: "Leisure membership software rebuilt for the web | Zubair Noor"
 seo_description: "A 12-year-old leisure membership platform rebuilt for the web while the old one kept shipping. 300 operators; business rules kept, not rewritten."
-published_date: 2027-01-07
+published_date: 2026-12-21
 last_updated: 2026-12-21
 placeholders: ["team_size", "steps[3].text", "decisions[2].title", "decisions[2].text", "body"]
 ---

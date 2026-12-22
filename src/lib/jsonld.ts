@@ -8,7 +8,7 @@ export const ids = { person: abs('/#zubair'), site: abs('/#website') };
 
 const knowsAbout = ['legacy software', 'codebase cleanup', 'software project takeover', 'AI agents', 'Model Context Protocol'];
 // sameAs only lists real profile URLs. Until they exist, settings.ext holds '#'.
-const sameAs = () => [ext.linkedin, ext.github, ext.clutch].filter((u) => /^https?:\/\//.test(u));
+const sameAs = () => [ext.linkedin, ext.github, ext.clutch, ext.devto].filter((u) => /^https?:\/\//.test(u));
 
 /** The four built services, by @id. Each Service node lives on its own /services/<slug>/ page, so the ids resolve across the site. */
 const offerCatalog = (): Node => ({

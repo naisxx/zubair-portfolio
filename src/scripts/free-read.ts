@@ -126,7 +126,9 @@ if (form) {
     const long = url.length > MAX_URL;
     if (long) url = buildMailto(form.dataset.mailto || '', subject, LONG_BODY);
     const first = v.name.trim().split(/\s+/)[0] || 'there';
-    thanks.querySelector('[data-first-name]')!.textContent = first.length > 30 ? first.slice(0, 30) + '…' : first;
+    const cut = first.length > 30;
+    thanks.querySelector('[data-first-name]')!.textContent = cut ? first.slice(0, 30) + '…' : first;
+    thanks.querySelector<HTMLElement>('[data-stop]')!.hidden = cut; // the ellipsis already ends the heading
     thanks.querySelector<HTMLElement>('[data-note-short]')!.hidden = long;
     thanks.querySelector<HTMLElement>('[data-note-long]')!.hidden = !long;
     fallback.hidden = true;

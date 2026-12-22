@@ -25,7 +25,7 @@ metrics:
 takeaway: "Customers will soon expect their software to be usable by AI agents. You don't need a new product for that. You need safe, permissioned actions on the one you have."
 seo_title: "AI agents in production on an existing data product | Zubair Noor"
 seo_description: "Six AI workflows in production on an established 500k-line B2B data product, built on MCP over eight months and used by customers."
-published_date: 2027-01-07
+published_date: 2026-12-21
 last_updated: 2026-12-21
 placeholders: ["age_years", "team_size", "steps[0].text", "steps[2].text", "steps[3].text", "decisions[1].text", "body"]
 ---

@@ -85,5 +85,5 @@ export const writingHref = '/writing/';
 export const legal = { privacy: '/privacy/', terms: '/terms/', notice: '/legal/', security: '/security/', nda: '/security/#nda' };
 // External profiles that do not exist yet. Each renders href="#" plus data-placeholder="<key>"; listed in PLACEHOLDERS.md and
 // the only bare "#" links qa/links.mjs accepts.
-export const ext = { github: '#', clutch: '#', linkedin: '#', voiceCall: '#', email: '#' };
+export const ext = { github: '#', clutch: '#', devto: '#', linkedin: '#', voiceCall: '#', email: '#' };
 export const voiceCallHref = ext.voiceCall; // TODO: scheduler URL (voice only, 30 minutes)
