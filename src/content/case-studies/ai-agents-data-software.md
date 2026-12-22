@@ -8,7 +8,7 @@ region: United States
 loc: "500k lines"
 age_years: "8"
 stack: [MCP]
-team_size: "Lead + 4 engineers"
+team_size: "Lead + 1 engineer"
 duration: "8 months"
 card_metric: { value: "6", label: "AI workflows in production" }
 steps:
@@ -25,9 +25,10 @@ metrics:
 takeaway: "Customers will soon expect their software to be usable by AI agents. You don't need a new product for that. You need safe, permissioned actions on the one you have."
 seo_title: "AI agents in production on an existing data product | Zubair Noor"
 seo_description: "Six AI workflows in production on an established 500k-line B2B data product, built on MCP over eight months and used by customers."
+summary: "I designed and led an eight-month project that put 6 AI workflows into production inside an established 500k-line B2B data product in the United States, built on MCP. The product's customers use the agents, and time spent on repeated user tasks fell by 30%."
 published_date: 2026-12-21
-last_updated: 2026-12-21
-placeholders: ["age_years", "team_size", "steps[0].text", "steps[2].text", "steps[3].text", "decisions[1].text", "body"]
+last_updated: 2026-12-22
+placeholders: ["age_years", "steps[0].text", "steps[2].text", "steps[3].text", "decisions[1].text", "body"]
 ---
 
 A B2B software company with an established data product wanted AI agents inside it, so that its customers could hand repeated tasks to an assistant instead of clicking through the same screens every day.

@@ -3,15 +3,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PenFilter from '../components/pen/PenFilter.astro';
 import PenNote from '../components/pen/PenNote.astro';
 import PenUnderline from '../components/pen/PenUnderline.astro';
-import { freeReadHref, ext } from '../settings';
-import { breadcrumbs, abs, ids } from '../lib/jsonld';
+import { freeReadHref, ext, caseHref } from '../settings';
+import Faq from '../components/Faq.astro';
+import { breadcrumbs, faqPage, abs, ids } from '../lib/jsonld';
 import '../styles/about.css';
 
 // D13 gate: degrees and the PSEB registration stay off the page, and out of the JSON-LD, until Zubair confirms.
 const showEducation = false;
 
+const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
+  { q: 'Who is Zubair Noor?', a: "I'm Zubair Noor, an independent senior software architect. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued. I have worked in software for more than 16 years, nearly nine of them inside a group of established vertical-software businesses, and I work under my own name from Karachi." },
+  { q: 'Do you work alone or with a team?', a: 'Alone, on purpose. I read every codebase myself, write and sign every read and plan, and do the work on every engagement. In a takeover I lead the work alongside your own engineers. There is no studio, agency or subcontractor behind me. The distributed teams of up to 30 people that I have led were in past roles.' },
+  { q: 'What kinds of codebases have you taken over?', a: "Five product codebases built by other teams and already in customers' hands: health and leisure, attractions, membership, retail and legal software. The published case studies cover products 10 to 15 years old with 500k to 650k lines of code. Since 2014 I have also been technical consultant on 14 government systems, with 800k lines of code across them.", link: { text: 'published case studies', href: caseHref } },
+  { q: 'Where are you based, and which hours do you work?', a: 'Karachi, Pakistan (PKT, UTC+5). That is four hours ahead of Central European Time in winter and three in summer, and I am used to working European hours. Sydney is five to six hours ahead of me, depending on the season. I have delivered remotely for companies in the USA, the UK and Australia.' },
+  { q: 'Do you only work with companies in Europe and Australia?', a: 'No. My focus is software teams in Europe and Australia, and work from anywhere else is welcome. Prices are in EUR, excluding VAT. The work runs in writing and on voice calls, from read-only access that you grant, so what matters most is a few shared working hours each day.' },
+  { q: 'Which languages and stacks do you work in?', a: 'Mostly C# and .NET with SQL Server, and TypeScript with Angular or React, on Azure and AWS. I also work in Java with Oracle, PHP with MySQL, Python with Django, Node.js with MongoDB, Visual Basic and older ASP.NET Web Forms, with PostgreSQL, Docker and native Android, and I build AI agents on MCP. Each case study lists the stack of that project. For a free read, the language matters less than what the product does and how it is tested.' },
+];
+
 const schema = [
   { '@type': 'ProfilePage', '@id': abs('/about/') + '#page', url: abs('/about/'), name: 'About Zubair Noor, senior software architect', isPartOf: { '@id': ids.site }, mainEntity: { '@id': ids.person } },
+  faqPage(faqs),
   breadcrumbs([['About', '/about/']]),
 ];
 ---
@@ -52,7 +63,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>experience</b></p><h2>Taking over code I did not write</h2></div>
       <div class="about__text">
-        <p data-reveal>I have worked in software for more than 16 years. Nearly nine of them were inside a group of established vertical-software businesses that buys mature products and keeps them running. There I took over five product codebases, each built by another team and already in customers' hands: health and leisure, attractions, membership, retail and legal software. The job each time was the same: make code written by others stable, documented and extensible, while customers kept using it every day.</p>
+        <p data-reveal>I have taken over five product codebases built by other teams and already in customers' hands: health and leisure, attractions, membership, retail and legal software. That was during nearly nine of my more than 16 years in software, inside a group of established vertical-software businesses that buys mature products and keeps them running. The job each time was the same: make code written by others stable, documented and extensible, while customers kept using it every day.</p>
         <p data-reveal style="--d: 100ms">I have led distributed teams of up to 30 people, across time zones and employing companies, and delivered remotely from Karachi for companies in the USA, the UK and Australia.</p>
         <div class="in-facts" data-reveal style="--d: 200ms">
           <div class="in-facts__item"><span class="in-facts__k">in software</span><span class="in-facts__v">16+ years</span></div>
@@ -77,7 +88,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>ai</b></p><h2>AI, in the product and in the code</h2></div>
       <div class="about__text">
-        <p data-reveal>I work on AI on two tracks: AI in the product, and AI in the way the code gets written. AI-generated code meets the same bar as any other code: review, unit and integration tests, a security check and a licence check before it merges. Given the architecture and conventions first, its output fits the codebase instead of drifting from it.</p>
+        <p data-reveal>I build AI agents, automations and workflows that are in production use. On one 500k-line data product, 6 AI workflows used by its customers are in production and cut the time spent on repeated tasks by 30%. I also hold AI-generated code to the same bar as any other code: review, unit and integration tests, a security check and a licence check before it merges. Given the architecture and conventions first, its output fits the codebase instead of drifting from it.</p>
       </div>
     </div>
   </section>
@@ -117,6 +128,15 @@ const schema = [
       </div>
     </section>
   )}
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · {faqs.length}</p><h2>Questions</h2></div>
+      <div data-reveal>
+        <Faq items={faqs} name="about-faq" />
+      </div>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="wrap">

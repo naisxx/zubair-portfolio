@@ -15,12 +15,14 @@ const cls = (k: keyof Values) => (errs[k] ? 'in-field in-field--error' : 'in-fie
 const help = (k: keyof Values) => errs[k] || helpText[k] || ' ';
 const d = (k: keyof Values) => ({ 'aria-invalid': errs[k] ? 'true' : undefined, 'aria-describedby': errs[k] || helpText[k] ? `h-${k}` : undefined });
 
-const faqs = [
-  { q: 'Is it really free?', a: 'Yes. The read is two pages, written by me, a senior software architect, with no obligation. I take three a month so I can do each one properly.' },
-  { q: 'Do you keep our code?', a: 'No. Access is read-only through a named account, and I delete what I hold from you once the read is done, on the schedule set out on the security page.' },
+const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
+  { q: 'Is it really free?', a: 'Yes. The read is two pages, written and signed by me, with no obligation. Afterwards I send one follow-up offering a voice call or a proposal, and then I leave it with you. There is no sales sequence. I take three a month, so that I can do each one properly.' },
+  { q: 'What does the free read include?', a: 'Two written pages, signed by me. They cover what the codebase does well, the three biggest risks ranked with where each one lives in the code, and what a fix would cost and take, as a price range in EUR. They end with an honest yes or no on whether I can help. If a different kind of team fits better, the read says so.' },
+  { q: 'How long does the free read take?', a: 'You get the read within 5 working days of giving me access. It takes at most 4 hours of my time, which keeps it to two pages on what matters most. I take three a month, so if this month\'s slots are full, my reply tells you when yours starts.' },
+  { q: 'Do you keep our code?', a: 'No. Access is a read-only invite to a named account that you control and can revoke at any time. I delete your code and any copies within 30 days of the work ending, or sooner if you ask, and confirm it in writing. I never ask for, or accept, production data.', link: { text: 'confirm it in writing', href: legal.security } },
   { q: 'Do we need a call?', a: "No. The written brief and read-only access are enough. If you'd like to talk it through, you can book a 30-minute voice call at any point." },
   { q: "What if you can't help?", a: 'I say so in the read, plainly, and tell you what kind of team could. You still keep the two pages.' },
-  { q: 'Who sees the code?', a: 'Only me. I write the read myself. If I ever use AI tools on your code, I agree that with you first.' },
+  { q: 'Who sees the code?', a: 'Only me. I write the read myself. I only run AI coding tools on your code with your written OK, and only on business plans that do not train on your data, with data retention switched off where the tool allows it. Your code never goes into a free or consumer AI tool.' },
   { q: 'How is this different from an automated code scan?', a: 'A scanner lists findings. The read is written by a person who has taken over codebases for a living: what matters, what it would cost, and whether I would take the work. I use tools to count and search; the judgement is mine.' },
   { q: 'What size of codebase can you read for free?', a: 'Any size, but the read stays at two pages and looks at what matters most. For a very large codebase or several systems, the read says which part I looked at and what a fuller assessment would cost.' },
 ];
@@ -42,7 +44,7 @@ const schema = [
       <div>
         <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">~</a>/<b>free-read</b></nav>
         <h1 data-reveal style="--d: 80ms">A free 2-page read of your codebase.</h1>
-        <p class="phead__sub" data-reveal style="--d: 160ms">A written code audit of your repository, by me, in two pages. Read-only access, no production data. I take three a month.</p>
+        <p class="phead__sub" data-reveal style="--d: 160ms">A written code audit of your repository, by me, in two pages, within 5 working days of receiving access. Read-only access, no production data. I take three a month.</p>
         <div class="hero__ctas" data-reveal style="--d: 240ms">
           <a class="in-btn in-btn--primary" href="#form"><span class="in-btn__label">Start the request</span><span class="in-btn__arrow" aria-hidden="true">↓</span></a>
           <a class="in-link" href={legal.security}>How I handle your code</a>
@@ -151,9 +153,9 @@ const schema = [
       </div>
       <aside class="fr-side" data-reveal style="--d: 150ms" aria-label="How your code is handled">
         <span class="in-stamp" style="--tilt: -4deg">Read-only<small>access only</small></span>
-        <p>Access is a read-only invite to a named account. I do not copy production data, and I delete what I hold once the read is done.</p>
+        <p>Access is a read-only invite to a named account. I do not copy production data, and I delete your code and any copies within 30 days of the read, or sooner if you ask.</p>
         <span class="in-stamp" style="--tilt: 3deg">NDA<small>on request</small></span>
-        <p>Want an NDA first? Send yours, or ask for mine.</p>
+        <p>Want an NDA first? I sign yours before I see any code, or send you my mutual NDA.</p>
         <a class="in-link" href={legal.security}>Security and confidentiality</a>
       </aside>
     </div>
@@ -166,7 +168,7 @@ const schema = [
         <li data-reveal style="--d: 0ms"><i>01</i><span>Your email app opens with your request filled in. You press send. No automatic confirmation email is sent.</span><em>right away</em></li>
         <li data-reveal style="--d: 60ms"><i>02</i><span>I reply personally by email with read-only access instructions and, if you asked, an NDA.</span><em>after I read your request</em></li>
         <li data-reveal style="--d: 120ms"><i>03</i><span>You send a read-only invite to a named account, or an export.</span><em>when you're ready</em></li>
-        <li data-reveal style="--d: 180ms"><i>04</i><span>I write the read and sign it.</span><em>turnaround agreed in the reply</em></li>
+        <li data-reveal style="--d: 180ms"><i>04</i><span>I write the read and sign it.</span><em>within 5 working days of access</em></li>
         <li data-reveal style="--d: 240ms"><i>05</i><span>You get two pages: strengths, three risks, cost and time, can I help.</span><em>when the read is done</em></li>
         <li data-reveal style="--d: 300ms"><i>06</i><span>One follow-up, offering a voice call or a proposal. Then I leave it with you.</span><em>afterwards</em></li>
       </ol>

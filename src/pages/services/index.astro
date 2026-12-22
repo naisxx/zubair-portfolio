@@ -7,16 +7,27 @@ import PenFilter from '../../components/pen/PenFilter.astro';
 import PenNote from '../../components/pen/PenNote.astro';
 import PenArrow from '../../components/pen/PenArrow.astro';
 import PenCircle from '../../components/pen/PenCircle.astro';
-import { freeReadHref, voiceCallHref, caseHref, offers } from '../../settings';
+import { freeReadHref, voiceCallHref, caseHref, offers, legal, prices, range, fmt, type Price } from '../../settings';
 import { breadcrumbs, faqPage, abs, ids } from '../../lib/jsonld';
 import { itemList } from '../../lib/service-ld';
 import '../../styles/services-hub.css';
 
-const faqs = [
-  { q: 'Why a free read before every service?', a: 'Because the price depends on the codebase. The read tells me its size, its weak points and whether I can help, so the proposal has a real number in it.' },
-  { q: 'Are the prices fixed?', a: 'Yes, once agreed in the written proposal. The ranges on this site are guides; the proposal gives the exact figure. Prices are in EUR, excluding VAT.' },
-  { q: 'Who does the work?', a: 'I do, personally. I lead every engagement and do the work myself.' },
-  { q: 'Do you need our production data?', a: 'No, never. Read-only access to the repository and CI is enough.' },
+const eurMonth = (lo: Price, hi: Price) => range.eur(lo, hi).replace('/month', ' a month').replace('/mo', ' a month');
+const costs = {
+  ready: range.eur(prices.ready, prices.readyMax),
+  ai: range.eur(prices.ai, prices.aiMax),
+  takeover: range.eur(prices.takeover, prices.takeoverMax),
+  takeoverMonth: eurMonth(prices.takeoverMonth, prices.takeoverMonthMax),
+  upkeep: eurMonth(prices.upkeep, prices.upkeepMax),
+};
+const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
+  { q: 'How much do your services cost?', a: `Every price is fixed in EUR, excluding VAT, and agreed in writing. An agent-readiness assessment costs ${costs.ready} and an agent integration build ${costs.ai}. A one-week codebase cleanup costs ${fmt.eur(prices.cleanup)}, ${fmt.eur(prices.cleanupM)} or ${fmt.eur(prices.cleanupL)}, by codebase size. A takeover plan costs ${costs.takeover}, and a hands-on takeover ${costs.takeoverMonth}. The upkeep plan costs ${costs.upkeep}. The first read is free.` },
+  { q: 'Which service should I start with?', a: 'The free codebase read. It tells you which service fits, or that none does. As a rule, software vendors whose customers want AI agents start with the agent-readiness assessment, startups with an AI-built codebase start with a cleanup, and acquirers or companies losing a vendor or lead developer start with a takeover plan.', link: { text: 'free codebase read', href: freeReadHref } },
+  { q: 'Why a free read before every service?', a: 'Because the price depends on the codebase. In two written pages the read tells me its size, its weak points and whether I can help, so the proposal that follows has a real number in it. It is free, reaches you within 5 working days of access and carries no obligation. If I am not the right person for the work, the read says so.' },
+  { q: 'Are the prices fixed?', a: 'Yes, once agreed in the written proposal. The ranges on this site are guides; the proposal gives the exact figure, the scope and how it is paid: cleanups in proportion to the reduction, agent builds when acceptance tests pass, plans and assessments as a fixed fee, takeovers and upkeep monthly. Prices are in EUR, excluding VAT.' },
+  { q: 'Who does the work?', a: 'I do, personally. I am an independent senior software architect, not an agency, and no work is passed to subcontractors. I read every codebase myself, write and sign every read and plan, and do the work on every engagement. In a takeover I lead the work alongside your own engineers where you have them.' },
+  { q: 'Do you need our production data?', a: "No, never. Read-only access to the repository and CI is enough, granted from your side through a named account that you can see and revoke at any time. I work from the code and the tests, in a test environment where one is needed. I sign your NDA before I see any code, or use my mutual NDA if you don't have one.", link: { text: 'NDA', href: legal.nda } },
+  { q: 'How long does each service take?', a: 'The free read reaches you within 5 working days of access. A takeover plan takes 2 weeks, an agent-readiness assessment 1 to 2 weeks, and an agent integration build usually 4 to 8 weeks, depending on scope. A codebase cleanup takes one week per size band. Hands-on takeovers and upkeep run monthly, for as long as you need them. Every date is written into the proposal.' },
 ];
 
 const services = (['ai-integration', 'codebase-cleanup', 'codebase-takeover', 'upkeep'] as const).map((s) => ({ id: abs(`/services/${s}/`) + '#service', name: offers[s].name, url: abs(`/services/${s}/`) }));
@@ -77,7 +88,7 @@ const schema = [
           <dl class="ledger__prices">
             <div class="ledger__price ledger__price--free"><dt>price</dt><dd>€0</dd></div>
           </dl>
-            <p class="ledger__terms">A 2-page written read. I take three a month.</p>
+            <p class="ledger__terms">A 2-page written read, within 5 working days of access. I take three a month.</p>
           <a class="in-btn in-btn--primary in-btn--sm" href={freeReadHref}><span class="in-btn__label">How the free read works</span><span class="in-btn__arrow" aria-hidden="true">→</span></a>
           <span class="in-stamp ledger__stamp" style="--tilt: -4deg" aria-hidden="true">Read-only<small>access only</small></span>
         </li>
@@ -166,6 +177,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>compare</b></p><h2>Compare the services</h2></div>
       <div data-reveal>
+        <p class="muted" style="margin-bottom: 24px; max-width: 36em; font-size: 18px; line-height: 1.55">{`Four services, each with a fixed price in EUR excluding VAT: AI integration (${costs.ready} assessment, ${costs.ai} build), codebase cleanup (${range.eur(prices.cleanupWk, prices.cleanupLWk).replace('/week', ' a week')} by size), codebase takeover (${costs.takeover} plan, ${costs.takeoverMonth}) and an upkeep plan (${costs.upkeep}).`}</p>
         <table class="price price--stack hub-compare">
           <caption class="sr-only">Services compared by audience, deliverable, price and payment</caption>
           <thead><tr><th scope="col">service</th><th scope="col">for</th><th scope="col">you get</th><th scope="col">price · € EUR</th><th scope="col">paid</th></tr></thead>
@@ -187,7 +199,7 @@ const schema = [
         <li data-reveal style="--d: 0ms"><span>Your customers want AI assistants to use your product: <a href="/services/ai-integration/">AI integration</a>.</span></li>
         <li data-reveal style="--d: 80ms"><span>Your AI-built code grew faster than anyone can read it: <a href="/services/codebase-cleanup/">codebase cleanup</a>.</span></li>
         <li data-reveal style="--d: 160ms"><span>You are buying, inheriting or losing a codebase: <a href="/services/codebase-takeover/">codebase takeover</a>.</span></li>
-        <li data-reveal style="--d: 240ms"><span>We have already worked together and you want it to stay clean: <a href="/services/upkeep/">upkeep plan</a>.</span></li>
+        <li data-reveal style="--d: 240ms"><span>You have already worked with me and want the codebase to stay clean: <a href="/services/upkeep/">upkeep plan</a>.</span></li>
         <li data-reveal style="--d: 320ms"><span>None of these, or more than one: <span class="pen-wrap" data-reveal="pen" style="display: inline"><PenCircle at={500} padX={12} padY={8} reveal={false}><a href={freeReadHref}>the free read decides</a></PenCircle></span>. It says which one, or that I am not the right person.</span></li>
       </ul>
     </div>

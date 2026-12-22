@@ -16,6 +16,8 @@ import PenArrow from '../components/pen/PenArrow.astro';
 import PenNote from '../components/pen/PenNote.astro';
 import caveat6 from '../styles/fonts/caveat-latin-600-normal.woff2?url';
 import { freeReadHref, caseHref, ext, readinessHref, prices, fmt } from '../settings';
+import Faq from '../components/Faq.astro';
+import { faqPage } from '../lib/jsonld';
 import '../styles/syntax.css';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
 
@@ -25,11 +27,22 @@ const featured = featuredSlugs.map((slug) => live.find((c) => c.data.slug === sl
 const stacks = [
   'C# · SQL Server',
   'Java · Oracle',
-  '.NET Framework · WebForms',
+  '.NET Framework · Web Forms',
   'PHP · MySQL',
   'TypeScript · Postgres · AI-built',
   'Python · Django',
-  'VB.NET · SQL Server',
+  'Visual Basic · SQL Server',
+  'Angular · React',
+  'ASP.NET Core · Azure',
+  'Node.js · MongoDB',
+  'Docker · AWS',
+  'Native Android',
+  'MCP · AI agents',
+];
+const homeFaqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
+  { q: 'Who takes over legacy and AI-built codebases?', a: "I do. I'm Zubair Noor, an independent senior software architect. I take over legacy and AI-built codebases that other teams left behind, and make them clean, agent-ready, or correctly valued. I have more than 16 years in software, nearly nine of them inside a group of established vertical-software businesses, where I took over five product codebases built by other teams." },
+  { q: 'What does it cost to start?', a: 'Nothing. Every engagement starts with a free 2-page written read of your codebase from read-only access: what it does well, the three biggest risks, what a fix would cost in EUR, and an honest yes or no. It reaches you within 5 working days of access, and I take three a month. Paid work follows only if you want it, at a fixed price agreed in writing.', link: { text: 'free 2-page written read', href: freeReadHref } },
+  { q: 'Do you work with teams outside Europe?', a: 'Yes. My focus is software teams in Europe and Australia, and work from anywhere else is welcome. I am based in Karachi (UTC+5), used to working European hours, and have delivered remotely for companies in the USA, the UK and Australia. Prices are in EUR, excluding VAT.' },
 ];
 const offers = [
   { n: '01', name: 'AI integration for legacy software', out: 'Let AI agents use your product without rewriting it.', k: 'ai', href: '/services/ai-integration/' },
@@ -44,7 +57,7 @@ const offers = [
   description="Zubair Noor takes over legacy and AI-built codebases: cleanup, takeover, AI agent integration. Fixed prices in EUR. Free 2-page codebase read."
   path="/"
   band={false}
-  schema={[]}
+  schema={[faqPage(homeFaqs)]}
 >
   <CaseVtStyle slot="head" />
   <link slot="head" rel="preload" as="font" type="font/woff2" href={caveat6} crossorigin>
@@ -122,7 +135,7 @@ const offers = [
       <div class="sechead-row">
         <SectionHead path="services" meta="5 offers" word="Services" label="Services for legacy and AI-built codebases" />
         <div class="sechead-aside">
-          <p class="muted" style="font-size: 18px; margin: 0" data-reveal>Fixed scope and a fixed price, agreed in writing before any work starts.</p>
+          <p class="muted" style="font-size: 18px; margin: 0" data-reveal>{`Five offers, each with a fixed price in EUR agreed in writing before any work starts: AI integration from ${fmt.eur(prices.ai)}, a one-week codebase cleanup from ${fmt.eur(prices.cleanup)}, a takeover plan from ${fmt.eur(prices.takeover)}, an agent-readiness assessment from ${fmt.eur(prices.ready)} and upkeep from ${fmt.eur(prices.upkeepLong)}.`}</p>
           <span class="pen-wrap" data-reveal="pen"><PenNote size={28} rot={-1.5} at={400} dur={900}>Not sure? Start with the free read. It tells you which one.<PenArrow dir="down" at={1300} /></PenNote></span>
         </div>
       </div>
@@ -141,6 +154,7 @@ const offers = [
   <section class="sec">
     <div class="wrap">
       <SectionHead path="process" meta="4 steps" word="Process" label="How a project works" />
+      <p class="in-sechead__dek dek-in" data-reveal>Every project starts with a free 2-page codebase read, delivered within 5 working days of access, and a fixed proposal. I then do the work myself, and you pay on the agreed terms: cleanups in proportion to the reduction, builds when acceptance tests pass, plans and assessments as a fixed fee.</p>
       <ol class="steps">
         <li class="steps__line" data-reveal="line" aria-hidden="true"></li>
         <li class="step step--key" data-reveal style="--d: 100ms"><span class="step__n">01</span><span class="step__when">week 0 · free</span><h3 class="step__h"><PenCircle at={900} padX={14} padY={10}>Free codebase read</PenCircle></h3><p class="step__p">Read-only access. A 2-page written read and an honest yes or no.</p><span class="pen-wrap" data-reveal="pen"><PenNote size={26} rot={-2} at={1500} dur={900} style="margin-top: 10px">You can stop after this one. Really.</PenNote></span></li>
@@ -157,7 +171,7 @@ const offers = [
         <SectionHead path="case-studies" meta={`${featured.length} files`} word="Cases" label="Case studies" />
         <a class="in-btn in-btn--secondary" href={caseHref} data-reveal><span class="in-btn__label">All case studies</span></a>
       </div>
-      <p class="in-sechead__dek dek-in" data-reveal>Real codebases I took over, rebuilt or kept running. Company names withheld; scale, stack and results are real.</p>
+      <p class="in-sechead__dek dek-in" data-reveal>Product codebases of 500k to 650k lines that I took over, rebuilt or extended in the UK, Australia and the USA, and 14 government systems with 800k lines across them. Company names are withheld; scale, stack and results are real.</p>
       <div class="cards3">
         {featured.map((c, i) => <CaseCard study={c} delay={i * 120} underline={i === 0 ? 'without stopping' : undefined} />)}
       </div>
@@ -187,6 +201,14 @@ const offers = [
           <div><dt>Led</dt><dd>Distributed teams of up to 30</dd></div>
           <div><dt>Public sector</dt><dd>12 years designing systems</dd></div>
         </dl>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap split">
+      <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>questions</b> · {homeFaqs.length}</p><h2>Questions</h2></div>
+      <div data-reveal>
+        <Faq items={homeFaqs} name="home-faq" />
       </div>
     </div>
   </section>

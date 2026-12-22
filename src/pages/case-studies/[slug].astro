@@ -51,6 +51,7 @@ const schema = [
       <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">~</a>/<a href="/case-studies/">case-studies</a>/<b>{d.slug}.md</b></nav>
       <span class="tag" data-reveal style="--d: 60ms">{d.offer_tag.toLowerCase()}</span>
       <h1 data-reveal style="--d: 120ms">{d.title}</h1>
+      {d.summary && <p class="phead__sub" data-reveal style="--d: 170ms">{d.summary}</p>}
       <div class="in-facts" data-reveal style="--d: 220ms">
         <div class="in-facts__item"><span class="in-facts__k">industry</span><span class="in-facts__v">{industry} · {d.region}</span></div>
         <div class="in-facts__item"><span class="in-facts__k">codebase</span><span class="in-facts__v">{d.loc}</span></div>

@@ -3,12 +3,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import { freeReadHref, voiceCallHref, prices, fmt, servicesUpdated } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt, range, servicesUpdated } from '../../settings';
 import { breadcrumbs, faqPage } from '../../lib/jsonld';
 import LastUpdated from '../../components/LastUpdated.astro';
 import { serviceWith, offer } from '../../lib/service-ld';
 
 const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
+  { q: 'How much does a software project takeover cost?', a: `A takeover plan costs ${range.eur(prices.takeover, prices.takeoverMax)} as a fixed fee, set in the proposal by the size and age of the codebase. If you then want me to lead the takeover, that costs ${range.eur(prices.takeoverMonth, prices.takeoverMonthMax).replace('/month', ' a month')} for an agreed scope, with a notice period written in the proposal. Prices are in EUR, excluding VAT. The plan does not commit you to the takeover.` },
+  { q: 'How long does a takeover plan take?', a: 'Two weeks from read-only access, for one product. That is short on purpose: the plan should be ready while the outgoing people can still answer questions. A very large codebase, several systems, or a vendor who will not cooperate takes longer, and the proposal says so before you commit.' },
+  { q: 'What does a takeover plan include?', a: 'Three documents. A risk register says what is fragile, what is undocumented and what a buyer or new owner should price in. A key-person gap list says what only one or two people know, and how to get it written down before they leave. A 90-day plan orders the first releases, the access to secure and the tests to add.' },
   { q: 'Is the plan an opinion or a guarantee?', a: 'A professional opinion, not a guarantee. It is written from the code, the tests and the history I can read, and it says what I could not check.' },
   { q: 'Do you need our production data?', a: 'No, never. Read-only access to the repository and CI is enough. I do not copy production data.', link: { text: 'Read-only access', href: '/security/' } },
   { q: 'Can you do the plan before a deal closes?', a: 'Yes. That is the main use. I work from read-only access to the repository, so the plan can be ready before signing. Whether the seller grants that access is between you and the seller.' },
@@ -16,6 +19,7 @@ const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = 
   { q: 'How long does a takeover run?', a: 'As long as the plan says it needs to. The monthly fee covers a fixed scope of ownership, and you can end it with notice. The notice period is written in the proposal.' },
   { q: 'Who does the work?', a: 'I do, personally. I write the plan myself and lead the takeover, working alongside your own engineers where you have them.' },
   { q: 'Is the takeover plan the same as technical due diligence?', a: 'It covers the part of technical due diligence that decides what happens after the deal: what is fragile, who holds the knowledge, and what the first 90 days cost. It is not a legal, IP or security audit, and it is written as a professional opinion. For a small software acquisition, it is often the part a buyer needs first.' },
+  { q: 'Does the takeover plan check AI-generated code for licence or IP risk?', a: 'No. Licence, IP and ownership questions are out of scope: the plan is not a legal, IP or security audit. If the codebase was written largely with AI assistants, I read that code like any other and say what is fragile, what nobody can explain and what a buyer should price in. For licence and IP risk, ask a lawyer or a specialist code-scanning service.' },
   { q: "Our vendor won't cooperate. Can you still take over?", a: 'Yes, if you can give me read-only access to the code and the build. Without the outgoing team the plan takes longer and says more about what I could not check. Secure your repositories, build pipeline and hosting accounts in your own name first; the plan lists what is missing.' },
   { q: 'How fast can a new team ship its first release?', a: 'It depends on the codebase and on how much the outgoing team can hand over. In a takeover I led, a new team shipped its first release in 45 days. The plan gives you an estimate for yours.' },
 ];
@@ -76,6 +80,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>deliverables</b> · 2 offers</p><h2>What you get</h2></div>
       <div>
+        <p data-reveal style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">The takeover plan is three documents, ready 2 weeks from read-only access: a risk register, a key-person gap list and a 90-day plan. The hands-on takeover, if you want it, adds release ownership, written knowledge, defect fixes and a clean handback.</p>
         <p class="in-sechead__path" data-reveal style="margin-bottom: 12px">// the takeover plan</p>
         <ul class="deliv deliv--3">
           <li data-reveal style="--d: 0ms"><i>01</i><b>A risk register</b><span>What is fragile, what is undocumented, and what a buyer or new owner should price in.</span></li>
@@ -99,7 +104,7 @@ const schema = [
       <ol class="tl">
         <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access. It also tells me whether I am the right person.</span></div></li>
         <li data-reveal style="--d: 80ms"><span class="tl__when">after the read</span><div><b>Fixed proposal</b><span>The scope and the price of the plan, in writing.</span></div></li>
-        <li data-reveal style="--d: 160ms"><span class="tl__when">the plan</span><div><b>Read, test, write up</b><span>I read the code and the history, run what runs, and write the plan. You get a call to walk through it if you want one.</span></div></li>
+        <li data-reveal style="--d: 160ms"><span class="tl__when">the plan · 2 weeks</span><div><b>Read, test, write up</b><span>In 2 weeks from read-only access, I read the code and the history, run what runs, and write the plan. You get a call to walk through it if you want one.</span></div></li>
         <li data-reveal style="--d: 240ms"><span class="tl__when">optional</span><div><b>Hands-on takeover</b><span>I start with a first release alongside the outgoing team where possible, then take full ownership. Billed monthly. Once the codebase is stable, <a class="in-link" href="/services/ai-integration/">AI agents can use it</a>.</span></div></li>
       </ol>
     </div>
@@ -109,6 +114,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
       <div data-reveal>
+        <p style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">{`A takeover plan costs ${range.eur(prices.takeover, prices.takeoverMax)} as a fixed fee. A hands-on takeover led by me costs ${range.eur(prices.takeoverMonth, prices.takeoverMonthMax).replace('/month', ' a month')} for an agreed scope. Prices are in EUR, excluding VAT, and the plan does not commit you to the takeover.`}</p>
         <table class="price price--stack">
           <thead><tr><th scope="col">offer</th><th scope="col">price · € EUR</th><th scope="col">how it is paid</th></tr></thead>
           <tbody>
@@ -122,7 +128,7 @@ const schema = [
     </div>
   </section>
 
-  <OfferCases offer="codebase-takeover" />
+  <OfferCases offer="codebase-takeover" intro="Two takeovers I led: a 10-year-old, 550k-line venue ticketing product in Australia, where the new team shipped its first release in 45 days, and a 15-year-old, 600k-line legal product in the USA, with 12 releases in nine months and 25% fewer open defects." />
 
   <section class="sec">
     <div class="wrap split">

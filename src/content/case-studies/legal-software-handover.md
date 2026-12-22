@@ -24,8 +24,9 @@ metrics:
 takeaway: "Some codebases carry rules where a mistake is expensive: money, health, legal deadlines. Taking them over safely means finding those rules first and putting checks around them before changing anything."
 seo_title: "Legal software handover: 12 releases in 9 months | Zubair Noor"
 seo_description: "Taking over a 15-year-old legal practice codebase (docketing, documents, case management): 12 releases in nine months and 25% fewer open defects."
+summary: "I led development on a 15-year-old, 600k-line legal practice product for US law firms after a handover from the previous team. Over nine months the team shipped 12 releases and cut open defects in the backlog by 25%."
 published_date: 2026-12-21
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 placeholders: ["steps[1].text", "decisions[1].title", "decisions[1].text", "body"]
 ---
 

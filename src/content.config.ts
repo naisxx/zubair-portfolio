@@ -30,6 +30,8 @@ const caseStudies = defineCollection({
     takeaway: z.string(),
     seo_title: z.string().optional(),
     seo_description: z.string().optional(),
+    // One-sentence answer shown under the H1 (plain text, figures from this front matter).
+    summary: z.string().optional(),
     published_date: z.coerce.date(),
     // Date of the last real content change. Shown as "Last updated" and sent as dateModified.
     last_updated: z.coerce.date().optional(),

@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
     `# ${studio.name}`,
     `> Senior software architect who takes over legacy and AI-built codebases and makes them clean, agent-ready, or correctly valued. Independent, based in Karachi (UTC+5), working with clients in Europe, Australia and elsewhere. Prices are in EUR.`,
     ...section('Services', has('/services/') || services.length ? [...(has('/services/') ? [link('All services', '/services/')] : []), ...services] : []),
-    ...section('Free codebase read', has(freeReadHref) ? [link('Free codebase read', freeReadHref, 'a free 2-page written read of a codebase: what it does well, the three biggest risks, what a fix would cost in EUR, and an honest yes or no.')] : []),
+    ...section('Free codebase read', has(freeReadHref) ? [link('Free codebase read', freeReadHref, 'a free 2-page written read of a codebase: what it does well, the three biggest risks, what a fix would cost in EUR, and an honest yes or no. Delivered within 5 working days of receiving access, at most 4 hours of my time, from read-only access with no production data.')] : []),
     ...section('Case studies', cases.map((c) => link(c.data.title, `/case-studies/${c.data.slug}/`, oneLine(c.data.seo_description ?? `${c.data.industry}, ${c.data.region}.`)))),
     ...section('Writing', writing),
     ...section('About', has(aboutHref) ? [link('About Zubair Noor', aboutHref, 'background, experience and how I work.')] : []),

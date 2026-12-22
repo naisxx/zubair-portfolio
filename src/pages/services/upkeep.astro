@@ -12,8 +12,9 @@ const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = 
   { q: 'Who is it for?', a: 'Teams I have already worked with, after a cleanup, a takeover or an integration. It keeps what I put in place working. It is not a general maintenance contract for any codebase.' },
   { q: 'What is included each month?', a: 'The guardrails I installed (CI checks, lint rules, agent instruction files) kept current, a regression check against your behaviour checklist or acceptance tests, with failures investigated.' },
   { q: 'What decides the price?', a: 'The size of the codebase and how many checks and guardrails there are to keep up. The price is set in the proposal at the end of the project.' },
+  { q: 'How much does the upkeep plan cost?', a: `${range.eur(prices.upkeep, prices.upkeepMax).replace('/mo', ' a month')}, excluding VAT, paid monthly with a notice period. Where you sit in the range depends on the size of the codebase and how many checks and guardrails there are to keep running. The exact figure is set in the proposal at the end of the project with me. You keep everything I installed if you stop.` },
   { q: 'Can I stop at any time?', a: 'Yes, with the notice period written in the plan. You keep everything I installed.' },
-  { q: 'Do you need production data?', a: 'No, never. Read-only access to the repository and CI.', link: { text: 'Read-only access', href: '/security/' } },
+  { q: 'Do you need production data?', a: 'No, never. Read-only access to the repository and CI is enough, the same access as during the project. The monthly checks run against your behaviour checklist or acceptance tests, not against your users\' data. You can see that access and revoke it at any time.', link: { text: 'Read-only access', href: '/security/' } },
   { q: 'Does it include new features?', a: 'No. If you want changes built, that is a separate scoped piece of work, or a codebase takeover if you want me to own the codebase.', link: { text: 'codebase takeover', href: '/services/codebase-takeover/' } },
   { q: 'Can we buy upkeep without a project with you first?', a: 'No. Upkeep keeps up guardrails and checks that I put in place and know. For a codebase I have not worked on, start with a free codebase read; a cleanup or a takeover plan usually comes first.', link: { text: 'free codebase read', href: freeReadHref } },
 ];
@@ -81,6 +82,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
       <div data-reveal>
+        <p style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">{`The upkeep plan costs ${range.eur(prices.upkeep, prices.upkeepMax).replace('/mo', ' a month')}, excluding VAT, paid monthly with a notice period. The figure depends on the size of the codebase and how many checks there are to keep running.`}</p>
         <table class="price price--stack">
           <thead><tr><th scope="col">plan</th><th scope="col">price · € EUR</th><th scope="col">how it is paid</th></tr></thead>
           <tbody>

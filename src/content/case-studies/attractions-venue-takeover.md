@@ -27,8 +27,9 @@ metrics:
 takeaway: "When a team leaves, the code is rarely the problem. The knowledge is. A takeover plan names the risks and the key-person gaps in two weeks, while the people who know the answers are still there."
 seo_title: "Venue ticketing software takeover case study | Zubair Noor"
 seo_description: "Taking over a C# venue ticketing and point-of-sale product from another team: first release by the new team in 45 days, 2 critical incidents in handover."
+summary: "I led the takeover of a 10-year-old, 550k-line C# venue ticketing and point-of-sale product used by 120 venues in Australia. The new team shipped its first release in 45 days, with 2 critical incidents during the handover."
 published_date: 2026-12-21
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 placeholders: ["stack", "steps[1].text", "steps[2].text", "decisions[0].title", "body"]
 ---
 

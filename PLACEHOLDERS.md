@@ -64,8 +64,8 @@ Case-study values. Each value below began as a conservative round number consist
 | `region` | United States (updated 2026-12-17) |
 | `loc` | 500k lines (updated 2026-12-17) |
 | `age_years` | 8 |
-| `stack` | Python, TypeScript, an LLM API, MCP |
-| `team_size` | Lead + 3 engineers |
+| `stack` | MCP |
+| `team_size` | Lead + 1 engineer (confirmed 2026-12-22, no longer a placeholder) |
 | `duration` | 8 months |
 | `card_metric.value` | 6 |
 | `steps[0].text` | Listed the tasks users repeat most, and chose the ones where an agent could act safely: running a check, summarising a result, scheduling a recurring job. |

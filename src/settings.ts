@@ -66,16 +66,16 @@ export const servicesHref = '/services/';
 // "Last updated" date per service page (one source of truth, shown on the page and sent as dateModified in JSON-LD).
 // Set it to the date of the last real content change to that page.
 export const servicesUpdated: Record<OfferSlug, string> = {
-  'ai-integration': '2026-12-19',
-  'codebase-cleanup': '2026-12-21',
-  'codebase-takeover': '2026-12-21',
-  'upkeep': '2026-12-21',
+  'ai-integration': '2026-12-22',
+  'codebase-cleanup': '2026-12-22',
+  'codebase-takeover': '2026-12-22',
+  'upkeep': '2026-12-22',
 };
 // Price ranges per service, as [low, high] keys of `prices`. Used by llms.txt so prices are never typed twice.
 export const servicePriceRanges: Record<OfferSlug, { label: string; lo: keyof typeof prices; hi: keyof typeof prices }[]> = {
-  'ai-integration': [{ label: 'agent-readiness assessment', lo: 'ready', hi: 'readyMax' }, { label: 'agent integration build', lo: 'ai', hi: 'aiMax' }],
+  'ai-integration': [{ label: 'agent-readiness assessment (1 to 2 weeks)', lo: 'ready', hi: 'readyMax' }, { label: 'agent integration build (usually 4 to 8 weeks, by scope)', lo: 'ai', hi: 'aiMax' }],
   'codebase-cleanup': [{ label: 'one-week cleanup, by codebase size', lo: 'cleanupWk', hi: 'cleanupLWk' }],
-  'codebase-takeover': [{ label: 'takeover plan', lo: 'takeover', hi: 'takeoverMax' }, { label: 'hands-on takeover', lo: 'takeoverMonth', hi: 'takeoverMonthMax' }],
+  'codebase-takeover': [{ label: 'takeover plan (2 weeks)', lo: 'takeover', hi: 'takeoverMax' }, { label: 'hands-on takeover', lo: 'takeoverMonth', hi: 'takeoverMonthMax' }],
   'upkeep': [{ label: 'monthly plan', lo: 'upkeep', hi: 'upkeepMax' }],
 };
 export const aboutHref = '/about/';

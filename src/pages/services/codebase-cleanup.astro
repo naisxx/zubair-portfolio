@@ -12,6 +12,7 @@ import { serviceWith, offer } from '../../lib/service-ld';
 const leisure = (await getLiveCaseStudies()).find((c) => c.data.slug === 'leisure-membership-modernisation');
 
 const faqs: { q: string; a: string; upkeep?: boolean; link?: { text: string; href: string } }[] = [
+  { q: 'How much does a codebase cleanup cost?', a: `${fmt.eur(prices.cleanup)} for a one-week sprint on 20,000–50,000 lines, ${fmt.eur(prices.cleanupM)} for 50,000–100,000 lines and ${fmt.eur(prices.cleanupL)} for 100,000 lines or more, counted as non-blank, non-comment lines. Prices are in EUR, excluding VAT. The reduction target is agreed in writing after the free read, and you pay in proportion to the reduction I deliver.` },
   { q: 'How do you count lines?', a: 'Non-blank, non-comment lines, counted with an open-source counter, once before I start and once after. Generated files and vendored libraries are left out of both counts. Test code is counted separately, so tests I add never reduce the number I report. You get both reports, so you can run the count yourself.' },
   { q: 'What if you miss the reduction target?', a: 'You pay in proportion. If I reach 60% of the agreed target, you pay 60% of the price. The target is agreed in writing after the free read, before any work starts.' },
   { q: 'Will any features change?', a: 'No. Before I change anything I write a behaviour checklist with you, and every item on it must still pass at the end of the week.' },
@@ -21,6 +22,7 @@ const faqs: { q: string; a: string; upkeep?: boolean; link?: { text: string; hre
   { q: "Isn't paying by lines removed a bad incentive?", a: 'It would be, on its own. That is why the behaviour checklist is written with you before any change: a line only counts as removed if every item on the checklist still passes. You review every change through your normal process.' },
   { q: 'Can you clean up code written with Cursor, Lovable, Bolt or Copilot?', a: 'Yes. Which assistant wrote the code matters less than what the product does and how it is tested. I need read-only access to the repository and its CI.' },
   { q: 'How is a cleanup different from a rewrite?', a: 'A rewrite replaces the code and, with it, years of behaviour nobody wrote down. A cleanup keeps your stack and your behaviour, removes what is not needed, and leaves checks behind. If a rewrite really is the right answer, the free read will say so.', link: { text: 'free read', href: freeReadHref } },
+  { q: 'Do you have a case study of an AI-built cleanup?', a: "I have done this work, and the write-up with figures is being prepared. Until it is published I won't quote numbers from it, but ask me on a voice call and I'll walk you through it. In the meantime, here is exactly what the week involves: a behaviour checklist written with you on day 1, reduction on days 2 to 4, CI checks, lint rules and agent instruction files on day 5, then a recount with the same open-source counter." },
 ];
 const faqText = faqs.map((f) => ({ q: f.q, a: f.a + (f.upkeep ? fmt.eur(prices.upkeepLong) + '.' : '') }));
 const path = '/services/codebase-cleanup/';
@@ -85,13 +87,16 @@ const schema = [
   <section class="sec">
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>deliverables</b> · 5 files</p><h2>What you get</h2></div>
-      <ul class="deliv">
+      <div>
+        <p data-reveal style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">A one-week cleanup leaves you five things: a codebase smaller by the agreed target, a behaviour checklist written with you, CI checks, lint rules and agent instruction files.</p>
+        <ul class="deliv">
         <li data-reveal style="--d: 0ms"><i>01</i><b>A reduced codebase</b><span>Smaller by the agreed target, merged through your normal review process.</span></li>
         <li data-reveal style="--d: 80ms"><i>02</i><b>A behaviour checklist</b><span>Written with you before any change, so "nothing broke" is something you can check.</span></li>
         <li data-reveal style="--d: 160ms"><i>03</i><b>CI checks</b><span>Run on every pull request, so the checklist keeps passing after I leave.</span></li>
         <li data-reveal style="--d: 240ms"><i>04</i><b>Lint rules</b><span>Tuned to stop the patterns that made the codebase grow in the first place.</span></li>
         <li data-reveal style="--d: 320ms"><i>05</i><b>Agent instruction files</b><span>So the AI assistants your team uses write code that fits the cleaned-up structure.</span></li>
-      </ul>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -112,6 +117,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
       <div data-reveal>
+        <p style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">{`A cleanup costs ${fmt.eur(prices.cleanup)} for one week on 20,000–50,000 lines, ${fmt.eur(prices.cleanupM)} for 50,000–100,000 lines and ${fmt.eur(prices.cleanupL)} for 100,000 lines or more, excluding VAT. You pay in proportion to the reduction I deliver against the target agreed after the free read.`}</p>
         <table class="price">
           <thead><tr><th scope="col">codebase size (non-blank, non-comment lines)</th><th scope="col">price for one week · € EUR</th><th scope="col">reduction target</th></tr></thead>
           <tbody>
@@ -131,9 +137,9 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>proof</b></p><h2>Proof</h2></div>
       <div>
-        <p class="in-sechead__path" data-reveal style="margin-bottom: 16px">closest proof so far · modernisation</p>
+        <p class="in-sechead__path" data-reveal style="margin-bottom: 16px">published proof so far · modernisation</p>
         <div class="cards2"><CaseCard study={leisure} vt={false} /></div>
-        <p class="muted" data-reveal style="margin-top: 20px; max-width: 36em">The business layer was made testable first: 80% of it was covered by automated tests. It is the same "pin behaviour before change" discipline a cleanup starts with.</p>
+        <p class="muted" data-reveal style="margin-top: 20px; max-width: 36em">I have done AI-built cleanup work, and its write-up with figures is being prepared. Until it is published, this is the closest published proof: the business layer was made testable first, and 80% of it was covered by automated tests. It is the same "pin behaviour before change" discipline a cleanup starts with.</p>
       </div>
     </div>
   </section>

@@ -3,15 +3,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import { freeReadHref, voiceCallHref, prices, fmt, servicesUpdated } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt, range, servicesUpdated } from '../../settings';
 import { breadcrumbs, faqPage } from '../../lib/jsonld';
 import LastUpdated from '../../components/LastUpdated.astro';
 import { serviceWith, offer } from '../../lib/service-ld';
 
 const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
+  { q: 'How much does it cost to add an MCP server or agent layer to our product?', a: `An agent-readiness assessment costs ${range.eur(prices.ready, prices.readyMax)} as a fixed fee. The build of an agent layer, whether an MCP server, an API facade or a retrieval layer, costs ${range.eur(prices.ai, prices.aiMax)}. It is a fixed price per scoped set of actions, paid when the acceptance tests pass. The number of actions and how deep each one reaches into your product set the price. Prices exclude VAT.` },
+  { q: 'How long do the assessment and the build take?', a: 'The agent-readiness assessment takes 1 to 2 weeks from read-only access. An agent integration build usually takes 4 to 8 weeks, depending on how many actions it exposes and how deep each one reaches into your product. Both dates are written into the proposal before any work starts.' },
   { q: 'Do we have to rewrite our product?', a: 'No. The agent layer sits beside the code you already trust and calls it through permissioned tools. Your stack stays as it is.' },
+  { q: 'Our product has no API. Can AI agents still use it?', a: 'Usually, yes. On a 500k-line data product I worked on, existing product functions were wrapped as narrow tools the agent could call, instead of letting it touch the database. The agent layer calls your business logic, not your screens or your tables. The assessment checks whether your code allows that, and names the places where it does not.', link: { text: '500k-line data product', href: '/case-studies/ai-agents-data-software/' } },
   { q: 'What is an agent layer?', a: 'A small service that exposes a limited set of actions in your product to AI assistants, for example an MCP server, an API facade or a retrieval layer. Each action has a permission scope, and every call is logged.' },
-  { q: 'Do you need our production data?', a: 'No, never. I work from read-only access to the repository and a test environment. I do not copy production data, and I agree with you first how any AI tool is used on your code.', link: { text: 'read-only access', href: '/security/' } },
+  { q: 'What does "agent-ready" mean?', a: 'A product is agent-ready when an AI assistant can do a real task in it through a short list of actions, each with a permission scope, run with the calling user\'s own rights and logged. It does not mean a new product or a chatbot. It means the rules your screens enforce still hold when there is no screen.' },
+  { q: 'Do you need our production data?', a: 'No, never. I work from read-only access to the repository and a test environment, and I do not copy production data. I only run AI coding tools on your code with your written OK, and only on business plans that do not train on your data, with data retention switched off where the tool allows it. Your code never goes into a free or consumer AI tool.', link: { text: 'read-only access', href: '/security/' } },
   { q: 'What does "paid when acceptance tests pass" mean?', a: 'Before the build I agree a set of actions and the tests that prove each one works. You pay the fixed price when those tests pass in your environment.' },
   { q: 'Do I need the assessment before the build?', a: 'It is the usual first step, because it decides which workflows are worth exposing and what the build costs. If you already know your scope, tell me in the free read and I will say whether I can skip it.' },
   { q: 'Is the assessment a guarantee that agents will work for us?', a: 'No. It is a professional opinion, not a guarantee. It says what I found, what I could not check and what I would do first.' },
@@ -77,7 +81,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>agent-readiness</b> · step 1</p><h2>Agent-readiness assessment</h2></div>
       <div>
-        <p data-reveal style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">Find out which workflows AI agents should run in your product, how to expose your data safely, and what it would cost, before you commit to a build. A fixed fee of <PriceRange lo="ready" hi="readyMax" />.</p>
+        <p data-reveal style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">A product is agent-ready when an AI assistant can do a real task in it through a short list of permissioned, logged actions, without screen scraping or direct database access. The assessment finds out which workflows qualify, how to expose your data safely and what it would cost, before you commit to a build. It takes 1 to 2 weeks, for a fixed fee of <PriceRange lo="ready" hi="readyMax" />.</p>
         <ul class="deliv">
           <li data-reveal style="--d: 0ms"><i>01</i><b>A shortlist of workflows</b><span>Which tasks users repeat and agents could do safely, and which to leave alone.</span></li>
           <li data-reveal style="--d: 80ms"><i>02</i><b>How to expose data safely</b><span>Which actions are read-only, which need a write scope, and where the permission checks go.</span></li>
@@ -92,7 +96,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>agent-build</b> · step 2</p><h2>Agent integration build</h2></div>
       <div>
-        <p data-reveal style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">A working agent layer for a scoped set of actions, priced at <PriceRange lo="ai" hi="aiMax" /> by scope and paid when the acceptance tests pass.</p>
+        <p data-reveal style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">A working agent layer for a scoped set of actions, priced at <PriceRange lo="ai" hi="aiMax" /> by scope and paid when the acceptance tests pass. A build usually takes 4 to 8 weeks, depending on scope.</p>
         <ul class="deliv">
           <li data-reveal style="--d: 0ms"><i>01</i><b>The agent layer</b><span>An MCP server, an API facade or a retrieval layer, whichever fits your product.</span></li>
           <li data-reveal style="--d: 80ms"><i>02</i><b>Permissions</b><span>Each action has a scope. Read is the default; writes need an explicit scope.</span></li>
@@ -108,9 +112,9 @@ const schema = [
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>how-it-works</b></p><h2>How it works</h2></div>
       <ol class="tl">
         <li data-reveal style="--d: 0ms"><span class="tl__when">week 0 · free</span><div><b>Free codebase read</b><span>A 2-page written read from read-only access, with an honest yes or no.</span></div></li>
-        <li data-reveal style="--d: 80ms"><span class="tl__when">step 1</span><div><b>Assessment</b><span>Fixed fee. You get the shortlist, the risks and a costed plan.</span></div></li>
+        <li data-reveal style="--d: 80ms"><span class="tl__when">step 1</span><div><b>Assessment</b><span>Fixed fee, 1 to 2 weeks. You get the shortlist, the risks and a costed plan.</span></div></li>
         <li data-reveal style="--d: 160ms"><span class="tl__when">step 2</span><div><b>Agree scope and tests</b><span>The set of actions and the acceptance tests are written down before any build work starts.</span></div></li>
-        <li data-reveal style="--d: 240ms"><span class="tl__when">build</span><div><b>Build, with you watching</b><span>Small steps, run against a test environment, reviewed through your normal process.</span></div></li>
+        <li data-reveal style="--d: 240ms"><span class="tl__when">build</span><div><b>Build, with you watching</b><span>Usually 4 to 8 weeks, in small steps, run against a test environment, reviewed through your normal process.</span></div></li>
         <li data-reveal style="--d: 320ms"><span class="tl__when">acceptance</span><div><b>Tests pass, you pay</b><span>The fixed price is due when the agreed tests pass.</span></div></li>
       </ol>
     </div>
@@ -120,6 +124,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>pricing</b></p><h2>Pricing</h2></div>
       <div data-reveal>
+        <p style="font-size: 19px; line-height: 1.6; max-width: 36em; margin-bottom: 24px">{`An agent-readiness assessment costs ${range.eur(prices.ready, prices.readyMax)} as a fixed fee. An agent integration build costs ${range.eur(prices.ai, prices.aiMax)}, fixed per scoped set of actions and paid when the acceptance tests pass. Prices are in EUR, excluding VAT.`}</p>
         <table class="price price--stack">
           <thead><tr><th scope="col">offer</th><th scope="col">price · € EUR</th><th scope="col">how it is paid</th></tr></thead>
           <tbody>
@@ -133,7 +138,7 @@ const schema = [
     </div>
   </section>
 
-  <OfferCases offer="ai-integration" />
+  <OfferCases offer="ai-integration" intro="Two projects that make the same move: 6 AI workflows in production on a 500k-line data product, built on MCP over eight months, and a 12-year-old, 650k-line leisure platform whose business rules were exposed through an API instead of being rewritten." />
 
   <section class="sec">
     <div class="wrap split">

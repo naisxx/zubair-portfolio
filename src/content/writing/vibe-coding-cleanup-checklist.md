@@ -24,7 +24,7 @@ So the count answers "how much?". You need a second instrument for "is it still 
 
 ## The rule I took from a legacy product
 
-I have not published a case study of an AI-built cleanup, so I won't hint at one. The rule comes from older code.
+I have done this kind of cleanup, but its write-up with figures is not published yet, so I won't quote numbers from it here. The rule in this section comes from older code.
 
 I spent just over 4 years on a membership and booking platform for UK leisure operators, about 650k lines. For part of that time I owned the business layer, the code that every screen and integration depended on. Before anyone tried to change it, it was made testable. Later I led a team of 7 to 8 people building the next version, and the business layer got automated tests before the new front end was allowed to depend on it. The rules themselves were kept and exposed through an API. The [case study](/case-studies/leisure-membership-modernisation/) has the rest.
 
