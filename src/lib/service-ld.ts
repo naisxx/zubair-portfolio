@@ -17,8 +17,8 @@ export function offer(name: string, path: string, lo: keyof typeof prices, hi?: 
 }
 
 /** A Service node whose @id is `<path>#<fragment>` so one page can carry several Services. */
-export function serviceWith(o: { name: string; type: string; path: string; description: string; fragment?: string; offers: Node[] }): Node {
-  const base = service({ name: o.name, type: o.type, path: o.path, description: o.description });
+export function serviceWith(o: { name: string; type: string; path: string; description: string; fragment?: string; modified?: string; offers: Node[] }): Node {
+  const base = service({ name: o.name, type: o.type, path: o.path, description: o.description, modified: o.modified });
   return { ...base, '@id': abs(o.path) + '#' + (o.fragment ?? 'service'), offers: o.offers.length === 1 ? o.offers[0] : o.offers };
 }
 

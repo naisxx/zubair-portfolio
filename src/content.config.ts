@@ -31,6 +31,8 @@ const caseStudies = defineCollection({
     seo_title: z.string().optional(),
     seo_description: z.string().optional(),
     published_date: z.coerce.date(),
+    // Date of the last real content change. Shown as "Last updated" and sent as dateModified.
+    last_updated: z.coerce.date().optional(),
   }),
 });
 

@@ -3,8 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt, servicesUpdated } from '../../settings';
 import { breadcrumbs, faqPage } from '../../lib/jsonld';
+import LastUpdated from '../../components/LastUpdated.astro';
 import { serviceWith, offer } from '../../lib/service-ld';
 
 const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
@@ -21,7 +22,7 @@ const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = 
 ];
 const path = '/services/ai-integration/';
 const schema = [
-  serviceWith({ name: 'AI integration for legacy software', type: 'AI agent integration (agent-readiness assessment and MCP or API agent layer)', path, description: 'An agent-readiness assessment, then an agent layer (MCP server, API facade or retrieval layer) with permissions, an audit log and acceptance tests, added beside an existing product without a rewrite.', offers: [
+  serviceWith({ modified: servicesUpdated['ai-integration'], name: 'AI integration for legacy software', type: 'AI agent integration (agent-readiness assessment and MCP or API agent layer)', path, description: 'An agent-readiness assessment, then an agent layer (MCP server, API facade or retrieval layer) with permissions, an audit log and acceptance tests, added beside an existing product without a rewrite.', offers: [
     offer('Agent-readiness assessment', path, 'ready', 'readyMax'),
     offer('Agent integration build', path, 'ai', 'aiMax'),
   ] }),
@@ -56,6 +57,7 @@ const schema = [
         <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">fixed fee; build when tests pass</span></div>
         <div class="in-facts__item"><span class="in-facts__k">I need</span><span class="in-facts__v">read-only repo access, NDA on request</span></div>
       </div>
+      <LastUpdated date={servicesUpdated['ai-integration']} />
       <p class="muted" data-reveal style="--d: 400ms; margin-top: 28px; max-width: 52em; font-size: 16px; line-height: 1.55">From an AI agents project I led on a 500k-line data product in the United States: <b>6 AI workflows</b> in production · <b>30%</b> less time on repeated user tasks. Also led: the rebuild of a 12-year-old leisure platform for the web by exposing its existing business rules through an API instead of rewriting them. An agent layer makes the same move.</p>
     </div>
   </section>

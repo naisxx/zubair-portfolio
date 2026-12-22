@@ -3,8 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import { freeReadHref, voiceCallHref, prices, fmt } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt, servicesUpdated } from '../../settings';
 import { breadcrumbs, faqPage } from '../../lib/jsonld';
+import LastUpdated from '../../components/LastUpdated.astro';
 import { serviceWith, offer } from '../../lib/service-ld';
 
 const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
@@ -20,7 +21,7 @@ const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = 
 ];
 const path = '/services/codebase-takeover/';
 const schema = [
-  serviceWith({ name: 'Codebase takeover', type: 'Software project takeover', path, description: 'A takeover plan (risks, key-person gaps, first 90 days) before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover led by me.', offers: [
+  serviceWith({ modified: servicesUpdated['codebase-takeover'], name: 'Codebase takeover', type: 'Software project takeover', path, description: 'A takeover plan (risks, key-person gaps, first 90 days) before you buy a codebase, inherit it or lose its team, and an optional hands-on takeover led by me.', offers: [
     offer('Takeover plan', path, 'takeover', 'takeoverMax'),
     offer('Hands-on takeover', path, 'takeoverMonth', 'takeoverMonthMax'),
   ] }),
@@ -55,6 +56,7 @@ const schema = [
         <div class="in-facts__item"><span class="in-facts__k">paid</span><span class="in-facts__v">fixed fee, then monthly</span></div>
         <div class="in-facts__item"><span class="in-facts__k">I need</span><span class="in-facts__v">read-only repo access, NDA on request</span></div>
       </div>
+      <LastUpdated date={servicesUpdated['codebase-takeover']} />
       <p class="muted" data-reveal style="--d: 400ms; margin-top: 28px; max-width: 48em; font-size: 16px; line-height: 1.55">From takeovers I led: <b>45 days</b> to the first release by the new team · <b>12 releases</b> in nine months after a handover · <b>2 critical incidents</b> during a handover.</p>
     </div>
   </section>

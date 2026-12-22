@@ -3,8 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PriceRange from '../../components/PriceRange.astro';
 import Faq from '../../components/Faq.astro';
 import OfferCases from '../../components/OfferCases.astro';
-import { freeReadHref, voiceCallHref, prices, fmt, range } from '../../settings';
+import { freeReadHref, voiceCallHref, prices, fmt, range, servicesUpdated } from '../../settings';
 import { breadcrumbs, faqPage } from '../../lib/jsonld';
+import LastUpdated from '../../components/LastUpdated.astro';
 import { serviceWith, offer } from '../../lib/service-ld';
 
 const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = [
@@ -18,7 +19,7 @@ const faqs: { q: string; a: string; link?: { text: string; href: string } }[] = 
 ];
 const path = '/services/upkeep/';
 const schema = [
-  serviceWith({ name: 'Upkeep plan', type: 'Codebase maintenance plan', path, description: 'A monthly plan after a cleanup, takeover or AI integration: CI checks, lint rules and agent instruction files kept current, and regression checks run each month.', offers: [offer('Upkeep plan', path, 'upkeep', 'upkeepMax')] }),
+  serviceWith({ modified: servicesUpdated['upkeep'], name: 'Upkeep plan', type: 'Codebase maintenance plan', path, description: 'A monthly plan after a cleanup, takeover or AI integration: CI checks, lint rules and agent instruction files kept current, and regression checks run each month.', offers: [offer('Upkeep plan', path, 'upkeep', 'upkeepMax')] }),
   faqPage(faqs),
   breadcrumbs([['Services', '/services/'], ['Upkeep plan', path]]),
 ];
@@ -51,6 +52,7 @@ const schema = [
         <div class="in-facts__item"><span class="in-facts__k">starts</span><span class="in-facts__v">after a project with me</span></div>
         <div class="in-facts__item"><span class="in-facts__k">I need</span><span class="in-facts__v">read-only repo + CI access</span></div>
       </div>
+      <LastUpdated date={servicesUpdated['upkeep']} />
     </div>
   </section>
 

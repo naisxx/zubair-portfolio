@@ -28,6 +28,7 @@ takeaway: "Most legacy products don't need a rewrite to work with modern clients
 seo_title: "Leisure membership software rebuilt for the web | Zubair Noor"
 seo_description: "A 12-year-old leisure membership platform rebuilt for the web while the old one kept shipping. 300 operators; business rules kept, not rewritten."
 published_date: 2027-01-07
+last_updated: 2026-12-21
 placeholders: ["team_size", "steps[3].text", "decisions[2].title", "decisions[2].text", "body"]
 ---
 

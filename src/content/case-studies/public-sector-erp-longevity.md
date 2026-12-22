@@ -26,6 +26,7 @@ takeaway: "Systems that run a business for ten years need someone who plans for 
 seo_title: "Government ERP systems worked on since 2014 | Zubair Noor"
 seo_description: "Public-sector ERP, tax and case-management systems, worked on since 2014 as technical consultant to a software firm. One ERP runs across 4 offices."
 published_date: 2027-01-07
+last_updated: 2026-12-21
 placeholders: ["stack"]
 ---
 

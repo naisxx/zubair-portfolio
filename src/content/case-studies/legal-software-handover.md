@@ -25,6 +25,7 @@ takeaway: "Some codebases carry rules where a mistake is expensive: money, healt
 seo_title: "Legal software handover: 12 releases in 9 months | Zubair Noor"
 seo_description: "Taking over a 15-year-old legal practice codebase (docketing, documents, case management): 12 releases in nine months and 25% fewer open defects."
 published_date: 2027-01-07
+last_updated: 2026-12-21
 placeholders: ["steps[1].text", "decisions[1].title", "decisions[1].text", "body"]
 ---
 

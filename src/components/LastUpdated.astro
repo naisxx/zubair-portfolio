@@ -1,0 +1,11 @@
+---
+// "Last updated <date>" in the small mono meta style. `date` is an ISO day (YYYY-MM-DD) or a Date.
+interface Props { date: string | Date }
+const d = typeof Astro.props.date === 'string' ? new Date(Astro.props.date + 'T00:00:00Z') : Astro.props.date;
+const iso = d.toISOString().slice(0, 10);
+const human = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<p class="updated mono">Last updated <time datetime={iso}>{human}</time></p>
+<style>
+  .updated { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+</style>
