@@ -1,5 +1,4 @@
 // Validation rules and wording for the free-read form (used by the page and the browser script).
-export const FREE_MAIL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de', 'web.de', 'mail.com', 'yandex.com'];
 
 export const roles = ['CTO', 'CEO', 'Head of Engineering', 'Investor or acquirer', 'Other'];
 export const countries = ['Germany', 'Netherlands', 'United Kingdom', 'France', 'Austria', 'Switzerland', 'Belgium', 'Denmark', 'Sweden', 'Norway', 'Finland', 'Ireland', 'Spain', 'Italy', 'Poland', 'Australia', 'United States', 'Other'];
@@ -34,13 +33,10 @@ export function validate(v: Partial<Values>): Errors {
   const email = get('email');
   if (!email) e.email = 'I need an email to send the read to.';
   else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) e.email = 'That email address looks incomplete.';
-  else if (FREE_MAIL.includes(email.split('@')[1].toLowerCase())) e.email = 'Please use your work email so I can verify the company.';
-  if (!get('company')) e.company = 'Which company is the codebase for?';
   const site = get('website');
   const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(site);
-  if (!site) e.website = 'Add the company website, even a landing page.';
   // http(s) only: "javascript:alert(1).x" and other schemes are rejected
-  else if ((hasScheme && !/^https?:\/\//i.test(site)) || !/^(https?:\/\/)?[^\s.:/]+\.[^\s]{2,}$/i.test(site)) e.website = "That doesn't look like a web address.";
+  if (site && ((hasScheme && !/^https?:\/\//i.test(site)) || !/^(https?:\/\/)?[^\s.:/]+\.[^\s]{2,}$/i.test(site))) e.website = "That doesn't look like a web address.";
   if (!roles.includes(get('role'))) e.role = 'Choose the closest role.';
   if (!countries.includes(get('country'))) e.country = 'Choose a country.';
   if (!needs.includes(get('need'))) e.need = 'Pick one, or "Not sure".';
@@ -54,7 +50,6 @@ export function validate(v: Partial<Values>): Errors {
 }
 
 export const helpText: Partial<Record<keyof Values, string>> = {
-  email: 'Free-mail addresses are flagged; a work address gets a faster reply.',
   what: 'What it does and who uses it. 500 characters max.',
   why: 'The most useful answer for me. 300 characters max.',
 };

@@ -119,7 +119,7 @@ if (form) {
     const errs = validate(v);
     showErrors(errs);
     if (Object.keys(errs).length) return;
-    const subject = `Free codebase read: ${v.company.trim()}`;
+    const subject = `Free codebase read: ${v.company.trim() || v.name.trim()}`;
     const details = buildDetails(v);
     copyText.value = `Subject: ${subject}\r\n\r\n${details}`;
     let url = buildMailto(form.dataset.mailto || '', subject, details);
