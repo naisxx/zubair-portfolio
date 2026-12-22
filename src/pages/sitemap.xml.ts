@@ -1,11 +1,11 @@
 // Sitemap for the static build. Routes come from the pages that exist (so /services/ and /about/ appear the moment
 // their pages are added), plus every published case study and writing post. Left out on purpose: noindex pages
-// (/free-read/thanks/, /writing/ while empty), draft studies and posts, and the legal and security pages (noindex until lawyer review / placeholders resolved).
+// (/writing/ while empty), draft studies and posts, and the legal and security pages (noindex until lawyer review / placeholders resolved).
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { siteUrl } from '../settings';
 
-const skip = new Set(['/free-read/thanks/', '/legal/', '/privacy/', '/terms/', '/security/']); // all noindex until resolved (see LegalPage)
+const skip = new Set(['/legal/', '/privacy/', '/terms/', '/security/']); // all noindex until resolved (see LegalPage)
 const pages = Object.keys(import.meta.glob('./**/*.astro'))
   .filter((f) => !f.includes('['))
   .map((f) => f.replace(/^\./, '').replace(/\.astro$/, '').replace(/\/index$/, '') + '/')

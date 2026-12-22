@@ -70,7 +70,6 @@ html:not(.js) .shrink__fill { transform: scaleX(0.62); }
 
 /* Free-read form additions */
 [hidden] { display: none !important; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .chip { position: relative; display: inline-block; cursor: pointer; }
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .chip:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -215,17 +214,6 @@ html .in-btn--sm .in-btn__arrow { height: 28px; }
 
 /* Price table stacked on phones: the longest amount ("EUR 4,000-8,000/month") fits down to 320px. */
 @media (max-width: 431px) { .price--stack .price__amt { font-size: min(32px, 7.4vw); } }
-
-/* Home code panel on phones: wrap long code lines instead of cutting them off; keep file name and language tag apart. */
-.in-code__bar { gap: 12px; }
-.in-code__bar > span:first-child { min-width: 0; overflow-wrap: normal; }
-@media (max-width: 400px) { .in-code__bar { flex-wrap: wrap; row-gap: 4px; font-size: 11px; letter-spacing: 0.02em; padding-inline: 14px; } .in-code__bar > span:first-child { flex: 1 1 100%; } .in-code__bar > span:last-child { margin-left: auto; } }
-.in-code__bar > span:last-child { flex: none; }
-@media (max-width: 640px) {
-  .in-code { font-size: 13px; }
-  .in-code__ln { grid-template-columns: 32px 16px minmax(0, 1fr); padding-right: 12px; }
-  .in-code__ln > span { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
-}
 
 /* /free-read/ document mock on phones: header items wrap instead of colliding. */
 .doc__head { flex-wrap: wrap; gap: 6px 12px; }

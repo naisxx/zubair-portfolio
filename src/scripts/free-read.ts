@@ -1,5 +1,5 @@
-// Free-read form: client-side validation (same rules as the server), counters, sending state, thank-you state,
-//. Without JS the form posts natively to /api/free-read (serverless function, see functions/): 303 to the thanks page, or a plain error page.
+// Free-read form: client-side validation, counters, then opens the visitor's email app with a filled-in message (mailto:).
+// There is no server: the visitor presses send themselves. Without JS the form's mailto: action does the same as plain text.
 import { validate, helpText, summary, fieldNames, type Values, type Errors } from '../lib/free-read';
 
 const form = document.querySelector<HTMLFormElement>('form[data-free-read]');
@@ -7,8 +7,6 @@ if (form) {
   const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s);
   const summaryEl = $('[data-summary]')!;
   const summaryText = $('[data-summary-text]')!;
-  const submitBtn = $<HTMLButtonElement>('[data-submit]')!;
-  const submitLabel = $('[data-submit-label]')!;
   const read = (): Values => {
     const fd = new FormData(form);
     const v = {} as Values;
@@ -69,46 +67,28 @@ if (form) {
     if (t.name === 'need') setError('need', '');
   });
 
-  const reset = () => {
-    submitBtn.disabled = false;
-    submitBtn.classList.remove('btn-busy');
-    submitBtn.removeAttribute('aria-busy');
-    submitLabel.textContent = 'Send request';
+  // Plain-text body: one "Label: value" line per answered field, CRLF line breaks (what mail programs expect in mailto: URLs).
+  const labels: Record<string, string> = { name: 'Name', email: 'Work email', company: 'Company', website: 'Website', role: 'Role', country: 'Country', need: 'What do you need?', what: 'What the codebase does', size: 'Approximate size', stack: 'Main stack', host: 'Repository host', why: 'What prompted this now?', nda: 'NDA before access', consent: 'Privacy policy' };
+  const display = (k: string, val: string) => (k === 'nda' ? 'Yes, please' : k === 'consent' ? 'Agreed' : val.replace(/\r?\n/g, ' '));
+  const buildMailto = (to: string, v: Values) => {
+    const lines = fieldNames.filter((k) => v[k].trim()).map((k) => `${labels[k]}: ${display(k, v[k].trim())}`);
+    const subject = `Free codebase read: ${v.company.trim()}`;
+    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
   };
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = read();
     const errs = validate(v);
     showErrors(errs);
     if (Object.keys(errs).length) return;
-    submitBtn.disabled = true;
-    submitBtn.classList.add('btn-busy');
-    submitBtn.setAttribute('aria-busy', 'true');
-    submitLabel.textContent = 'Sending…';
-    try {
-      const hp = (form.elements.namedItem('hp_url') as HTMLInputElement).value;
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ ...v, hp_url: hp }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        const thanks = document.querySelector<HTMLElement>('[data-thanks]')!;
-        thanks.querySelector('[data-first-name]')!.textContent = data.firstName || v.name.trim().split(/\s+/)[0] || 'there';
-        document.querySelector<HTMLElement>('[data-form-pane]')!.hidden = true;
-        thanks.hidden = false;
-        thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        thanks.focus({ preventScroll: true });
-        return;
-      }
-      if (data.errors && !data.errors._) showErrors(data.errors);
-      else { summaryEl.hidden = false; summaryText.textContent = data.errors?._ || 'Something went wrong. Please try again.'; }
-    } catch {
-      summaryEl.hidden = false;
-      summaryText.textContent = 'I could not reach the server. Check your connection and try again.';
-    }
-    reset();
+    const url = buildMailto(form.dataset.mailto || '', v);
+    const thanks = document.querySelector<HTMLElement>('[data-thanks]')!;
+    thanks.querySelector('[data-first-name]')!.textContent = v.name.trim().split(/\s+/)[0] || 'there';
+    document.querySelector<HTMLElement>('[data-form-pane]')!.hidden = true;
+    thanks.hidden = false;
+    thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    thanks.focus({ preventScroll: true });
+    window.location.href = url;
   });
 }

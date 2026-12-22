@@ -1,5 +1,4 @@
-// Shared by the serverless endpoint (functions/_lib/free-read-handler.ts) and the browser script,
-// so a visitor sees identical rules and wording with and without JavaScript.
+// Validation rules and wording for the free-read form (used by the page and the browser script).
 export const FREE_MAIL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de', 'web.de', 'mail.com', 'yandex.com'];
 
 export const roles = ['CTO', 'CEO', 'Head of Engineering', 'Investor or acquirer', 'Other'];

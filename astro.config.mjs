@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Pure static output (dist/), hostable on Cloudflare Pages, Netlify or Vercel. The only server-side piece is the
-// free-read endpoint in functions/ (see functions/README.md). public/_redirects mirrors the redirect below for hosts
+// Pure static output (dist/), hostable on Cloudflare Pages, Netlify or Vercel. No server-side code: the free-read
+// form opens the visitor's email app (mailto:). public/_redirects mirrors the redirect below for hosts
 // that support it; Astro also emits a meta-refresh page at the old URL.
 export default defineConfig({
   output: 'static',

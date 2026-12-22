@@ -3,13 +3,13 @@
 The personal site of Zubair Noor, senior software architect (rebrand from the Inherit studio, 2026-12-19; see ops/rebrand-brief.md). Folder, class (`in-`) and package names keep the old working name on purpose.
 
 Astro, pure static output (`dist/` is HTML and assets only; no adapter, no server runtime). Hostable on Cloudflare Pages, Netlify or Vercel. Client JS is under 5 KB raw.
-The one server-side piece, the free-read form endpoint, is a serverless function kept in `functions/` (see `functions/README.md`).
+There is no server-side code. The free-read form opens the visitor's email app (`mailto:` to `studio.email` in `src/settings.ts`).
 
 ```
 npm install
-npm run dev                      # http://localhost:4321 (dev server; /api/free-read is not served here, use preview)
+npm run dev                      # http://localhost:4321 (dev server)
 npm run build                    # static build into dist/, then scripts/check-build.mjs (STRICT=1 fails on the placeholder domain)
-npm run preview                  # serves dist/ at http://127.0.0.1:4321 (PORT=, HOST= to change) AND handles POST /api/free-read
+npm run preview                  # serves dist/ at http://127.0.0.1:4321 (PORT=, HOST= to change)
                                  # through the same handler as the function, so the no-JS form post and the JS flow both work locally
 npx playwright install chromium  # once, for QA
 node qa/shoot.mjs home 1 / http://127.0.0.1:4321   # screenshots into qa/home/ (needs the preview server running)
@@ -23,9 +23,7 @@ BASE=http://127.0.0.1:4321 node qa/check.mjs   # behaviour checks (no-JS, theme,
 2. `public/_redirects` (Cloudflare Pages / Netlify) redirects `/case-studies/leisure-booking` to the leisure-membership-modernisation study (301);
    Astro also emits a meta-refresh page at the old URL for hosts that ignore `_redirects`. `public/_headers` sets basic security and cache headers.
    On Vercel translate both into `vercel.json`.
-3. Wire the form endpoint: Cloudflare Pages picks up `functions/api/free-read.ts` automatically; Netlify and Vercel need a 5-line adapter
-   (copy-paste snippets in `functions/README.md`). Until it is wired, the form's `POST /api/free-read` returns 404/405 on the live site.
-   The endpoint stores and sends nothing yet (`TODO(INH-1)`).
+3. Set the real contact address in `src/settings.ts` (`studio.email`). The free-read form opens the visitor's email app addressed to it; nothing else to wire.
 
 - Prices (EUR only): `src/settings.ts` (single source). There is no currency switch.
 - Design CSS (`tokens.css`, `bundle.css`, `site.css`, `menu.css`) is as delivered; production additions are in `src/styles/fixes.css`.

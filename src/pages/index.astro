@@ -17,22 +17,11 @@ import PenNote from '../components/pen/PenNote.astro';
 import caveat6 from '../styles/fonts/caveat-latin-600-normal.woff2?url';
 import { freeReadHref, caseHref, ext, readinessHref, prices, fmt } from '../settings';
 import '../styles/syntax.css';
-import { highlightCs } from '../lib/csharp';
 import { getLiveCaseStudies, featuredSlugs } from '../lib/case-studies';
 
 const live = await getLiveCaseStudies();
 const featured = featuredSlugs.map((slug) => live.find((c) => c.data.slug === slug)).filter((c) => !!c);
 
-const ossLines: [string, string, string, string][] = [
-  ['21', '', '', '// read-only by default; writes need a scope'],
-  ['22', '', '', '[Tool("orders.lookup", Scope.Read)]'],
-  ['23', '', '', 'public Task<Order> Lookup(string id) =>'],
-  ['24', '−', 'del', '    _db.Orders.Find(id);'],
-  ['24', '+', 'add', '    _audit.Log(Caller, id,'],
-  ['25', '+', 'add', '      () => _orders.Get(id));'],
-  ['26', '', '', ''],
-];
-const ossHtml = ossLines.map(([n, sign, kind, code]) => `<span class="in-code__ln${kind ? ' in-code__ln--' + kind : ''}"><i>${n}</i><b>${sign}</b><span>${highlightCs(code)}</span></span>`).join('');
 const stacks = [
   'C# · SQL Server',
   'Java · Oracle',
@@ -171,23 +160,6 @@ const offers = [
       <p class="in-sechead__dek dek-in" data-reveal>Real codebases I took over, rebuilt or kept running. Company names withheld; scale, stack and results are real.</p>
       <div class="cards3">
         {featured.map((c, i) => <CaseCard study={c} delay={i * 120} underline={i === 0 ? 'without stopping' : undefined} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="open-source">
-    <div class="wrap">
-      <SectionHead path="open-source" meta="in progress" word="Proof" label="Open source, built in public" />
-      <div class="oss" data-reveal>
-        <div>
-          <p class="in-sechead__path" style="margin: 0">~/open-source · in progress</p>
-          <h3 class="oss__name">An open-source agent layer for a legacy .NET application</h3>
-          <p style="font-size: 18px; line-height: 1.6">I am building, in public, an agent layer for an open-source legacy .NET application. AI assistants will look things up and act through permissioned tools, with every call logged. The code panel shows the pattern I use.</p>
-        </div>
-        <div class="in-code" role="img" aria-label="Illustrative code diff: orders.lookup now writes an audit log entry instead of reading the database directly">
-          <div class="in-code__bar"><span>src/Agent/Tools/OrderTools.cs · illustrative</span><span>C#</span></div>
-          <pre aria-hidden="true"><Fragment set:html={ossHtml} /></pre>
-        </div>
       </div>
     </div>
   </section>

@@ -11,7 +11,6 @@ Grey-highlighted `.ph` text unless noted "unmarked" (unmarked in the approved de
 | `github.com/[org]/[project]` | Open-source card path line (unmarked) | repo URL |
 | `[licence]` | Open-source card | licence |
 | `[Project name]` | Open-source card heading (unmarked) | project name |
-| `[open-source legacy .NET application]` | Open-source card description | target application |
 | `[N]` x3 | Open-source card stats (unmarked) | tools exposed, tests, stars |
 | `hello@[domain]` | Footer, contact column (unmarked) | email (settings.ts `studio.email`; the `studio` object now holds the site owner's name, Zubair Noor) |
 | `[Legal entity name]` | Footer bottom bar (unmarked) | "© 2027 [Legal entity name]" (settings.ts) |
@@ -39,14 +38,14 @@ The made-up leisure-booking page is gone; Home, the index and every case link ar
 - Footer placeholders (`hello@[domain]`, `[Legal entity name]`) still render on every page, including case pages.
 
 
-## Free read (`src/pages/free-read/index.astro`, `thanks.astro`)
+## Free read (`src/pages/free-read/index.astro`)
 
 | Placeholder | Context |
 |---|---|
 | `[company]` | Sample document header (unmarked as in the design) |
 | ~~`[Founder first name]`~~ | Removed from the form footer, thank-you text and step 02 (INH-5 QA): the copy now says "I reply by personal email", with no time promise |
 | Links | Now point to `/security/`, `/security/#nda` and `/privacy/` (real draft pages). The standard NDA full text does not exist yet (see Legal pages) |
-| Submission handling | `functions/_lib/free-read-handler.ts` stores/sends nothing (TODO); no confirmation email, no NDA attachment. The function is not wired to a host yet (`functions/README.md`) |
+| Submission handling | The form opens the visitor's email app with a filled-in `mailto:` to `studio.email` (currently `hello@[domain]`); no server, nothing stored. Replace the address in `src/settings.ts` |
 
 ## Site-wide
 | Item | Where |
@@ -163,8 +162,6 @@ Each renders `href="#"` with `data-placeholder="<key>"` (values in `ext` in `src
 | `linkedin` | Footer, every page | Zubair's LinkedIn URL |
 | `voice-call` | Footer, phone menu, hero of every offer page | scheduler URL (`voiceCallHref`) |
 | `email` | Footer | `mailto:hello@[domain]` once the domain exists |
-| `oss-repo` | Home, open-source card "View on GitHub" | repo URL |
-| `oss-writeup` | Home, open-source card "Read the write-up" | write-up URL |
 
 ## New pages (INH-5)
 
@@ -253,7 +250,6 @@ Pen-note copy was built exactly as in the design and must be approved or edited 
 | `https://example.com` | `site` in `astro.config.mjs` (env `SITE_URL`) -> `siteUrl` in `src/settings.ts` | Single canonical base for canonical, og:url, sitemap.xml, robots.txt Sitemap line and all JSON-LD URLs. Set `SITE_URL` in the production build (STRICT=1 fails the build while it is still example.com). |
 | `sameAs` in Organization/Person JSON-LD | `src/lib/jsonld.ts` | Lists LinkedIn, GitHub and Clutch only once `ext.*` in `settings.ts` hold real https URLs. |
 | og:image | `BaseLayout` prop `ogImage` | Not set on any page until the designer supplies 1200 x 627 images. |
-| Home open-source section | `src/pages/index.astro` | Now the honest "in progress" version (no stats, no repo button). D6 recommended hiding it; kept because the header and footer link to `#open-source`. Hide it together with those two links when the nav is reworked. |
 
 ## Writing articles (INH-31)
 

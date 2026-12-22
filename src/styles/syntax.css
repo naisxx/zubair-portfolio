@@ -10,10 +10,3 @@
 .tk-f { color: var(--syn-method); }
 .tk-p { color: var(--syn-punct); }
 
-/* INH-18 fix 6: the open-source panel's removed line is grey and struck through like the cleanup editor (no red tint, no red minus);
-   its line numbers are plain muted ink (no opacity), so they stay >= 4.5:1 on every row type. Added line keeps its accent tint. */
-.in-code__ln i { opacity: 1; }
-.in-code__ln--del { background: color-mix(in srgb, var(--ink-muted) 10%, transparent); }
-.in-code__ln--del b { color: var(--ink-muted); }
-.in-code__ln--del > span { color: var(--ink-muted); text-decoration: line-through; }
-.in-code__ln--del > span [class^="tk-"] { color: inherit; font-style: normal; }

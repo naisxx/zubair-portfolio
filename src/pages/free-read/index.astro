@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { legal } from '../../settings';
+import { legal, studio } from '../../settings';
 import Faq from '../../components/Faq.astro';
 import { breadcrumbs, faqPage, service } from '../../lib/jsonld';
 import { emptyValues, helpText, roles, countries, needs, sizes, hosts, type Values, type Errors } from '../../lib/free-read';
-// Prerendered. With JS the form validates and shows its states in place; without JS it posts natively to /api/free-read,
-// which redirects to /free-read/thanks/ on success or returns a plain error page with a link back.
+// Prerendered. There is no backend: with JS the form validates, then opens the visitor's email app with a filled-in message
+// (src/scripts/free-read.ts). Without JS the form's mailto: action does the same, as plain text.
+const mailTo = `mailto:${studio.email}`;
 let v: Values = emptyValues();
 let errs: Errors = {};
 const nErr = 0;
@@ -95,7 +96,7 @@ const schema = [
         <div data-form-pane>
           <p class="in-sechead__path">~/<b>request</b> · about 10 minutes</p>
           <h2 style="font: 600 36px/1.1 var(--font-sans); letter-spacing: -0.02em; margin-bottom: 36px">Request your free read</h2>
-          <form class="form" method="post" action="/api/free-read" novalidate data-free-read>
+          <form class="form" method="post" action={mailTo} enctype="text/plain" novalidate data-free-read data-mailto={studio.email}>
             <p class="form__sum" role="alert" data-summary hidden><b aria-hidden="true">−</b><span data-summary-text></span></p>
             <p class="form__group"><span>// you</span><span>required unless marked</span></p>
 
@@ -128,19 +129,17 @@ const schema = [
               <p class="in-field in-field--error" style="margin-top: 8px" hidden={!errs.consent} data-consent-err><span class="in-field__help" id="h-consent">{errs.consent}</span></p>
             </div>
 
-            <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp_url" tabindex="-1" autocomplete="off"></label></div>
-
             <div class="formcard__foot form__full">
               <p class="muted" style="font-size: 15px; max-width: 36ch">I reply to every request by personal email.</p>
-              <button class="in-btn in-btn--primary" type="submit" data-submit><span class="in-btn__label" data-submit-label>Send request</span><span class="in-btn__arrow" aria-hidden="true">→</span></button>
+              <button class="in-btn in-btn--primary" type="submit" data-submit><span class="in-btn__label" data-submit-label>Open email to send</span><span class="in-btn__arrow" aria-hidden="true">→</span></button>
             </div>
           </form>
         </div>
         <div class="thanks" role="status" tabindex="-1" hidden data-thanks>
           <div class="thanks__tick" aria-hidden="true">✓</div>
-          <p class="in-sechead__path">~/<b>request</b> · received</p>
-          <h2 style="font: 600 40px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 8px 0 16px">Got it, <span data-first-name>there</span>.</h2>
-          <p style="font-size: 19px; line-height: 1.6; max-width: 34em">I have received your request. I will reply by personal email with the next steps. No confirmation email is sent automatically.</p>
+          <p class="in-sechead__path">~/<b>request</b> · email ready</p>
+          <h2 style="font: 600 40px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 8px 0 16px">One more step, <span data-first-name>there</span>.</h2>
+          <p style="font-size: 19px; line-height: 1.6; max-width: 34em">Your email app should open with the details filled in. Press send and I will reply by personal email with the next steps. If nothing opened, email me at <a class="in-link" href={mailTo}>{studio.email}</a>.</p>
           <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 36px">
             <a class="in-btn in-btn--secondary" href="/case-studies/"><span class="in-btn__label">Read a case study meanwhile</span></a>
           </div>
@@ -160,7 +159,7 @@ const schema = [
     <div class="wrap split">
       <div class="split__label" data-reveal><p class="in-sechead__path">~/<b>next</b> · 6 steps</p><h2>What happens next</h2></div>
       <ol class="next">
-        <li data-reveal style="--d: 0ms"><i>01</i><span>You see a thank-you page. No automatic confirmation email is sent.</span><em>right away</em></li>
+        <li data-reveal style="--d: 0ms"><i>01</i><span>Your email app opens with your request filled in. You press send. No automatic confirmation email is sent.</span><em>right away</em></li>
         <li data-reveal style="--d: 60ms"><i>02</i><span>I reply personally by email with read-only access instructions and, if you asked, an NDA.</span><em>after I read your request</em></li>
         <li data-reveal style="--d: 120ms"><i>03</i><span>You send a read-only invite to a named account, or an export.</span><em>when you're ready</em></li>
         <li data-reveal style="--d: 180ms"><i>04</i><span>I write the read and sign it.</span><em>turnaround agreed in the reply</em></li>
